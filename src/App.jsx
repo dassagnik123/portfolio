@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useState } from "react";
 import Btn from "./Btn.jsx";
+import SocialBtn from "./SocialBtn.jsx";
 import CaseStudy from "./CaseStudy.jsx";
 import { contact } from "./data.js";
 import About from "./About.jsx";
@@ -83,12 +84,8 @@ export default function App() {
               View My Work
             </Btn>
             <div className="actions-extra">
-              <Btn variant="line" href={contact.linkedin} target="_blank" rel="noreferrer">
-                LinkedIn
-              </Btn>
-              <Btn variant="line" href={contact.twitter} target="_blank" rel="noreferrer">
-                Twitter
-              </Btn>
+              <SocialBtn network="linkedin" label="LinkedIn" href={contact.linkedin} />
+              <SocialBtn network="twitter" label="Twitter" href={contact.twitter} />
               <Btn variant="line" href={contact.resume} target="_blank" rel="noreferrer">
                 Resume
               </Btn>

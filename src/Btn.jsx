@@ -82,9 +82,9 @@ export function Bloom() {
   );
 }
 
-export default function Btn({ variant = "solid", children, ...props }) {
+export default function Btn({ variant = "solid", className = "", children, ...props }) {
   return (
-    <a className={`btn btn-${variant}`} {...props}>
+    <a {...props} className={`btn btn-${variant}${className ? ` ${className}` : ""}`}>
       <Bloom />
       <span className="btn-label">{children}</span>
     </a>

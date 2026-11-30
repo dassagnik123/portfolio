@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import Btn from "./Btn.jsx";
+import SocialBtn from "./SocialBtn.jsx";
 import { contact } from "./data.js";
 
 // Top navigation: four tabs that scroll to the sections of the page. The tab for the section
@@ -58,12 +59,8 @@ export default function Nav() {
         </ul>
       </nav>
       <div className="nav-links">
-        <Btn variant="line" href={contact.linkedin} target="_blank" rel="noreferrer">
-          LinkedIn
-        </Btn>
-        <Btn variant="line" href={contact.twitter} target="_blank" rel="noreferrer">
-          Twitter
-        </Btn>
+        <SocialBtn network="linkedin" label="LinkedIn" href={contact.linkedin} />
+        <SocialBtn network="twitter" label="Twitter" href={contact.twitter} />
         <Btn variant="line" href={contact.resume} target="_blank" rel="noreferrer">
           Resume
         </Btn>

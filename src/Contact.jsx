@@ -2,6 +2,7 @@ import Corner from "./Corner.jsx";
 import FooterFlowers from "./FooterFlowers.jsx";
 import { contact } from "./data.js";
 import Btn from "./Btn.jsx";
+import SocialBtn from "./SocialBtn.jsx";
 import useReveal from "./useReveal.js";
 
 export default function Contact() {
@@ -23,12 +24,8 @@ export default function Contact() {
           <Btn variant="solid" href={`mailto:${contact.email}`}>
             Email me
           </Btn>
-          <Btn variant="line" href={contact.linkedin} target="_blank" rel="noreferrer">
-            LinkedIn
-          </Btn>
-          <Btn variant="line" href={contact.twitter} target="_blank" rel="noreferrer">
-            Twitter
-          </Btn>
+          <SocialBtn network="linkedin" label="LinkedIn" href={contact.linkedin} />
+          <SocialBtn network="twitter" label="Twitter" href={contact.twitter} />
         </div>
         <p className="contact-detail">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>
