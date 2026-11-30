@@ -274,9 +274,11 @@ export default function CaseStudy({ slug }) {
             <Btn variant="line" href="#work">
               Back to work
             </Btn>
-            <Btn variant="solid" href={`#/case-study/${next.slug}`}>
-              Next: {next.title.length > 40 ? `${next.title.slice(0, 40).trim()}…` : next.title} →
-            </Btn>
+            {next !== project && (
+              <Btn variant="solid" href={`#/case-study/${next.slug}`}>
+                Next: {next.title.length > 40 ? `${next.title.slice(0, 40).trim()}…` : next.title} →
+              </Btn>
+            )}
           </footer>
         )}
       </div>

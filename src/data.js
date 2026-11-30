@@ -1,6 +1,8 @@
 // Site copy. Case study text is the author's own (from the earlier version of the site).
 
-export const projects = [
+// A project with `hidden: true` is kept here but not shown anywhere on the site (its case study address
+// then shows "doesn't exist"). Remove the flag to bring it back.
+const allProjects = [
   {
     number: "01",
     slug: "customer-support",
@@ -22,6 +24,7 @@ export const projects = [
   {
     number: "02",
     slug: "hiring",
+    hidden: true,
     title: "One place to run hiring, with AI that helps and people who decide",
     description:
       "A recruitment and onboarding product for HR teams, interviewers and candidates: from posting a job to a new hire's first day, with AI that helps and never decides.",
@@ -39,6 +42,8 @@ export const projects = [
     link: { label: "Live demo", href: "https://recruitment-onboarding-alpha.vercel.app/hr" },
   },
 ];
+
+export const projects = allProjects.filter((project) => !project.hidden);
 
 export const experience = [
   {
