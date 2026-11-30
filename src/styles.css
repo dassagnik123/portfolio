@@ -2819,17 +2819,18 @@ html.name-flying .name {
   }
 }
 
-/* Phones: three hero buttons (View My Work, LinkedIn, Resume) share one row, so the first screen
-   still holds the portrait and all of the text. */
+/* Phones: the four hero buttons (View My Work, LinkedIn, Twitter, Resume) share one row where they
+   fit, so the first screen still holds the portrait and all of the text; on the narrowest phones
+   the last one drops to a second row. */
 @media (max-width: 899px) {
   .actions {
-    gap: 0.5rem;
-    flex-wrap: nowrap;
+    gap: 0.4rem;
+    flex-wrap: wrap;
   }
 
   .actions .btn {
-    padding: 0.7rem 1rem;
-    font-size: 0.86rem;
+    padding: 0.55rem 0.7rem;
+    font-size: 0.78rem;
     white-space: nowrap;
   }
 }

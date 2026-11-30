@@ -26,6 +26,9 @@ export default function Contact() {
           <Btn variant="line" href={contact.linkedin} target="_blank" rel="noreferrer">
             LinkedIn
           </Btn>
+          <Btn variant="line" href={contact.twitter} target="_blank" rel="noreferrer">
+            Twitter
+          </Btn>
         </div>
         <p className="contact-detail">
           <a href={`mailto:${contact.email}`}>{contact.email}</a>

@@ -86,6 +86,9 @@ export default function App() {
               <Btn variant="line" href={contact.linkedin} target="_blank" rel="noreferrer">
                 LinkedIn
               </Btn>
+              <Btn variant="line" href={contact.twitter} target="_blank" rel="noreferrer">
+                Twitter
+              </Btn>
               <Btn variant="line" href={contact.resume} target="_blank" rel="noreferrer">
                 Resume
               </Btn>

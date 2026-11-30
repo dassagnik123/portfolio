@@ -69,6 +69,7 @@ export const contact = {
   email: "dassagnikdas1999@gmail.com",
   phone: "7595895302",
   linkedin: "https://www.linkedin.com/in/sagnik-das-42b6261a3",
+  twitter: "https://x.com/dasSagnik1999",
   resume: "/resume.pdf",
 };
 
