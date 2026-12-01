@@ -707,8 +707,9 @@ body {
 
   .page.home .panel > .panel-bottom {
     flex: 1;
-    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-    gap: 0.5rem;
+    /* Experience (the part that scrolls) fills the space, 5 to 9 sits under it. */
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 1.25rem;
   }
 
   .panel-bottom > section {
@@ -731,14 +732,10 @@ body {
     scrollbar-color: var(--surface-hover) transparent;
   }
 
-  /* 5 to 9 fills the height beside it. */
-  .panel-bottom .cards {
-    flex: 1;
-    min-height: 0;
-  }
-
+  /* 5 to 9: a wide card of its own height under Experience. */
   .panel-bottom .cards .card {
     min-height: 0;
+    padding-block: 0.85rem;
   }
 }
 
