@@ -93,14 +93,17 @@ export const personal = {
 const albums = [
   { label: "Travel", folder: "travel", count: 16 },
   { label: "Cooking", folder: "cooking", count: 6 },
-  { label: "Painting", folder: "painting", count: 6 },
+  // painting/5.jpg is the same picture as painting/2.jpg, so it is skipped.
+  { label: "Painting", folder: "painting", count: 6, skip: [5] },
   { label: "Anime", folder: "anime", count: 17 },
   { label: "Sports & Gaming", folder: "sports-gaming", count: 9 },
 ];
 
 export const allPhotos = (() => {
-  const lists = albums.map(({ label, folder, count }) =>
-    Array.from({ length: count }, (_, i) => ({ label, src: `/personal/${folder}/${i + 1}.jpg`, thumb: `/personal/${folder}/thumbs/${i + 1}.jpg` })),
+  const lists = albums.map(({ label, folder, count, skip = [] }) =>
+    Array.from({ length: count }, (_, i) => i + 1)
+      .filter((n) => !skip.includes(n))
+      .map((n) => ({ label, src: `/personal/${folder}/${n}.jpg`, thumb: `/personal/${folder}/thumbs/${n}.jpg` })),
   );
   const mixed = [];
   for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && mixed.push(l[i]));
