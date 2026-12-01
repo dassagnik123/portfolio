@@ -87,3 +87,22 @@ export const personal = {
     { hobby: "Painting", n: 2, x: 68, y: 51, w: 15, rot: 0, round: true },
   ],
 };
+
+// Every personal photo (public/personal/<folder>/<n>.jpg, small copy in .../thumbs/<n>.jpg), mixed so the
+// hobbies are spread around the sphere on the gallery page.
+const albums = [
+  { label: "Travel", folder: "travel", count: 16 },
+  { label: "Cooking", folder: "cooking", count: 6 },
+  { label: "Painting", folder: "painting", count: 6 },
+  { label: "Anime", folder: "anime", count: 17 },
+  { label: "Sports & Gaming", folder: "sports-gaming", count: 9 },
+];
+
+export const allPhotos = (() => {
+  const lists = albums.map(({ label, folder, count }) =>
+    Array.from({ length: count }, (_, i) => ({ label, src: `/personal/${folder}/${i + 1}.jpg`, thumb: `/personal/${folder}/thumbs/${i + 1}.jpg` })),
+  );
+  const mixed = [];
+  for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && mixed.push(l[i]));
+  return mixed;
+})();

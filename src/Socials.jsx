@@ -49,6 +49,34 @@ function LinkArrow() {
   );
 }
 
+// One card with both numbers; on a phone (icons only) a single phone icon that calls the first number.
+function Phone({ item }) {
+  return (
+    <>
+      <li className="social-phone">
+        <div className="social-card" data-brand={item.icon}>
+          <LinkArrow />
+          <Icon name={item.icon} />
+          <span className="social-label">{item.label}</span>
+          <div className="social-numbers">
+            {item.numbers.map((n) => (
+              <a key={n.href} className="social-note social-number" href={n.href}>
+                {n.text}
+              </a>
+            ))}
+          </div>
+        </div>
+      </li>
+      <li className="social-single">
+        <a className="social-card" data-brand={item.icon} href={item.numbers[0].href} aria-label={`Call ${item.numbers[0].text}`}>
+          <LinkArrow />
+          <Icon name={item.icon} />
+        </a>
+      </li>
+    </>
+  );
+}
+
 export default function Socials() {
   return (
     <section className="socials" aria-labelledby="socials-heading">
@@ -56,31 +84,20 @@ export default function Socials() {
         Socials
       </h2>
       <ul className="social-cards" style={{ "--tiles": socials.length }}>
-        {socials.map((item) => (
-          <li key={item.label}>
-            {item.numbers ? (
-              <div className="social-card" data-brand={item.icon}>
-                <LinkArrow />
-                <Icon name={item.icon} />
-                <span className="social-label">{item.label}</span>
-                <div className="social-numbers">
-                  {item.numbers.map((n) => (
-                    <a key={n.href} className="social-note social-number" href={n.href}>
-                      {n.text}
-                    </a>
-                  ))}
-                </div>
-              </div>
-            ) : (
-              <a className="social-card" data-brand={item.icon} href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+        {socials.map((item) =>
+          item.numbers ? (
+            <Phone key={item.label} item={item} />
+          ) : (
+            <li key={item.label}>
+              <a className="social-card" data-brand={item.icon} href={item.href} aria-label={item.label} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
                 <LinkArrow />
                 <Icon name={item.icon} />
                 <span className="social-label">{item.label}</span>
                 <span className="social-note">{item.note}</span>
               </a>
-            )}
-          </li>
-        ))}
+            </li>
+          ),
+        )}
       </ul>
     </section>
   );

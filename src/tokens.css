@@ -10,6 +10,7 @@
   --text-muted: #7a7a7a;
   --focus: #1a1a1a;
   --frame: #ffffff;
+  --section-gap: 4rem; /* space between two sections */
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -91,11 +92,15 @@ body {
    page scrolls like any page. Order: intro, Socials, Work, Experience, 5 to 9. */
 .page {
   display: grid;
-  gap: 3rem;
+  gap: var(--section-gap);
   padding: 4.5rem 1.5rem 4rem; /* room above for the theme button */
 }
 
 @media (min-width: 900px) {
+  :root {
+    --section-gap: 5.5rem;
+  }
+
   .page {
     width: min(max(40rem, 50vw), 56rem, 100% - 3rem);
     margin: 0 auto;
@@ -156,7 +161,7 @@ body {
 /* The right panel and its sections. */
 .panel {
   display: grid;
-  gap: 3rem;
+  gap: var(--section-gap);
   align-content: start;
   min-width: 0;
 }
@@ -217,7 +222,7 @@ body {
 }
 
 .social-note {
-  font-size: 0.78rem;
+  font-size: 0.75rem;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
@@ -331,6 +336,21 @@ body {
 @media (min-width: 900px) {
   .social-cards {
     grid-template-columns: repeat(var(--tiles, 5), minmax(0, 1fr));
+  }
+
+  .social-card {
+    padding: 1rem;
+  }
+}
+
+/* A bit narrower: the notes a little smaller, so "@dasSagnik1999" stays on one line. */
+@media (min-width: 900px) and (max-width: 1199px) {
+  .social-card {
+    padding: 0.8rem;
+  }
+
+  .social-note {
+    font-size: 0.7rem;
   }
 }
 
@@ -662,6 +682,88 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .print {
+    transition: none;
+  }
+}
+
+/* Mobile: the Socials are only icons, in a row that wraps. One phone icon (it calls the first number). */
+.social-cards > .social-single {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .social-cards {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+
+  .social-cards > li {
+    display: block;
+  }
+
+  .social-phone {
+    display: none !important;
+  }
+
+  .social-cards > .social-single {
+    display: block;
+  }
+
+  .social-card {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    padding: 0;
+    border-radius: 12px;
+  }
+
+  .social-card > svg:not(.social-link) {
+    margin: 0;
+  }
+
+  .social-label,
+  .social-note,
+  .social-link {
+    display: none;
+  }
+}
+
+/* "See all images": a sticker stuck on the corner of the board. */
+.sticker {
+  position: absolute;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  z-index: 30;
+  padding: 0.5rem 0.9rem;
+  border-radius: 999px;
+  background: var(--text-primary);
+  color: var(--background);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
+  rotate: -6deg;
+  transition:
+    rotate var(--duration-wipe) var(--ease-wipe),
+    scale var(--duration-wipe) var(--ease-wipe);
+}
+
+.sticker:hover,
+.sticker:focus-visible {
+  rotate: 0deg;
+  scale: 1.06;
+}
+
+.sticker:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sticker {
     transition: none;
   }
 }

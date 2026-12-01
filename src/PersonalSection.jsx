@@ -5,11 +5,14 @@ const FOLDER = { Travel: "travel", Cooking: "cooking", Painting: "painting", Ani
 // The 5 to 9 section: a board of tilted photo prints from after work, with a line about what I love to do.
 export default function PersonalSection() {
   return (
-    <section aria-labelledby="personal-heading" className="personal">
+    <section id="personal" aria-labelledby="personal-heading" className="personal">
       <h2 id="personal-heading" className="section-label">
         5 to 9
       </h2>
       <div className="personal-board">
+        <a className="sticker" href="#/gallery">
+          See all images <span aria-hidden>↗</span>
+        </a>
         {personal.photos.map((photo, i) => (
           <figure
             key={i}

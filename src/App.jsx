@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
 import Cards from "./Cards.jsx";
 import Experience from "./Experience.jsx";
+import GalleryPage from "./GalleryPage.jsx";
 import { projects } from "./data.js";
 import PersonalSection from "./PersonalSection.jsx";
 import Profile from "./Profile.jsx";
@@ -9,11 +10,13 @@ import Socials from "./Socials.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 import WorkPage from "./WorkPage.jsx";
 
-// "#/case-study/<slug>" opens a case study, "#/work" lists all of them; anything else is the home page.
+// "#/case-study/<slug>" opens a case study, "#/work" lists all of them, "#/gallery" is the photo globe;
+// anything else is the home page.
 const readRoute = () => {
   const hash = window.location.hash;
   const match = hash.match(/^#\/case-study\/([\w-]+)/);
   if (match) return { page: "case-study", slug: match[1] };
+  if (/^#\/gallery\/?$/.test(hash)) return { page: "gallery" };
   return /^#\/work\/?$/.test(hash) ? { page: "work" } : null;
 };
 
@@ -42,6 +45,8 @@ export default function App() {
       <ThemeToggle />
       {route?.page === "case-study" ? (
         <CaseStudy slug={route.slug} />
+      ) : route?.page === "gallery" ? (
+        <GalleryPage />
       ) : route?.page === "work" ? (
         <WorkPage />
       ) : (
