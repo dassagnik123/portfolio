@@ -1,4 +1,6 @@
-import { socials } from "./data.js";
+import { socials as allSocials } from "./data.js";
+
+const socials = allSocials.filter((item) => !item.hidden);
 
 // Brand marks (24x24, filled) and a stroked document icon for the resume.
 const ICONS = {
@@ -53,7 +55,7 @@ export default function Socials() {
       <h2 id="socials-heading" className="section-label">
         Socials
       </h2>
-      <ul className="social-cards">
+      <ul className="social-cards" style={{ "--tiles": socials.length }}>
         {socials.map((item) => (
           <li key={item.label}>
             {item.numbers ? (

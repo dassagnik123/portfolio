@@ -1,7 +1,8 @@
 import ProjectCard from "./ProjectCard.jsx";
 
 // A titled row of cards: the projects first (at most `count`), then empty placeholder cards up to
-// `count`, to be filled later. `seeAll` adds a wide "See all" card under them that links to that address.
+// `count`, to be filled later. `seeAll` adds a wide "See all" card under them that links to that
+// address, only when there are more projects than fit in the row.
 export default function Cards({ title, count, projects = [], id, seeAll }) {
   const heading = `cards-${title.toLowerCase().replace(/\s+/g, "-")}`;
   const shown = Math.min(projects.length, count);
@@ -25,7 +26,7 @@ export default function Cards({ title, count, projects = [], id, seeAll }) {
             </span>
           </li>
         ))}
-        {seeAll && (
+        {seeAll && projects.length > count && (
           <li className="cards-wide">
             <a className="card see-all" href={seeAll}>
               <span className="card-title">See all</span>

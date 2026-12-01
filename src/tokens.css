@@ -358,7 +358,7 @@ body {
    shows the numbers). */
 @media (min-width: 900px) {
   .social-cards {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+    grid-template-columns: repeat(var(--tiles, 5), minmax(0, 1fr));
     gap: 0.5rem;
   }
 
@@ -474,7 +474,9 @@ body {
 .project-cover {
   display: block;
   width: 100%;
-  height: auto;
+  aspect-ratio: 16 / 10; /* the same shape for every project, cropped from the top-left */
+  object-fit: cover;
+  object-position: top left;
   margin-bottom: 0.5rem;
   border-radius: 8px;
   background: var(--surface-hover);

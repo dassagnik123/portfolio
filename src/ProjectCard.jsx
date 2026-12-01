@@ -23,7 +23,6 @@ export default function ProjectCard({ project }) {
       <video
         ref={ref}
         className="project-cover"
-        style={{ aspectRatio: project.videoRatio }}
         src={project.video}
         poster={project.image}
         aria-label={project.imageAlt}

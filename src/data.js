@@ -18,7 +18,8 @@ export const socials = [
     label: "Phone",
     numbers: contact.phones.map((number) => ({ text: `${number.slice(0, 5)} ${number.slice(5)}`, href: `tel:+91${number}` })),
   },
-  { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true },
+  // Hidden for now: remove `hidden` to show the Resume tile again.
+  { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true, hidden: true },
 ];
 
 // The projects shown in the Work section. `slug` is the case study address (#/case-study/<slug>).
@@ -32,5 +33,15 @@ export const projects = [
     videoRatio: "1440 / 1024",
     imageAlt: "Support dashboard with SLA-at-risk and unassigned ticket queues, workload tiles and status charts",
     tags: ["UI/UX", "Dashboard", "Customer Support"],
+  },
+  {
+    slug: "hiring",
+    name: "Recruitment and onboarding",
+    title: "One place to run hiring, with AI that helps and people who decide",
+    image: "/projects/rec-dashboard.png",
+    video: "/projects/keross-walkthrough.mp4",
+    videoRatio: "16 / 9",
+    imageAlt: "Keross recruitment dashboard showing open roles, candidates by stage and upcoming interviews",
+    tags: ["HR Tech", "AI Workflow", "UI/UX"],
   },
 ];
