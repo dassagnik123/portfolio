@@ -9,6 +9,7 @@
   --text-secondary: #555555;
   --text-muted: #7a7a7a;
   --focus: #1a1a1a;
+  --frame: #ffffff;
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -32,6 +33,7 @@
   --text-secondary: #b5b5b5;
   --text-muted: #8a8a8a;
   --focus: #f2f2f2;
+  --frame: #1f1f1f;
 
   /* X is black: on the dark page its card turns white instead. */
   --brand-x: #ffffff;
@@ -708,8 +710,8 @@ body {
   .page.home .panel > .panel-bottom {
     flex: 1;
     /* Experience is only as tall as its text (it scrolls when the space runs out) and 5 to 9 under it
-       takes all the height that is left, never less than 6rem. */
-    grid-template-rows: minmax(0, auto) minmax(6rem, 1fr);
+       takes all the height that is left, never less than its own content. */
+    grid-template-rows: minmax(0, auto) minmax(min-content, 1fr);
     gap: 1.25rem;
   }
 
@@ -733,21 +735,17 @@ body {
     scrollbar-color: var(--surface-hover) transparent;
   }
 
-  /* 5 to 9: a wide card that fills the height left under Experience. */
-  .panel-bottom .cards {
+  /* 5 to 9: the board fills the height left under Experience. */
+  .personal-board {
     flex: 1;
-    min-height: 0;
-  }
-
-  .panel-bottom .cards .card {
     min-height: 0;
   }
 }
 
 /* Shorter big screens: slimmer Work covers, so the Experience list keeps a useful height. */
-@media (min-width: 900px) and (min-height: 720px) and (max-height: 860px) {
+@media (min-width: 900px) and (min-height: 720px) and (max-height: 960px) {
   .page.home .project-cover {
-    aspect-ratio: 16 / 6;
+    aspect-ratio: 16 / 4;
   }
 
   .page.home .project-heading {
@@ -756,5 +754,91 @@ body {
 
   .page.home .project-badges {
     margin-top: 0.2rem;
+  }
+}
+
+/* 5 to 9: a board of tilted photo prints on a dotted panel, and a line of text under it. */
+.personal {
+  display: flex;
+  flex-direction: column;
+}
+
+.personal-board {
+  position: relative;
+  flex: 1;
+  min-height: 8.5rem;
+  overflow: hidden;
+  border-radius: 14px;
+  background:
+    radial-gradient(var(--surface-hover) 1px, transparent 1px) 0 0 / 14px 14px,
+    var(--surface);
+}
+
+.print {
+  position: absolute;
+  margin: 0;
+  padding: 3px;
+  border-radius: 8px;
+  background: var(--frame);
+  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
+  rotate: var(--tilt, 0deg);
+  transition:
+    rotate var(--duration-wipe) var(--ease-wipe),
+    scale var(--duration-wipe) var(--ease-wipe);
+}
+
+.print img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.print-round,
+.print-round img {
+  border-radius: 50%;
+}
+
+.print-round img {
+  aspect-ratio: 1;
+}
+
+@media (hover: hover) {
+  .print:hover {
+    rotate: 0deg;
+    scale: 1.08;
+    z-index: 20 !important;
+  }
+}
+
+.personal-text {
+  margin: 0.75rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.personal-text span {
+  color: var(--text-muted);
+}
+
+/* Phones: a taller board, so the photos have room. */
+@media (max-width: 899px) {
+  .personal-board {
+    min-height: 16rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .print {
+    transition: none;
+  }
+}
+
+/* Short big screens: only the first line of the 5 to 9 text, to leave room for Experience. */
+@media (min-width: 900px) and (min-height: 720px) and (max-height: 960px) {
+  .personal-text span {
+    display: none;
   }
 }

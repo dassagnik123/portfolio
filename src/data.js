@@ -68,3 +68,22 @@ export const experience = [
     points: ["Built UI components in production React and Next.js codebases, guided by senior engineers."],
   },
 ];
+
+// 5 to 9: what I do off the clock. The text is from the earlier site; the photos are in
+// public/personal/<hobby>/thumbs/<n>.jpg. x and y are the position of a photo's top-left corner in %
+// of the board, w its width in %, rot its tilt in degrees; `round` makes it a circle.
+export const personal = {
+  lead: "Off the clock, I'm just Sagnik — cooking something new, messing around with paint, or yelling at a cricket match.",
+  sub: "Usually got a playlist running, an anime mid-season, and a trip half-planned in some notes app.",
+  photos: [
+    { hobby: "Travel", n: 1, x: 2, y: 5, w: 17, rot: -5 },
+    { hobby: "Anime", n: 2, x: 21, y: 3, w: 17, rot: 3 },
+    { hobby: "Cooking", n: 3, x: 40, y: 7, w: 17, rot: -3 },
+    { hobby: "Travel", n: 4, x: 59, y: 4, w: 17, rot: 5 },
+    { hobby: "Anime", n: 5, x: 79, y: 6, w: 17, rot: -4 },
+    { hobby: "Cooking", n: 1, x: 8, y: 52, w: 17, rot: 4 },
+    { hobby: "Painting", n: 1, x: 28, y: 50, w: 17, rot: -4 },
+    { hobby: "Sports & Gaming", n: 1, x: 48, y: 54, w: 17, rot: 3 },
+    { hobby: "Painting", n: 2, x: 68, y: 51, w: 15, rot: 0, round: true },
+  ],
+};

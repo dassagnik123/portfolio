@@ -3,6 +3,7 @@ import CaseStudy from "./CaseStudy.jsx";
 import Cards from "./Cards.jsx";
 import Experience from "./Experience.jsx";
 import { projects } from "./data.js";
+import PersonalSection from "./PersonalSection.jsx";
 import Profile from "./Profile.jsx";
 import Socials from "./Socials.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
@@ -51,7 +52,7 @@ export default function App() {
             <Cards id="work" title="Work" count={2} projects={projects} seeAll="#/work" />
             <div className="panel-bottom">
               <Experience />
-              <Cards title="5 to 9" count={1} />
+              <PersonalSection />
             </div>
           </div>
         </main>
