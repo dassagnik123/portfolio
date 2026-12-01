@@ -200,14 +200,14 @@
   font-weight: 600;
 }
 
+/* Every slide starts at the same left edge as the cover (the text keeps a comfortable line length). */
 .cs-section {
-  max-width: 48rem;
+  max-width: 68rem;
 }
 
 .cs-section.has-images {
   display: grid;
   gap: 1.5rem 3rem;
-  max-width: 68rem;
 }
 
 .cs-heading {
