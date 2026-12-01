@@ -32,8 +32,12 @@ export default function ProjectCard({ project }) {
         preload="metadata"
         disablePictureInPicture
       />
-      <span className="project-badge">{project.badge}</span>
-      <span className="card-title project-heading">{project.heading}</span>
+      <span className="card-title project-heading">{project.title}</span>
+      <ul className="project-badges" aria-label="Tags">
+        {project.tags.map((tag) => (
+          <li key={tag}>{tag}</li>
+        ))}
+      </ul>
     </a>
   );
 }
