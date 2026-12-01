@@ -95,7 +95,7 @@ body {
   align-items: flex-start;
   gap: 0.75rem;
   max-width: 22rem;
-  padding: 1.25rem;
+  padding: 8px;
   border-radius: 14px;
   background: var(--surface);
 }
@@ -144,17 +144,14 @@ body {
 @media (min-width: 900px) {
   .page {
     grid-template-columns: 13.5rem minmax(0, 1fr);
-    align-items: start;
+    align-items: stretch; /* the about card is as tall as the content on the right */
     gap: 1rem;
     width: min(max(44rem, 50vw), 100% - 3rem);
     margin: 0 auto;
     padding: 4rem 0 6rem;
   }
 
-  /* The about-me card stays in view while the grid scrolls. */
   .profile {
-    position: sticky;
-    top: 2rem;
     max-width: none;
   }
 
