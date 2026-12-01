@@ -186,6 +186,8 @@ export default function CaseStudy({ slug }) {
     );
   }
 
+  // The project after this one (the first again after the last).
+  const next = projects[(projects.indexOf(project) + 1) % projects.length];
   const labels = ["Overview", ...study.sections.map((sec) => sec.heading)];
   const last = slide === total - 1;
   // A slide with only text sits in the middle of the screen; the cover and the picture slides start at the top.
@@ -232,6 +234,12 @@ export default function CaseStudy({ slug }) {
             <a className="cs-link" href="#work">
               ← Back to work
             </a>
+            {next !== project && (
+              <a className="cs-link cs-next" href={`#/case-study/${next.slug}`}>
+                <span className="cs-next-label">Next project →</span>
+                <span className="cs-next-title">{next.heading ?? next.title}</span>
+              </a>
+            )}
           </footer>
         )}
       </div>

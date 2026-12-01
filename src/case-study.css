@@ -268,14 +268,49 @@
 }
 
 .cs-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 1rem;
   margin-top: 3rem;
   padding-top: 1.5rem;
   box-shadow: 0 -1px 0 var(--surface-hover);
 }
 
+/* The two ways on at the end: back to the work list, or straight to the next project. */
 .cs-link {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.2rem;
+  padding: 0.8rem 1.1rem;
+  border-radius: 4px;
+  background: var(--surface);
   color: var(--text-primary);
   font-weight: 600;
+  text-decoration: none;
+  transition: background-color var(--duration-micro) ease;
+}
+
+.cs-link:hover {
+  background: var(--surface-hover);
+}
+
+.cs-next {
+  align-items: flex-end;
+  max-width: 22rem;
+  text-align: right;
+}
+
+.cs-next-title {
+  font-size: 0.8rem;
+  font-weight: 400;
+  color: var(--text-secondary);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
 }
 
 /* Arrow buttons, dots and the hint under the slide. */
