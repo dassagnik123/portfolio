@@ -73,8 +73,8 @@ export const experience = [
 // public/personal/<hobby>/thumbs/<n>.jpg. x and y are the position of a photo's top-left corner in %
 // of the board, w its width in %, rot its tilt in degrees; `round` makes it a circle.
 export const personal = {
-  lead: "Off the clock, I'm just Sagnik — cooking something new, messing around with paint, or yelling at a cricket match.",
-  sub: "Usually got a playlist running, an anime mid-season, and a trip half-planned in some notes app.",
+ lead: "When I’m not designing or coding, I’m probably trying a new recipe, getting lost in a painting, watching cricket, or going down an anime rabbit hole.",
+sub: "There’s usually music playing somewhere, a half-finished travel plan in my notes, and a new idea I’m probably overthinking.",
   photos: [
     { hobby: "Travel", n: 1, x: 2, y: 5, w: 17, rot: -5 },
     { hobby: "Anime", n: 2, x: 21, y: 3, w: 17, rot: 3 },
