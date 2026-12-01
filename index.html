@@ -6,11 +6,10 @@
     <link rel="icon" type="image/png" href="/favicon-rose.png" />
     <title>Sagnik Das — Design Engineer</title>
     <script>
-      // Apply the saved (or the device's) theme before the first paint, so there is no flash.
+      // Apply the saved theme (black by default) before the first paint, so there is no flash.
       try {
         var saved = localStorage.getItem("theme");
-        var dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
-        document.documentElement.dataset.theme = dark ? "dark" : "light";
+        document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
       } catch (e) {}
     </script>
   </head>

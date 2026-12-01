@@ -11,8 +11,8 @@ const stored = () => {
   }
 };
 
-// The saved choice, else the device's own light/dark setting.
-const initial = () => stored() ?? (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+// The saved choice; the first visit is the black theme.
+const initial = () => stored() ?? "dark";
 
 let theme = initial();
 document.documentElement.dataset.theme = theme;
