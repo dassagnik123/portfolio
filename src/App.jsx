@@ -17,8 +17,8 @@ const readRoute = () => {
   return /^#\/work\/?$/.test(hash) ? { page: "work" } : null;
 };
 
-// Bento version, work in progress. A tall "about me" card on the left; on the right the Socials tiles,
-// then Work, and Experience beside 5 to 9. On a big screen nothing scrolls except the Experience list.
+// Bento version, work in progress: one column, no cards around the text. Intro, Socials, Work,
+// Experience, then 5 to 9.
 export default function App() {
   const [route, setRoute] = useState(readRoute);
 
@@ -45,15 +45,13 @@ export default function App() {
       ) : route?.page === "work" ? (
         <WorkPage />
       ) : (
-        <main className="page home">
+        <main className="page">
           <Profile />
           <div className="panel">
             <Socials />
             <Cards id="work" title="Work" count={2} projects={projects} seeAll="#/work" />
-            <div className="panel-bottom">
-              <Experience />
-              <PersonalSection />
-            </div>
+            <Experience />
+            <PersonalSection />
           </div>
         </main>
       )}

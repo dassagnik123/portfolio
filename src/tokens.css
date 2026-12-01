@@ -86,22 +86,29 @@ body {
   outline-offset: 3px;
 }
 
-/* Page: the profile column on the left, the rest of the page to its right. */
+/* Page: a single column, no cards. Its width is about 4 of 8 columns (720px at 1440px) on a big screen,
+   never less than 40rem or more than 56rem; on a phone it is the full width with side margins. The
+   page scrolls like any page. Order: intro, Socials, Work, Experience, 5 to 9. */
 .page {
   display: grid;
-  gap: 2rem;
-  padding: 4rem 1.5rem 3rem; /* room above for the theme button */
+  gap: 3rem;
+  padding: 4.5rem 1.5rem 4rem; /* room above for the theme button */
 }
 
+@media (min-width: 900px) {
+  .page {
+    width: min(max(40rem, 50vw), 56rem, 100% - 3rem);
+    margin: 0 auto;
+    padding: 5rem 0 6rem;
+  }
+}
+
+/* The intro: the photo in a circle, then the name, the designation and a few lines about me. */
 .profile {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 0.75rem;
-  max-width: 22rem;
-  padding: 1.25rem;
-  border-radius: 14px;
-  background: var(--surface);
 }
 
 .profile-photo {
@@ -126,9 +133,10 @@ body {
 
 .profile-name {
   margin: 0;
-  font-size: 1.75rem;
+  font-size: 2rem;
   font-weight: 700;
   line-height: 1.15;
+  letter-spacing: -0.02em;
 }
 
 .profile-role {
@@ -138,67 +146,17 @@ body {
 }
 
 .profile-about {
+  max-width: 40rem;
   margin: 0.5rem 0 0;
+  font-size: 1.05rem;
   line-height: 1.65;
   color: var(--text-secondary);
-}
-
-/* Big screens: the whole bento (the tall about-me card and the grid beside it) is one block in the
-   middle of the screen, about 4 of 8 columns wide (720px at 1440px), with empty space on both sides. */
-@media (min-width: 900px) {
-  .page {
-    grid-template-columns: 15rem minmax(0, 1fr);
-    align-items: stretch; /* the about card is as tall as the content on the right */
-    gap: 1rem;
-    /* 900-1199px: little space either side, 1.5rem each, and a block no wider than 64rem. */
-    width: min(64rem, 100% - 3rem);
-    margin: 0 auto;
-    padding: 4rem 0 6rem;
-  }
-
-  .profile {
-    max-width: none;
-  }
-
-  .profile-photo {
-    width: 6rem;
-    height: 6rem;
-  }
-
-  .profile-name {
-    font-size: 1.35rem;
-  }
-
-  .profile-role,
-  .profile-about {
-    font-size: 0.85rem;
-  }
-
-  .panel {
-    gap: 1.5rem;
-  }
-}
-
-/* Smaller screens: smaller social icons (22px on a big screen). */
-@media (max-width: 1199px) {
-  .social-card > svg:not(.social-link) {
-    width: 16px;
-    height: 16px;
-  }
-}
-
-/* From 1200px: the 8-column grid, the block spans 4 of the 8 columns (44rem or more). */
-@media (min-width: 1200px) {
-  .page {
-    grid-template-columns: 19rem minmax(0, 1fr);
-    width: min(max(44rem, 50vw), 100% - 3rem);
-  }
 }
 
 /* The right panel and its sections. */
 .panel {
   display: grid;
-  gap: 2.5rem;
+  gap: 3rem;
   align-content: start;
   min-width: 0;
 }
@@ -259,7 +217,7 @@ body {
 }
 
 .social-note {
-  font-size: 0.85rem;
+  font-size: 0.78rem;
   color: var(--text-secondary);
   overflow-wrap: anywhere;
 }
@@ -369,52 +327,10 @@ body {
   outline-offset: 3px;
 }
 
-/* In the bento the Socials are a row of five small tiles: the icon and the name (the phone tile also
-   shows the numbers). */
+/* Socials: the tiles side by side in one row on a big screen. */
 @media (min-width: 900px) {
   .social-cards {
     grid-template-columns: repeat(var(--tiles, 5), minmax(0, 1fr));
-    gap: 0.5rem;
-  }
-
-  /* The tiles' padding grows with the width of the row: tight on a laptop, roomy on a big screen. */
-  .social-cards {
-    container-type: inline-size;
-  }
-
-  .social-card {
-    padding: clamp(0.55rem, 2cqw, 1.25rem);
-    border-radius: 12px;
-  }
-
-  .social-card > svg:not(.social-link) {
-    margin-bottom: 0.7rem;
-  }
-
-  .social-card > .social-note,
-  .social-label {
-    font-size: 0.8rem;
-  }
-
-  .social-card > .social-note {
-    display: none;
-  }
-
-  .social-numbers {
-    flex-direction: column;
-    gap: 0;
-  }
-
-  .social-number {
-    font-size: clamp(0.55rem, 2.2cqw, 0.66rem);
-    white-space: nowrap;
-  }
-
-  .social-link {
-    top: clamp(0.55rem, 2cqw, 1.25rem);
-    right: clamp(0.55rem, 2cqw, 1.25rem);
-    width: 14px;
-    height: 14px;
   }
 }
 
@@ -429,6 +345,13 @@ body {
 
 .cards-2 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+/* Phones: the Work cards one under the other. */
+@media (max-width: 639px) {
+  .cards-2 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .cards > li {
@@ -665,98 +588,6 @@ body {
   color: var(--text-muted);
 }
 
-.panel-bottom {
-  display: grid;
-  gap: 2.5rem;
-  min-height: 0;
-}
-
-/* Big screens (and tall enough): the page itself never scrolls. The about card has a fixed height, the
-   right side is Socials and Work, and under them Experience (the only part that scrolls) beside 5 to 9. */
-@media (min-width: 900px) and (min-height: 720px) {
-  html,
-  body {
-    height: 100%;
-    overflow: hidden;
-  }
-
-  .page.home {
-    box-sizing: border-box;
-    height: 100dvh;
-    grid-template-rows: minmax(0, 1fr);
-    padding-block: 1.5rem;
-    overflow: hidden;
-  }
-
-  .page.home .profile {
-    box-sizing: border-box; /* its padding counts inside the height, so it ends where the right side ends */
-    height: 100%;
-    min-height: 0;
-    overflow: hidden;
-  }
-
-  .page.home .panel {
-    display: flex;
-    flex-direction: column;
-    gap: 1.25rem;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .page.home .panel > * {
-    flex: none;
-  }
-
-  .page.home .panel > .panel-bottom {
-    flex: 1;
-    /* Experience is only as tall as its text (it scrolls when the space runs out) and 5 to 9 under it
-       takes all the height that is left, never less than its own content. */
-    grid-template-rows: minmax(0, auto) minmax(min-content, 1fr);
-    gap: 1.25rem;
-  }
-
-  .panel-bottom > section {
-    display: flex;
-    flex-direction: column;
-    min-height: 0;
-  }
-
-  .panel-bottom .section-label {
-    flex: none;
-  }
-
-  /* Experience scrolls inside its own box. */
-  .experience-list {
-    flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 0.25rem;
-    scrollbar-width: thin;
-    scrollbar-color: var(--surface-hover) transparent;
-  }
-
-  /* 5 to 9: the board fills the height left under Experience. */
-  .personal-board {
-    flex: 1;
-    min-height: 0;
-  }
-}
-
-/* Shorter big screens: slimmer Work covers, so the Experience list keeps a useful height. */
-@media (min-width: 900px) and (min-height: 720px) and (max-height: 960px) {
-  .page.home .project-cover {
-    aspect-ratio: 16 / 4;
-  }
-
-  .page.home .project-heading {
-    font-size: 0.9rem;
-  }
-
-  .page.home .project-badges {
-    margin-top: 0.2rem;
-  }
-}
-
 /* 5 to 9: a board of tilted photo prints on a dotted panel, and a line of text under it. */
 .personal {
   display: flex;
@@ -765,8 +596,7 @@ body {
 
 .personal-board {
   position: relative;
-  flex: 1;
-  min-height: 8.5rem;
+  aspect-ratio: 2 / 1;
   overflow: hidden;
   border-radius: 14px;
   background:
@@ -826,19 +656,12 @@ body {
 /* Phones: a taller board, so the photos have room. */
 @media (max-width: 899px) {
   .personal-board {
-    min-height: 16rem;
+    aspect-ratio: 1.15 / 1;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .print {
     transition: none;
-  }
-}
-
-/* Short big screens: only the first line of the 5 to 9 text, to leave room for Experience. */
-@media (min-width: 900px) and (min-height: 720px) and (max-height: 960px) {
-  .personal-text span {
-    display: none;
   }
 }
