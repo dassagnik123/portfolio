@@ -1,6 +1,6 @@
 // A titled row of empty placeholder cards, to be filled later.
 export default function Cards({ title, count }) {
-  const id = `cards-${title.toLowerCase()}`;
+  const id = `cards-${title.toLowerCase().replace(/\s+/g, "-")}`;
   return (
     <section aria-labelledby={id}>
       <h2 id={id} className="section-label">
