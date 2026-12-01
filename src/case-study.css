@@ -200,9 +200,21 @@
   font-weight: 600;
 }
 
-/* Every slide starts at the same left edge as the cover (the text keeps a comfortable line length). */
 .cs-section {
   max-width: 68rem;
+}
+
+/* A text-only slide: a reading-width column in the middle of the screen, across and down (it starts
+   at the top if it is taller than the screen). The text itself stays left-aligned. */
+.cs-stage.is-centered {
+  display: flex;
+  flex-direction: column;
+  justify-content: safe center;
+}
+
+.cs-stage.is-centered > * {
+  width: 100%;
+  max-width: 46rem;
 }
 
 .cs-section.has-images {

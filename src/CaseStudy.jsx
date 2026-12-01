@@ -188,6 +188,8 @@ export default function CaseStudy({ slug }) {
 
   const labels = ["Overview", ...study.sections.map((sec) => sec.heading)];
   const last = slide === total - 1;
+  // A slide with only text sits in the middle of the screen; the cover and the picture slides start at the top.
+  const centered = slide > 0 && !study.sections[slide - 1].blocks.some((b) => b.type === "image");
 
   const onTouchEnd = (e) => {
     const start = touch.current;
@@ -220,7 +222,7 @@ export default function CaseStudy({ slug }) {
       <div
         ref={stageRef}
         key={slide}
-        className={`cs-stage ${dir >= 0 ? "from-right" : "from-left"}`}
+        className={`cs-stage ${dir >= 0 ? "from-right" : "from-left"}${centered ? " is-centered" : ""}`}
         onTouchStart={(e) => (touch.current = { x: e.touches[0].clientX, y: e.touches[0].clientY })}
         onTouchEnd={onTouchEnd}
       >
