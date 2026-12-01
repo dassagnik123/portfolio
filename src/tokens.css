@@ -95,7 +95,7 @@ body {
   align-items: flex-start;
   gap: 0.75rem;
   max-width: 22rem;
-  padding: 8px;
+  padding: 1.25rem;
   border-radius: 14px;
   background: var(--surface);
 }
@@ -143,7 +143,7 @@ body {
    middle of the screen, about 4 of 8 columns wide (720px at 1440px), with empty space on both sides. */
 @media (min-width: 900px) {
   .page {
-    grid-template-columns: 13.5rem minmax(0, 1fr);
+    grid-template-columns: 16rem minmax(0, 1fr);
     align-items: stretch; /* the about card is as tall as the content on the right */
     gap: 1rem;
     width: min(max(44rem, 50vw), 100% - 3rem);
@@ -346,7 +346,7 @@ body {
   }
 
   .social-card {
-    padding: 0.65rem;
+    padding: 0.55rem;
     border-radius: 12px;
   }
 
@@ -369,7 +369,7 @@ body {
   }
 
   .social-number {
-    font-size: 0.68rem;
+    font-size: 0.66rem;
     white-space: nowrap;
   }
 
