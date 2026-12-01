@@ -261,6 +261,12 @@ body {
 }
 
 /* The two phone numbers inside their one card: each is a link of its own. */
+.social-numbers {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.1rem 1rem;
+}
+
 .social-number {
   text-decoration: none;
 }
@@ -310,7 +316,7 @@ body {
 
 @media (min-width: 900px) {
   .social-cards {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(5, minmax(0, 1fr));
   }
 }
 

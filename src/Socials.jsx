@@ -61,11 +61,13 @@ export default function Socials() {
                 <LinkArrow />
                 <Icon name={item.icon} />
                 <span className="social-label">{item.label}</span>
-                {item.numbers.map((n) => (
-                  <a key={n.href} className="social-note social-number" href={n.href}>
-                    {n.text}
-                  </a>
-                ))}
+                <div className="social-numbers">
+                  {item.numbers.map((n) => (
+                    <a key={n.href} className="social-note social-number" href={n.href}>
+                      {n.text}
+                    </a>
+                  ))}
+                </div>
               </div>
             ) : (
               <a className="social-card" data-brand={item.icon} href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
