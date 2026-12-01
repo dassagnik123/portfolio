@@ -146,8 +146,8 @@ body {
     grid-template-columns: 13rem minmax(0, 1fr);
     align-items: stretch; /* the about card is as tall as the content on the right */
     gap: 1rem;
-    /* 900-1199px: a 6-column grid, the block spans 4 of the 6 columns (never below 40rem). */
-    width: min(max(40rem, 66.667vw), 100% - 3rem);
+    /* 900-1199px: little space either side, 1.5rem each, and a block no wider than 64rem. */
+    width: min(64rem, 100% - 3rem);
     margin: 0 auto;
     padding: 4rem 0 6rem;
   }
