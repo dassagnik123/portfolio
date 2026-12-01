@@ -17,7 +17,7 @@ const readRoute = () => {
 };
 
 // Bento version, work in progress. A tall "about me" card on the left; on the right the Socials tiles,
-// then rows of cards for Work, Experience and 5 to 9 (empty placeholders for now).
+// then Work, and Experience beside 5 to 9. On a big screen nothing scrolls except the Experience list.
 export default function App() {
   const [route, setRoute] = useState(readRoute);
 
@@ -44,13 +44,15 @@ export default function App() {
       ) : route?.page === "work" ? (
         <WorkPage />
       ) : (
-        <main className="page">
+        <main className="page home">
           <Profile />
           <div className="panel">
             <Socials />
             <Cards id="work" title="Work" count={2} projects={projects} seeAll="#/work" />
-            <Experience />
-            <Cards title="5 to 9" count={1} />
+            <div className="panel-bottom">
+              <Experience />
+              <Cards title="5 to 9" count={1} />
+            </div>
           </div>
         </main>
       )}

@@ -4,7 +4,6 @@ export const contact = {
   linkedin: "https://www.linkedin.com/in/sagnik-das-42b6261a3",
   twitter: "https://x.com/dasSagnik1999",
   phones: ["7595895302", "8617240715"],
-  resume: "/resume.pdf",
 };
 
 // The cards in the Socials section. `icon` is a key of ICONS in Socials.jsx.
@@ -18,8 +17,6 @@ export const socials = [
     label: "Phone",
     numbers: contact.phones.map((number) => ({ text: `${number.slice(0, 5)} ${number.slice(5)}`, href: `tel:+91${number}` })),
   },
-  // Hidden for now: remove `hidden` to show the Resume tile again.
-  { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true, hidden: true },
 ];
 
 // The projects shown in the Work section. `slug` is the case study address (#/case-study/<slug>).
