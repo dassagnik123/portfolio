@@ -284,17 +284,15 @@
   flex-direction: column;
   justify-content: center;
   gap: 0.2rem;
-  padding: 0.8rem 1.1rem;
-  border-radius: 4px;
-  background: var(--surface);
   color: var(--text-primary);
   font-weight: 600;
   text-decoration: none;
-  transition: background-color var(--duration-micro) ease;
 }
 
-.cs-link:hover {
-  background: var(--surface-hover);
+.cs-link:hover .cs-link-label,
+.cs-link:focus-visible .cs-link-label {
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .cs-next {

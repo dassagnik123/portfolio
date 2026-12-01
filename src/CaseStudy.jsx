@@ -232,11 +232,11 @@ export default function CaseStudy({ slug }) {
         {last && (
           <footer className="cs-foot">
             <a className="cs-link" href="#work">
-              ← Back to work
+              <span className="cs-link-label">← Back to work</span>
             </a>
             {next !== project && (
               <a className="cs-link cs-next" href={`#/case-study/${next.slug}`}>
-                <span className="cs-next-label">Next project →</span>
+                <span className="cs-link-label">Next project →</span>
                 <span className="cs-next-title">{next.heading ?? next.title}</span>
               </a>
             )}
