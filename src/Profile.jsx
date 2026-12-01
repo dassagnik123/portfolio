@@ -1,7 +1,7 @@
-// A keyword in the intro: a marker highlight sweeps across it, one keyword after another (the order
-// number sets when each one starts and which colour it gets; see .kw in tokens.css).
+// A keyword in the intro: a thin line draws under it, one keyword after another (the order number sets
+// when each one starts; see .kw in tokens.css).
 const Kw = ({ n, children }) => (
-  <mark className="kw" data-tone={n % 3} style={{ "--n": n }}>
+  <mark className="kw" style={{ "--n": n }}>
     {children}
   </mark>
 );

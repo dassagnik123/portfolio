@@ -12,11 +12,7 @@
   --frame: #ffffff;
   --section-gap: 4rem; /* space between two sections */
 
-  /* Highlighter-pen colours for the intro keywords, and the text colour that reads on them. */
-  --mark-yellow: #ffe066;
-  --mark-mint: #8fe3b0;
-  --mark-pink: #ff9eb5;
-  --on-mark: #111111;
+  --accent: #f5b942; /* the one accent colour: the line under the intro keywords */
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -169,16 +165,12 @@ body {
   color: var(--text-secondary);
 }
 
-/* Keywords in the intro: dark text on a highlighter-pen marker (yellow, mint, pink, one after the other)
-   that sweeps across from the left, each a little after the one before. It plays once when the page
-   opens. */
+/* Keywords in the intro: bright bold text with a thin amber line that draws itself underneath from the
+   left, each a little after the one before. It plays once when the page opens. */
 .kw {
-  --kw: var(--mark-yellow);
-  padding: 0.05em 0.25em;
-  margin: 0 -0.05em;
-  border-radius: 3px;
-  background: linear-gradient(var(--kw), var(--kw)) left center / 0% 100% no-repeat;
-  color: var(--on-mark);
+  padding-bottom: 0.12em;
+  background: linear-gradient(var(--accent), var(--accent)) left bottom / 0% 2px no-repeat;
+  color: var(--text-primary);
   font-weight: 600;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -186,24 +178,16 @@ body {
   animation-delay: calc(500ms + var(--n, 0) * 350ms);
 }
 
-.kw[data-tone="1"] {
-  --kw: var(--mark-mint);
-}
-
-.kw[data-tone="2"] {
-  --kw: var(--mark-pink);
-}
-
 @keyframes kw-sweep {
   to {
-    background-size: 100% 100%;
+    background-size: 100% 2px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .kw {
     animation: none;
-    background-size: 100% 100%;
+    background-size: 100% 2px;
   }
 }
 
