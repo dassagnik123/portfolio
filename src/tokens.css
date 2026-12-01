@@ -137,15 +137,16 @@ body {
   border-radius: 50%;
 }
 
-/* Zoomed in on the face. */
+/* Zoomed in on the face (a little less than before), in black and white. */
 .profile-photo img {
   display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 55% 56%;
-  scale: 2;
+  scale: 1.6;
   transform-origin: 55% 56%;
+  filter: grayscale(1);
 }
 
 .profile-name {
