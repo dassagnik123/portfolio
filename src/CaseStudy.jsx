@@ -126,6 +126,7 @@ export default function CaseStudy({ slug }) {
   const touch = useRef(null);
   const stageRef = useRef(null);
   const wheelLock = useRef(0);
+  const stripRef = useRef(null);
 
   const total = study ? study.sections.length + 1 : 0;
 
@@ -144,6 +145,15 @@ export default function CaseStudy({ slug }) {
   useEffect(() => {
     stageRef.current?.scrollTo(0, 0);
   }, [slide]);
+
+  // On a phone the slide names are one line that scrolls sideways: keep the current one in the middle.
+  useEffect(() => {
+    const strip = stripRef.current;
+    const tab = strip?.querySelector(".is-active");
+    if (!strip || !tab) return;
+    const calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    strip.scrollTo({ left: tab.offsetLeft - strip.clientWidth / 2 + tab.clientWidth / 2, behavior: calm ? "auto" : "smooth" });
+  }, [slide, study]);
 
   useEffect(() => {
     const onKey = (e) => {
@@ -210,7 +220,7 @@ export default function CaseStudy({ slug }) {
         <Chevron d="M15 6l-6 6 6 6" />
       </a>
       <nav className="cs-nav" aria-label="Slides">
-        <ul className="cs-sections">
+        <ul ref={stripRef} className="cs-sections">
           {labels.map((label, i) => (
             <li key={label}>
               <button type="button" className={`cs-tab${slide === i ? " is-active" : ""}`} aria-current={slide === i ? "true" : undefined} onClick={() => go(i)}>

@@ -418,6 +418,31 @@
   }
 }
 
+/* Phones and small tablets: the slide names are one line that scrolls sideways, with the current one in
+   the middle (the spacing at both ends lets the first and the last one reach the middle too). */
+@media (max-width: 899px) {
+  .cs-sections {
+    position: relative;
+    flex-wrap: nowrap;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-inline: 40%;
+    scrollbar-width: none;
+  }
+
+  .cs-sections::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cs-sections > li {
+    flex: none;
+  }
+
+  .cs-tab {
+    white-space: nowrap;
+  }
+}
+
 @media (max-width: 599px) {
   .cs-dots {
     display: none;
