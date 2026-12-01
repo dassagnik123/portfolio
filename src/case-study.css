@@ -1,0 +1,392 @@
+/* Case study page: a slide deck in the black Bento look. Colours come from tokens.css. */
+
+.cs {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+.cs-back-icon {
+  position: fixed;
+  top: 0.75rem;
+  left: 1rem;
+  z-index: 31;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 4px;
+  color: var(--text-primary);
+  transition: background-color var(--duration-micro) ease;
+}
+
+.cs-back-icon:hover {
+  background: var(--surface-hover);
+}
+
+.cs-back-icon:focus-visible,
+.cs-tab:focus-visible,
+.cs-step:focus-visible,
+.cs-link:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+/* Top bar: all the slide names at once, in the middle (room kept for the arrow and the theme button). */
+.cs-nav {
+  flex: none;
+  padding: 0.85rem 4rem;
+  background: var(--background);
+  box-shadow: 0 1px 0 var(--surface-hover);
+}
+
+.cs-sections {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.15rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-tab {
+  display: block;
+  padding: 0.35rem 0.7rem;
+  border: 0;
+  border-radius: 4px;
+  background: none;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-micro) ease,
+    color var(--duration-micro) ease;
+}
+
+.cs-tab:hover {
+  color: var(--text-primary);
+}
+
+.cs-tab.is-active {
+  background: var(--surface-hover);
+  color: var(--text-primary);
+}
+
+/* The slide: fills the space between the bars and scrolls inside when it is taller than the screen. */
+.cs-stage {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  padding: 2.5rem 1.5rem 2rem;
+  animation: cs-in 300ms ease both;
+}
+
+.cs-stage.from-left {
+  --cs-from: -2rem;
+}
+
+.cs-stage.from-right {
+  --cs-from: 2rem;
+}
+
+@keyframes cs-in {
+  from {
+    opacity: 0;
+    transform: translateX(var(--cs-from, 0));
+  }
+}
+
+.cs-stage > * {
+  max-width: 68rem;
+  margin-inline: auto;
+}
+
+.cs-cover-slide {
+  display: grid;
+  gap: 2rem;
+}
+
+.cs-cover-side {
+  display: grid;
+  gap: 1.25rem;
+  align-content: start;
+}
+
+.cs-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.cs-tags li {
+  padding: 0.25rem 0.7rem;
+  border-radius: 4px;
+  background: var(--surface);
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.cs-title {
+  margin: 0;
+  max-width: 22ch;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.cs-sub {
+  margin: 1rem 0 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.cs-story {
+  margin: 1.5rem 0 0;
+  max-width: 40rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.cs-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  background: var(--surface);
+  pointer-events: none;
+}
+
+.cs-overview {
+  padding: 1.25rem;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.cs-overview dl {
+  display: grid;
+  gap: 0.85rem;
+  margin: 0;
+}
+
+.cs-overview dt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+}
+
+.cs-overview dd {
+  margin: 0.2rem 0 0;
+}
+
+.cs-overview dd a {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.cs-section {
+  max-width: 48rem;
+}
+
+.cs-section.has-images {
+  display: grid;
+  gap: 1.5rem 3rem;
+  max-width: 68rem;
+}
+
+.cs-heading {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.cs-thread,
+.cs-shots {
+  display: grid;
+  gap: 1.1rem;
+  align-content: start;
+}
+
+.cs-text {
+  margin: 0;
+  max-width: 44rem;
+  font-size: 1.15rem;
+  line-height: 1.7;
+  white-space: pre-line;
+  text-wrap: pretty;
+}
+
+.cs-figure {
+  margin: 0;
+  padding: 0.6rem;
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.cs-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.cs-figure figcaption {
+  padding: 0.7rem 0.25rem 0.1rem;
+  font-size: 0.85rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.cs-foot {
+  margin-top: 3rem;
+  padding-top: 1.5rem;
+  box-shadow: 0 -1px 0 var(--surface-hover);
+}
+
+.cs-link {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+/* Arrow buttons, dots and the hint under the slide. */
+.cs-controls {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+  padding: 0.7rem 1.5rem;
+  background: var(--background);
+  box-shadow: 0 -1px 0 var(--surface-hover);
+}
+
+.cs-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.cs-step {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition:
+    background-color var(--duration-micro) ease,
+    opacity var(--duration-micro) ease;
+}
+
+.cs-step:hover:not(:disabled) {
+  background: var(--surface-hover);
+}
+
+.cs-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.cs-dots {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.cs-dots i {
+  width: 0.4rem;
+  height: 0.4rem;
+  border-radius: 999px;
+  background: var(--surface-hover);
+  transition:
+    width var(--duration-micro) ease,
+    background-color var(--duration-micro) ease;
+}
+
+.cs-dots i.is-active {
+  width: 1.4rem;
+  background: var(--text-primary);
+}
+
+.cs-hint {
+  margin: 0;
+  font-size: 0.8rem;
+  text-align: center;
+  color: var(--text-secondary);
+}
+
+.cs-hint-swipe {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .cs-hint-keys {
+    display: none;
+  }
+
+  .cs-hint-swipe {
+    display: inline;
+  }
+}
+
+@media (min-width: 900px) {
+  .cs-stage {
+    padding: 3rem 3rem 2.5rem;
+  }
+
+  .cs-cover-slide {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+    gap: 3.5rem;
+    align-items: start;
+  }
+
+  .cs-section.has-images {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .cs-section.has-images .cs-heading {
+    grid-column: 1 / -1;
+    margin-bottom: 0.5rem;
+  }
+}
+
+@media (max-width: 599px) {
+  .cs-dots {
+    display: none;
+  }
+
+  .cs-steps {
+    gap: 3rem;
+  }
+
+  .cs-nav {
+    padding-inline: 3.6rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cs-stage {
+    animation: none;
+  }
+}

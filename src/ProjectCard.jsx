@@ -1,0 +1,40 @@
+import { useEffect, useRef } from "react";
+
+// A Work card: the walkthrough video as the cover (muted, looping, only playing while on screen and
+// not at all with reduced motion; the screenshot is its poster), then the name and tags.
+export default function ProjectCard({ project }) {
+  const ref = useRef(null);
+  useEffect(() => {
+    const video = ref.current;
+    if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) video.play().catch(() => {});
+        else video.pause();
+      },
+      { threshold: 0.25 },
+    );
+    io.observe(video);
+    return () => io.disconnect();
+  }, []);
+
+  return (
+    <a className="card project-card" href={`#/case-study/${project.slug}`}>
+      <video
+        ref={ref}
+        className="project-cover"
+        style={{ aspectRatio: project.videoRatio }}
+        src={project.video}
+        poster={project.image}
+        aria-label={project.imageAlt}
+        muted
+        loop
+        playsInline
+        preload="metadata"
+        disablePictureInPicture
+      />
+      <span className="card-title">{project.name}</span>
+      <span className="project-tags">{project.tags.join(" · ")}</span>
+    </a>
+  );
+}

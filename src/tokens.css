@@ -416,7 +416,12 @@ body {
   grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+.cards > li {
+  display: flex;
+}
+
 .card {
+  flex: 1;
   display: flex;
   align-items: flex-end;
   min-height: 7.5rem;
@@ -439,6 +444,56 @@ body {
 
   .social-card:hover,
   .social-card:focus-visible {
+    translate: none;
+  }
+}
+
+/* A project in the Work row: the cover video, then the name and the tags. */
+.project-card {
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.35rem;
+  padding: 0.6rem 0.6rem 1rem;
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-micro) ease,
+    translate var(--duration-micro) ease;
+}
+
+.project-card:hover {
+  background: var(--surface-hover);
+  translate: 0 -2px;
+}
+
+.project-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  background: var(--surface-hover);
+  pointer-events: none;
+}
+
+.project-card .card-title {
+  padding-inline: 0.4rem;
+  color: var(--text-primary);
+}
+
+.project-tags {
+  padding-inline: 0.4rem;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card:hover {
     translate: none;
   }
 }

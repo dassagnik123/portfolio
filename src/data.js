@@ -20,3 +20,17 @@ export const socials = [
   },
   { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true },
 ];
+
+// The projects shown in the Work section. `slug` is the case study address (#/case-study/<slug>).
+export const projects = [
+  {
+    slug: "customer-support",
+    name: "Customer support dashboard",
+    title: "Agents couldn't see which tickets were about to breach — so I made urgency impossible to miss",
+    image: "/projects/cs-dashboard.png",
+    video: "/projects/customer-support-walkthrough.mp4",
+    videoRatio: "1440 / 1024",
+    imageAlt: "Support dashboard with SLA-at-risk and unassigned ticket queues, workload tiles and status charts",
+    tags: ["UI/UX", "Dashboard", "Customer Support"],
+  },
+];
