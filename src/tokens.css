@@ -9,6 +9,8 @@
   --text-secondary: #555555;
   --focus: #1a1a1a;
   --duration-micro: 150ms;
+  --duration-wipe: 350ms;
+  --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
 
   /* Each product's own colour, and the text colour that reads on it (shown on card hover). */
   --brand-x: #000000;
@@ -188,7 +190,7 @@ body {
   color: var(--text-primary);
   text-decoration: none;
   transition:
-    background-color var(--duration-micro) ease,
+    color var(--duration-micro) ease 80ms,
     translate var(--duration-micro) ease;
 }
 
@@ -225,9 +227,31 @@ body {
   opacity: 1;
 }
 
+/* The brand colour wipes in from the left on hover, and leaves towards the right. */
+.social-card {
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.social-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--brand, var(--surface-hover));
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform var(--duration-wipe) var(--ease-wipe);
+}
+
+.social-card:hover::before,
+.social-card:focus-visible::before {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
 .social-card:hover,
 .social-card:focus-visible {
-  background: var(--brand, var(--surface-hover));
   color: var(--on-brand, var(--text-primary));
   translate: 0 -2px;
 }
@@ -270,7 +294,8 @@ body {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .social-card {
+  .social-card,
+  .social-card::before {
     transition: none;
   }
 
