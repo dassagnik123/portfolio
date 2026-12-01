@@ -756,7 +756,7 @@ body {
   }
 }
 
-/* Mobile: the Socials are only icons, in a row that wraps. One phone icon (it calls the first number). */
+/* Mobile: the Socials are only icons, in a row that wraps, each always in its product colour. One phone icon (it calls the first number). */
 .social-cards > .social-single {
   display: none;
 }
@@ -797,6 +797,15 @@ body {
   .social-note,
   .social-link {
     display: none;
+  }
+
+  /* On a phone the product colour is always on, not only on hover. */
+  .social-card {
+    color: var(--on-brand);
+  }
+
+  .social-card::before {
+    transform: scaleX(1);
   }
 }
 
