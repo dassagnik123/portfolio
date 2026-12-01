@@ -224,7 +224,8 @@ body {
 }
 
 .social-card:hover .social-link,
-.social-card:focus-visible .social-link {
+.social-card:focus-visible .social-link,
+.social-card:has(:focus-visible) .social-link {
   opacity: 1;
 }
 
@@ -246,19 +247,33 @@ body {
 }
 
 .social-card:hover::before,
-.social-card:focus-visible::before {
+.social-card:focus-visible::before,
+.social-card:has(:focus-visible)::before {
   transform: scaleX(1);
   transform-origin: left;
 }
 
 .social-card:hover,
-.social-card:focus-visible {
+.social-card:focus-visible,
+.social-card:has(:focus-visible) {
   color: var(--on-brand, var(--text-primary));
   translate: 0 -2px;
 }
 
+/* The two phone numbers inside their one card: each is a link of its own. */
+.social-number {
+  text-decoration: none;
+}
+
+.social-number:hover,
+.social-number:focus-visible {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .social-card:hover .social-note,
-.social-card:focus-visible .social-note {
+.social-card:focus-visible .social-note,
+.social-card:has(:focus-visible) .social-note {
   color: inherit;
   opacity: 0.85;
 }

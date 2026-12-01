@@ -12,11 +12,11 @@ export const socials = [
   { icon: "x", label: "X", note: "@dasSagnik1999", href: contact.twitter, external: true },
   { icon: "linkedin", label: "LinkedIn", note: "Sagnik Das", href: contact.linkedin, external: true },
   { icon: "gmail", label: "Gmail", note: "Send an email", href: `mailto:${contact.email}` },
-  ...contact.phones.map((number) => ({
+  // One card for both numbers: each number is its own call link.
+  {
     icon: "phone",
     label: "Phone",
-    note: `${number.slice(0, 5)} ${number.slice(5)}`,
-    href: `tel:+91${number}`,
-  })),
+    numbers: contact.phones.map((number) => ({ text: `${number.slice(0, 5)} ${number.slice(5)}`, href: `tel:+91${number}` })),
+  },
   { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true },
 ];

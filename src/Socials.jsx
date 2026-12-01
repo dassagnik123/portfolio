@@ -37,6 +37,16 @@ function Icon({ name }) {
   );
 }
 
+// The arrow in a card's top-right corner, shown on hover.
+function LinkArrow() {
+  return (
+    <svg className="social-link" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+      <path d="M7 17L17 7" />
+      <path d="M7 7h10v10" />
+    </svg>
+  );
+}
+
 export default function Socials() {
   return (
     <section className="socials" aria-labelledby="socials-heading">
@@ -45,16 +55,26 @@ export default function Socials() {
       </h2>
       <ul className="social-cards">
         {socials.map((item) => (
-          <li key={item.href}>
-            <a className="social-card" data-brand={item.icon} href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
-              <svg className="social-link" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                <path d="M7 17L17 7" />
-                <path d="M7 7h10v10" />
-              </svg>
-              <Icon name={item.icon} />
-              <span className="social-label">{item.label}</span>
-              <span className="social-note">{item.note}</span>
-            </a>
+          <li key={item.label}>
+            {item.numbers ? (
+              <div className="social-card" data-brand={item.icon}>
+                <LinkArrow />
+                <Icon name={item.icon} />
+                <span className="social-label">{item.label}</span>
+                {item.numbers.map((n) => (
+                  <a key={n.href} className="social-note social-number" href={n.href}>
+                    {n.text}
+                  </a>
+                ))}
+              </div>
+            ) : (
+              <a className="social-card" data-brand={item.icon} href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+                <LinkArrow />
+                <Icon name={item.icon} />
+                <span className="social-label">{item.label}</span>
+                <span className="social-note">{item.note}</span>
+              </a>
+            )}
           </li>
         ))}
       </ul>
