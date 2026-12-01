@@ -4,7 +4,8 @@
   color-scheme: light;
   --background: #ffffff;
   --text-primary: #1a1a1a;
-  --surface-hover: rgba(26, 26, 26, 0.07);
+  --surface: rgba(26, 26, 26, 0.04);
+  --surface-hover: rgba(26, 26, 26, 0.08);
   --text-secondary: #555555;
   --focus: #1a1a1a;
   --duration-micro: 150ms;
@@ -14,7 +15,8 @@
   color-scheme: dark;
   --background: #121212;
   --text-primary: #f2f2f2;
-  --surface-hover: rgba(242, 242, 242, 0.1);
+  --surface: rgba(242, 242, 242, 0.06);
+  --surface-hover: rgba(242, 242, 242, 0.12);
   --text-secondary: #b5b5b5;
   --focus: #f2f2f2;
 }
@@ -131,5 +133,89 @@ body {
     position: sticky;
     top: 4rem;
     align-self: start;
+  }
+}
+
+/* The right panel and its sections. */
+.panel {
+  display: grid;
+  gap: 2.5rem;
+  align-content: start;
+  min-width: 0;
+}
+
+.section-label {
+  margin: 0 0 0.9rem;
+  font-size: 0.8rem;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: var(--text-secondary);
+}
+
+.social-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.social-cards li {
+  display: flex;
+}
+
+.social-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 1.1rem;
+  border-radius: 14px;
+  background: var(--surface);
+  color: var(--text-primary);
+  text-decoration: none;
+  transition:
+    background-color var(--duration-micro) ease,
+    translate var(--duration-micro) ease;
+}
+
+.social-card svg {
+  margin-bottom: 1.4rem;
+}
+
+.social-label {
+  font-weight: 600;
+}
+
+.social-note {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  overflow-wrap: anywhere;
+}
+
+.social-card:hover {
+  background: var(--surface-hover);
+  translate: 0 -2px;
+}
+
+.social-card:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
+
+@media (min-width: 900px) {
+  .social-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .social-card {
+    transition: none;
+  }
+
+  .social-card:hover {
+    translate: none;
   }
 }
