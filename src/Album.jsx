@@ -36,9 +36,18 @@ export default function Album({ origin, onClose }) {
     return () => grow.cancel();
   }, [origin]);
 
-  // Bring the album into view when it opens.
+  // On a phone the album is a modal over the whole screen: the page behind stays still while it is open.
+  // On a bigger screen it sits over the Experience and 5 to 9 sections, so it is scrolled into view instead.
   useEffect(() => {
+    if (window.matchMedia("(max-width: 639px)").matches) {
+      const before = document.body.style.overflow;
+      document.body.style.overflow = "hidden";
+      return () => {
+        document.body.style.overflow = before;
+      };
+    }
     panelRef.current.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
+    return undefined;
   }, []);
 
   // Shrink back into the board, then go.

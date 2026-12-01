@@ -205,9 +205,12 @@
   translate: 0 -50%;
 }
 
-@media (max-width: 599px) {
+/* Phones: a modal over the whole screen, with the page dimmed behind it, not a panel over two sections. */
+@media (max-width: 639px) {
   .album {
-    inset: -0.5rem;
+    position: fixed;
+    inset: 0.75rem;
+    box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.88);
   }
 
   .album-grid {
