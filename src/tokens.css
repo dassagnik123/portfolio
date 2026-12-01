@@ -17,6 +17,7 @@
   --on-brand-x: #ffffff;
   --brand-linkedin: #0a66c2;
   --brand-gmail: #ea4335;
+  --brand-phone: #16a34a;
   --brand-resume: #0f766e;
   --on-brand-light: #ffffff;
 }
@@ -277,6 +278,11 @@ body {
   --on-brand: var(--on-brand-light);
 }
 
+.social-card[data-brand="phone"] {
+  --brand: var(--brand-phone);
+  --on-brand: var(--on-brand-light);
+}
+
 .social-card[data-brand="resume"] {
   --brand: var(--brand-resume);
   --on-brand: var(--on-brand-light);
@@ -289,7 +295,7 @@ body {
 
 @media (min-width: 900px) {
   .social-cards {
-    grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
