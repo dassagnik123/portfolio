@@ -32,8 +32,8 @@ export default function ProjectCard({ project }) {
         preload="metadata"
         disablePictureInPicture
       />
-      <span className="card-title">{project.name}</span>
-      <span className="project-tags">{project.tags.join(" · ")}</span>
+      <span className="project-badge">{project.badge}</span>
+      <span className="card-title project-heading">{project.heading}</span>
     </a>
   );
 }

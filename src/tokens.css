@@ -488,10 +488,22 @@ body {
   color: var(--text-primary);
 }
 
-.project-tags {
-  padding-inline: 0.4rem;
-  font-size: 0.75rem;
+/* The badge (what kind of project) above the problem-statement heading. */
+.project-badge {
+  margin: 0.35rem 0.4rem 0;
+  padding: 0.2rem 0.6rem;
+  border-radius: 4px;
+  background: var(--surface-hover);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
   color: var(--text-secondary);
+}
+
+.project-heading {
+  font-size: 1rem;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
 @media (prefers-reduced-motion: reduce) {

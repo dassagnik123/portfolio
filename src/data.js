@@ -26,7 +26,9 @@ export const socials = [
 export const projects = [
   {
     slug: "customer-support",
-    name: "Customer support dashboard",
+    badge: "Customer support",
+    // The card heading: the problem statement, short. `title` is the full headline of the case study.
+    heading: "Agents couldn't see which tickets were about to breach",
     title: "Agents couldn't see which tickets were about to breach — so I made urgency impossible to miss",
     image: "/projects/cs-dashboard.png",
     video: "/projects/customer-support-walkthrough.mp4",
@@ -36,7 +38,8 @@ export const projects = [
   },
   {
     slug: "hiring",
-    name: "Recruitment and onboarding",
+    badge: "HR tech",
+    heading: "Hiring was scattered across docs, sheets and email",
     title: "One place to run hiring, with AI that helps and people who decide",
     image: "/projects/rec-dashboard.png",
     video: "/projects/keross-walkthrough.mp4",
