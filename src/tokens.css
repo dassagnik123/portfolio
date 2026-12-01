@@ -5,6 +5,7 @@
   --background: #ffffff;
   --text-primary: #1a1a1a;
   --surface-hover: rgba(26, 26, 26, 0.07);
+  --text-secondary: #555555;
   --focus: #1a1a1a;
   --duration-micro: 150ms;
 }
@@ -14,6 +15,7 @@
   --background: #121212;
   --text-primary: #f2f2f2;
   --surface-hover: rgba(242, 242, 242, 0.1);
+  --text-secondary: #b5b5b5;
   --focus: #f2f2f2;
 }
 
@@ -23,6 +25,7 @@ body {
   min-height: 100%;
   background: var(--background);
   color: var(--text-primary);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   transition:
     background-color var(--duration-micro) ease,
     color var(--duration-micro) ease;
@@ -60,4 +63,73 @@ body {
 .theme-toggle:focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
+}
+
+/* Page: the profile column on the left, the rest of the page to its right. */
+.page {
+  display: grid;
+  gap: 2rem;
+  padding: 2rem 1.5rem;
+}
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.75rem;
+  max-width: 22rem;
+}
+
+.profile-photo {
+  display: block;
+  width: 8rem;
+  height: 8rem;
+  margin-bottom: 0.75rem;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+/* Zoomed in on the face. */
+.profile-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 56%;
+  scale: 2;
+  transform-origin: 55% 56%;
+}
+
+.profile-name {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.profile-role {
+  margin: 0;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.profile-about {
+  margin: 0.5rem 0 0;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+@media (min-width: 900px) {
+  .page {
+    grid-template-columns: 22rem minmax(0, 1fr);
+    gap: 4rem;
+    padding: 4rem 3rem;
+  }
+
+  /* The profile stays in view on the left. */
+  .profile {
+    position: sticky;
+    top: 4rem;
+    align-self: start;
+  }
 }

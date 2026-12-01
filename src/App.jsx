@@ -1,6 +1,14 @@
+import Profile from "./Profile.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
 
-// Blank starting point for the Bento version: just the theme changer in the top-right corner.
+// Bento version, work in progress: the profile on the left, the theme changer in the top-right corner.
 export default function App() {
-  return <ThemeToggle />;
+  return (
+    <>
+      <ThemeToggle />
+      <main className="page">
+        <Profile />
+      </main>
+    </>
+  );
 }
