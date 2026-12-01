@@ -1,0 +1,65 @@
+/* Design tokens. The theme is the data-theme attribute on <html> (set before first paint in index.html). */
+:root,
+:root[data-theme="light"] {
+  color-scheme: light;
+  --background: #ffffff;
+  --text-primary: #1a1a1a;
+  --border: rgba(26, 26, 26, 0.18);
+  --surface-hover: rgba(26, 26, 26, 0.07);
+  --focus: #1a1a1a;
+  --duration-micro: 150ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #121212;
+  --text-primary: #f2f2f2;
+  --border: rgba(242, 242, 242, 0.22);
+  --surface-hover: rgba(242, 242, 242, 0.1);
+  --focus: #f2f2f2;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--background);
+  color: var(--text-primary);
+  transition:
+    background-color var(--duration-micro) ease,
+    color var(--duration-micro) ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body {
+    transition: none;
+  }
+}
+
+.theme-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--background);
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-micro) ease;
+}
+
+.theme-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.theme-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 3px;
+}
