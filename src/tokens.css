@@ -134,7 +134,7 @@ body {
   height: 8rem;
   margin-bottom: 0.75rem;
   overflow: hidden;
-  border-radius: 50%;
+  border-radius: 14px;
 }
 
 /* Zoomed in on the face (a little less than before), in black and white. */
