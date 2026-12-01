@@ -60,6 +60,18 @@ body {
   }
 }
 
+/* The theme change is a circle that grows from the button (see setTheme in theme.js): the old page stays
+   still underneath and the new one is revealed through the growing circle, so no cross-fade. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 2;
+}
+
 .theme-toggle {
   position: fixed;
   top: 1rem;

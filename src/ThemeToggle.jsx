@@ -8,7 +8,10 @@ export default function ThemeToggle() {
   const theme = useTheme();
   const next = theme === "dark" ? "light" : "dark";
   return (
-    <button type="button" className="theme-toggle" onClick={() => setTheme(next)} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
+    <button type="button" className="theme-toggle" onClick={(e) => {
+        const box = e.currentTarget.getBoundingClientRect();
+        setTheme(next, { x: box.left + box.width / 2, y: box.top + box.height / 2 });
+      }} aria-label={`Switch to ${next} theme`} title={`Switch to ${next} theme`}>
       <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
         {(next === "light" ? SUN : MOON).map((d) => (
           <path key={d} d={d} />
