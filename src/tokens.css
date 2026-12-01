@@ -11,6 +11,12 @@
   --focus: #1a1a1a;
   --frame: #ffffff;
   --section-gap: 4rem; /* space between two sections */
+
+  /* Highlighter-pen colours for the intro keywords, and the text colour that reads on them. */
+  --mark-yellow: #ffe066;
+  --mark-mint: #8fe3b0;
+  --mark-pink: #ff9eb5;
+  --on-mark: #111111;
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -163,16 +169,16 @@ body {
   color: var(--text-secondary);
 }
 
-/* Keywords in the intro: white text on a marker highlight in the exact product colour (LinkedIn blue, Gmail red,
-   Resume teal, one after the other), sweeping across from the left, each a little after the one
-   before. It plays once when the page opens. */
+/* Keywords in the intro: dark text on a highlighter-pen marker (yellow, mint, pink, one after the other)
+   that sweeps across from the left, each a little after the one before. It plays once when the page
+   opens. */
 .kw {
-  --kw: var(--brand-linkedin);
+  --kw: var(--mark-yellow);
   padding: 0.05em 0.25em;
   margin: 0 -0.05em;
   border-radius: 3px;
   background: linear-gradient(var(--kw), var(--kw)) left center / 0% 100% no-repeat;
-  color: var(--on-brand-light);
+  color: var(--on-mark);
   font-weight: 600;
   -webkit-box-decoration-break: clone;
   box-decoration-break: clone;
@@ -181,11 +187,11 @@ body {
 }
 
 .kw[data-tone="1"] {
-  --kw: var(--brand-gmail);
+  --kw: var(--mark-mint);
 }
 
 .kw[data-tone="2"] {
-  --kw: var(--brand-resume);
+  --kw: var(--mark-pink);
 }
 
 @keyframes kw-sweep {
