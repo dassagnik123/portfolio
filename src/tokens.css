@@ -576,8 +576,9 @@ body {
 /* Experience: one full-width card per role. */
 .experience-list {
   display: grid;
-  grid-auto-rows: max-content;
-  align-content: start;
+  /* The cards grow to fill the box when there is room, so Experience ends level with the other two
+     sections; when the text is taller than the box, it scrolls. */
+  grid-auto-rows: minmax(max-content, 1fr);
   gap: 0.5rem;
   margin: 0;
   padding: 0;
