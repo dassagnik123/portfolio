@@ -1,9 +1,8 @@
 import { useEffect, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
+import AfterWork from "./AfterWork.jsx";
 import Cards from "./Cards.jsx";
-import Experience from "./Experience.jsx";
 import { projects } from "./data.js";
-import PersonalSection from "./PersonalSection.jsx";
 import Profile from "./Profile.jsx";
 import Socials from "./Socials.jsx";
 import ThemeToggle from "./ThemeToggle.jsx";
@@ -50,8 +49,7 @@ export default function App() {
           <div className="panel">
             <Socials />
             <Cards id="work" title="Work" count={2} projects={projects} seeAll="#/work" />
-            <Experience />
-            <PersonalSection />
+            <AfterWork />
           </div>
         </main>
       )}

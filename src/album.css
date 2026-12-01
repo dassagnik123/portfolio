@@ -1,8 +1,15 @@
 /* The album: the 5 to 9 board grown big, with category badges on top. */
 
+/* Over the Experience and 5 to 9 sections only (their wrapper is the positioning box). */
+.after-work {
+  position: relative;
+  display: grid;
+  gap: var(--section-gap);
+}
+
 .album {
-  position: fixed;
-  inset: 1rem;
+  position: absolute;
+  inset: -1rem;
   z-index: 80;
   display: flex;
   flex-direction: column;
@@ -11,7 +18,7 @@
   background:
     radial-gradient(var(--surface-hover) 1px, transparent 1px) 0 0 / 14px 14px,
     var(--background);
-  box-shadow: 0 0 0 100vmax rgba(0, 0, 0, 0.88);
+  box-shadow: 0 0 0 1px var(--surface-hover);
 }
 
 .album-head {
@@ -103,29 +110,37 @@
 
 .album-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr));
-  gap: 1.5rem 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
+  gap: 2rem 1.25rem;
   margin: 0;
-  padding: 0.5rem;
+  padding: 0.75rem;
   list-style: none;
 }
 
-/* The prints reuse the board's look; here they are in a grid, each with its own small tilt. */
+/* The prints reuse the board's look. They sit loosely on the grid: each is nudged, tilted and sized a
+   little differently, so the album looks scattered, not lined up. */
 .album-grid li {
   display: flex;
+  justify-content: center;
+  translate: var(--dx, 0) var(--dy, 0);
 }
 
 .album-print {
   position: relative;
-  width: 100%;
+  width: calc(100% * var(--size, 1));
   border: 0;
   cursor: pointer;
   rotate: var(--tilt, 0deg);
+  transition:
+    rotate var(--duration-wipe) var(--ease-wipe),
+    scale var(--duration-wipe) var(--ease-wipe);
 }
 
 @media (hover: hover) {
   .album-print:hover {
     z-index: 2;
+    rotate: 0deg;
+    scale: 1.08;
   }
 }
 
@@ -200,12 +215,12 @@
 
 @media (max-width: 599px) {
   .album {
-    inset: 0.5rem;
+    inset: -0.5rem;
   }
 
   .album-grid {
-    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
-    gap: 1.1rem 0.9rem;
+    grid-template-columns: repeat(auto-fill, minmax(5.5rem, 1fr));
+    gap: 1rem 0.7rem;
   }
 }
 

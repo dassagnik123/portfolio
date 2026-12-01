@@ -4,13 +4,21 @@ import Viewer from "./Viewer.jsx";
 
 const CATEGORIES = ["All", ...new Set(allPhotos.map((p) => p.label))];
 
-// The clip that matches the board the album grows out of (and shrinks back into).
-const insetFor = (rect) =>
-  `inset(${rect.top}px ${window.innerWidth - rect.right}px ${window.innerHeight - rect.bottom}px ${rect.left}px round 14px)`;
+// The clip that matches the board the album grows out of (and shrinks back into), measured from the
+// album's own corner.
+const insetFor = (from, panel) =>
+  `inset(${from.top - panel.top}px ${panel.right - from.right}px ${panel.bottom - from.bottom}px ${from.left - panel.left}px round 14px)`;
 const FULL = "inset(0px 0px 0px 0px round 14px)";
 
-// The 5 to 9 board grown big: the same dotted panel, category badges on top and every photo as a
-// tilted print. Click a photo to enlarge it. `origin` is the board's rectangle, for the grow animation.
+// A steady "random" number from 0 to 1 for photo i, so the scatter looks the same every time.
+const rand = (i, k) => {
+  const x = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453;
+  return x - Math.floor(x);
+};
+
+// The 5 to 9 board grown big: it covers the Experience and 5 to 9 sections it sits in. The same dotted
+// panel, category badges on top and every photo as a tilted print, scattered. Click a photo to enlarge
+// it. `origin` is the board's rectangle, for the grow animation.
 export default function Album({ origin, onClose }) {
   const panelRef = useRef(null);
   const closing = useRef(false);
@@ -24,17 +32,13 @@ export default function Album({ origin, onClose }) {
   useEffect(() => {
     const panel = panelRef.current;
     if (!origin || calm()) return undefined;
-    const grow = panel.animate([{ clipPath: insetFor(origin) }, { clipPath: FULL }], { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
+    const grow = panel.animate([{ clipPath: insetFor(origin, panel.getBoundingClientRect()) }, { clipPath: FULL }], { duration: 520, easing: "cubic-bezier(0.22, 1, 0.36, 1)" });
     return () => grow.cancel();
   }, [origin]);
 
-  // The page behind does not scroll while the album is open.
+  // Bring the album into view when it opens.
   useEffect(() => {
-    const before = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = before;
-    };
+    panelRef.current.scrollIntoView({ block: "nearest", behavior: calm() ? "auto" : "smooth" });
   }, []);
 
   // Shrink back into the board, then go.
@@ -45,7 +49,7 @@ export default function Album({ origin, onClose }) {
       return;
     }
     closing.current = true;
-    const shrink = panelRef.current.animate([{ clipPath: FULL }, { clipPath: insetFor(origin) }], {
+    const shrink = panelRef.current.animate([{ clipPath: FULL }, { clipPath: insetFor(origin, panelRef.current.getBoundingClientRect()) }], {
       duration: 380,
       easing: "cubic-bezier(0.65, 0, 0.35, 1)",
       fill: "forwards",
@@ -63,7 +67,7 @@ export default function Album({ origin, onClose }) {
   const move = useCallback((step) => setOpen((i) => (i === null ? i : (i + step + photos.length) % photos.length)), [photos.length]);
 
   return (
-    <div ref={panelRef} className="album" role="dialog" aria-modal="true" aria-label="All photos">
+    <div ref={panelRef} className="album" role="dialog" aria-label="All photos">
       <header className="album-head">
         <div className="album-badges" role="group" aria-label="Categories">
           {CATEGORIES.map((name) => (
@@ -80,7 +84,15 @@ export default function Album({ origin, onClose }) {
       <div className="album-scroll">
         <ul className="album-grid">
           {photos.map((photo, i) => (
-            <li key={photo.src} style={{ "--tilt": `${((i * 7) % 9) - 4}deg` }}>
+            <li
+              key={photo.src}
+              style={{
+                "--tilt": `${((rand(i, 3) - 0.5) * 24).toFixed(1)}deg`,
+                "--dx": `${((rand(i, 1) - 0.5) * 48).toFixed(0)}px`,
+                "--dy": `${((rand(i, 2) - 0.5) * 64).toFixed(0)}px`,
+                "--size": (0.8 + rand(i, 4) * 0.4).toFixed(2),
+              }}
+            >
               <button type="button" className="print album-print" aria-label={`Open ${photo.label} photo ${i + 1}`} onClick={() => setOpen(i)}>
                 <img src={photo.thumb} alt="" loading="lazy" draggable={false} />
               </button>
