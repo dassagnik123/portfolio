@@ -345,8 +345,13 @@ body {
     gap: 0.5rem;
   }
 
+  /* The tiles' padding grows with the width of the row: tight on a laptop, roomy on a big screen. */
+  .social-cards {
+    container-type: inline-size;
+  }
+
   .social-card {
-    padding: 0.55rem;
+    padding: clamp(0.55rem, 2cqw, 1.25rem);
     border-radius: 12px;
   }
 
@@ -374,8 +379,8 @@ body {
   }
 
   .social-link {
-    top: 0.65rem;
-    right: 0.65rem;
+    top: clamp(0.55rem, 2cqw, 1.25rem);
+    right: clamp(0.55rem, 2cqw, 1.25rem);
     width: 14px;
     height: 14px;
   }
