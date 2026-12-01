@@ -43,3 +43,29 @@ export const projects = [
     tags: ["HR Tech", "AI Workflow", "UI/UX"],
   },
 ];
+
+// Work experience, newest first.
+export const experience = [
+  {
+    role: "Software Engineer, Level 2",
+    company: "Keross R&D",
+    dates: "Apr 2025 – Oct 2026",
+    points: [
+      "Redesigned and rebuilt the customer support dashboard and ticket list: clearer hierarchy, simpler filters, fewer steps to resolve a ticket.",
+      "Designed tender-management and digital-signature flows that turn multi-step work into clear journeys.",
+      "Built HRMS portals (exams, onboarding, training, appraisal, exit) in Next.js, React and TypeScript.",
+    ],
+  },
+  {
+    role: "Software Engineer, Level 1",
+    company: "Keross R&D",
+    dates: "Nov 2022 – Apr 2025",
+    points: ["Took on more frontend ownership across HRMS and dashboard products, building reusable UI components."],
+  },
+  {
+    role: "Software Engineer Intern",
+    company: "Keross R&D",
+    dates: "Mar 2022 – Nov 2022",
+    points: ["Built UI components in production React and Next.js codebases, guided by senior engineers."],
+  },
+];
