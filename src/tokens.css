@@ -175,6 +175,14 @@ body {
   }
 }
 
+/* Smaller screens: smaller social icons (22px on a big screen). */
+@media (max-width: 1199px) {
+  .social-card > svg:not(.social-link) {
+    width: 16px;
+    height: 16px;
+  }
+}
+
 /* From 1200px: the 8-column grid, the block spans 4 of the 8 columns (44rem or more). */
 @media (min-width: 1200px) {
   .page {
