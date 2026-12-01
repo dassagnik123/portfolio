@@ -3,6 +3,7 @@ export const contact = {
   email: "dassagnikdas1999@gmail.com",
   linkedin: "https://www.linkedin.com/in/sagnik-das-42b6261a3",
   twitter: "https://x.com/dasSagnik1999",
+  resume: "/resume.pdf",
   phones: ["7595895302", "8617240715"],
 };
 
@@ -17,6 +18,7 @@ export const socials = [
     label: "Phone",
     numbers: contact.phones.map((number) => ({ text: `${number.slice(0, 5)} ${number.slice(5)}`, href: `tel:+91${number}` })),
   },
+  { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true },
 ];
 
 // The projects shown in the Work section. `slug` is the case study address (#/case-study/<slug>).

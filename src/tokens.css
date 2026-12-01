@@ -18,6 +18,7 @@
   --brand-linkedin: #0a66c2;
   --brand-gmail: #ea4335;
   --brand-phone: #16a34a;
+  --brand-resume: #0f766e;
   --on-brand-light: #ffffff;
 }
 
@@ -346,6 +347,11 @@ body {
 
 .social-card[data-brand="gmail"] {
   --brand: var(--brand-gmail);
+  --on-brand: var(--on-brand-light);
+}
+
+.social-card[data-brand="resume"] {
+  --brand: var(--brand-resume);
   --on-brand: var(--on-brand-light);
 }
 
