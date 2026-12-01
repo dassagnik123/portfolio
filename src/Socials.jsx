@@ -42,7 +42,11 @@ export default function Socials() {
       <ul className="social-cards">
         {socials.map((item) => (
           <li key={item.label}>
-            <a className="social-card" href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+            <a className="social-card" data-brand={item.icon} href={item.href} {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}>
+              <svg className="social-link" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                <path d="M7 17L17 7" />
+                <path d="M7 7h10v10" />
+              </svg>
               <Icon name={item.icon} />
               <span className="social-label">{item.label}</span>
               <span className="social-note">{item.note}</span>

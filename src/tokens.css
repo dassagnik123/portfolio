@@ -9,6 +9,14 @@
   --text-secondary: #555555;
   --focus: #1a1a1a;
   --duration-micro: 150ms;
+
+  /* Each product's own colour, and the text colour that reads on it (shown on card hover). */
+  --brand-x: #000000;
+  --on-brand-x: #ffffff;
+  --brand-linkedin: #0a66c2;
+  --brand-gmail: #ea4335;
+  --brand-resume: #0f766e;
+  --on-brand-light: #ffffff;
 }
 
 :root[data-theme="dark"] {
@@ -19,6 +27,10 @@
   --surface-hover: rgba(242, 242, 242, 0.12);
   --text-secondary: #b5b5b5;
   --focus: #f2f2f2;
+
+  /* X is black: on the dark page its card turns white instead. */
+  --brand-x: #ffffff;
+  --on-brand-x: #000000;
 }
 
 html,
@@ -180,7 +192,7 @@ body {
     translate var(--duration-micro) ease;
 }
 
-.social-card svg {
+.social-card > svg:not(.social-link) {
   margin-bottom: 1.4rem;
 }
 
@@ -194,9 +206,56 @@ body {
   overflow-wrap: anywhere;
 }
 
-.social-card:hover {
-  background: var(--surface-hover);
+.social-card {
+  position: relative;
+}
+
+/* The link icon in the top-right corner appears on hover. */
+.social-link {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  margin: 0;
+  opacity: 0;
+  transition: opacity var(--duration-micro) ease;
+}
+
+.social-card:hover .social-link,
+.social-card:focus-visible .social-link {
+  opacity: 1;
+}
+
+.social-card:hover,
+.social-card:focus-visible {
+  background: var(--brand, var(--surface-hover));
+  color: var(--on-brand, var(--text-primary));
   translate: 0 -2px;
+}
+
+.social-card:hover .social-note,
+.social-card:focus-visible .social-note {
+  color: inherit;
+  opacity: 0.85;
+}
+
+.social-card[data-brand="x"] {
+  --brand: var(--brand-x);
+  --on-brand: var(--on-brand-x);
+}
+
+.social-card[data-brand="linkedin"] {
+  --brand: var(--brand-linkedin);
+  --on-brand: var(--on-brand-light);
+}
+
+.social-card[data-brand="gmail"] {
+  --brand: var(--brand-gmail);
+  --on-brand: var(--on-brand-light);
+}
+
+.social-card[data-brand="resume"] {
+  --brand: var(--brand-resume);
+  --on-brand: var(--on-brand-light);
 }
 
 .social-card:focus-visible {
@@ -215,7 +274,8 @@ body {
     transition: none;
   }
 
-  .social-card:hover {
+  .social-card:hover,
+  .social-card:focus-visible {
     translate: none;
   }
 }
