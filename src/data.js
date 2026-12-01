@@ -89,7 +89,7 @@ export const personal = {
 };
 
 // Every personal photo (public/personal/<folder>/<n>.jpg, small copy in .../thumbs/<n>.jpg), mixed so the
-// hobbies are spread around the sphere on the gallery page.
+// hobbies are mixed together in the album.
 const albums = [
   { label: "Travel", folder: "travel", count: 16 },
   { label: "Cooking", folder: "cooking", count: 6 },
