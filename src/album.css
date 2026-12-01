@@ -38,9 +38,6 @@
 
 /* A category badge; the pressed one is filled. */
 .badge {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.45rem;
   padding: 0.35rem 0.75rem;
   border: 0;
   border-radius: 4px;
@@ -64,11 +61,6 @@
 .badge[aria-pressed="true"] {
   background: var(--text-primary);
   color: var(--background);
-}
-
-.badge-count {
-  font-weight: 500;
-  opacity: 0.6;
 }
 
 .badge:focus-visible,

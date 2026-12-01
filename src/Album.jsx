@@ -73,7 +73,6 @@ export default function Album({ origin, onClose }) {
           {CATEGORIES.map((name) => (
             <button key={name} type="button" className="badge" aria-pressed={category === name} onClick={() => setCategory(name)}>
               {name}
-              <span className="badge-count">{name === "All" ? allPhotos.length : allPhotos.filter((p) => p.label === name).length}</span>
             </button>
           ))}
         </div>
