@@ -10,6 +10,7 @@
   --text-muted: #7a7a7a;
   --focus: #1a1a1a;
   --frame: #ffffff;
+  --mark: rgba(0, 0, 0, 0.12); /* the keyword highlight */
   --section-gap: 4rem; /* space between two sections */
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
@@ -35,6 +36,7 @@
   --text-muted: #8a8a8a;
   --focus: #f2f2f2;
   --frame: #1f1f1f;
+  --mark: rgba(255, 255, 255, 0.2);
 
   /* X is black: on the dark page its card turns white instead. */
   --brand-x: #ffffff;
@@ -161,6 +163,34 @@ body {
   margin: 0;
   font-weight: 600;
   color: var(--text-secondary);
+}
+
+/* Keywords in the intro: brighter text, and a marker highlight that sweeps across from the left, each
+   a little after the one before. It plays once when the page opens. */
+.kw {
+  padding: 0.05em 0.25em;
+  margin: 0 -0.05em;
+  border-radius: 3px;
+  background: linear-gradient(var(--mark), var(--mark)) left center / 0% 100% no-repeat;
+  color: var(--text-primary);
+  font-weight: 600;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  animation: kw-sweep 700ms var(--ease-wipe) both;
+  animation-delay: calc(500ms + var(--n, 0) * 350ms);
+}
+
+@keyframes kw-sweep {
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .kw {
+    animation: none;
+    background-size: 100% 100%;
+  }
 }
 
 .profile-about {
