@@ -176,7 +176,7 @@
   animation: boy-idle 1s steps(1, end) infinite;
 }
 
-.boy.is-jumping {
+.boy.is-moving {
   animation: none;
 }
 
