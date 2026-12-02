@@ -4,7 +4,7 @@ import { useSling } from "./scene.js";
 // The 8-bit boy in a cap, T-shirt, pants and boots, from the interactive version. He bobs a pixel like an
 // old sprite, swaps his legs as he walks, has them apart while he jumps, waves, sits and sleeps, and holds up a
 // slingshot when the bulb is shot.
-const P = 2; // one art pixel, in screen px
+const P = 3; // one art pixel, in screen px
 
 const PALETTE = {
   K: "#1f1f2a", // outline

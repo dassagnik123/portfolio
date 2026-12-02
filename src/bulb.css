@@ -203,7 +203,7 @@
 /* Asleep: a Z floats up from his head, in choppy steps. */
 .boy-zzz {
   position: absolute;
-  font: 700 9px/1 ui-monospace, "SF Mono", Menlo, monospace;
+  font: 700 11px/1 ui-monospace, "SF Mono", Menlo, monospace;
   letter-spacing: 1px;
   color: var(--text-secondary);
   animation: boy-zzz 2s steps(4, end) infinite;
