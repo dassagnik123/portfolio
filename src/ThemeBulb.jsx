@@ -3,6 +3,7 @@ import { BROKEN_ART, BROKEN_PALETTE, BULB_ART, PALETTE } from "./bulbArt.js";
 import { BOY_PIXEL } from "./Boy.jsx";
 import PixelArt from "./PixelArt.jsx";
 import { setSling } from "./scene.js";
+import { playBulbBreak, playBulbOn } from "./sound.js";
 import { setTheme, useTheme } from "./theme.js";
 
 const P = 2; // one art pixel, in screen px
@@ -93,6 +94,7 @@ export default function ThemeBulb({ page }) {
 
     setSling("empty");
     setPhase("hit"); // the bulb jolts and its glass is gone
+    playBulbBreak();
     burst("shards");
     await wait(calm() ? 0 : 700);
     setTheme("dark", centre());
@@ -104,6 +106,7 @@ export default function ThemeBulb({ page }) {
   // The fix: a new bulb is in, sparks fly, and the light comes back.
   const fix = async () => {
     setPhase("fixing");
+    playBulbOn();
     burst("sparks");
     await wait(calm() ? 0 : 450);
     setTheme("light", centre());
