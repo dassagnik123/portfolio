@@ -131,6 +131,12 @@ body {
   filter: grayscale(1);
 }
 
+.profile-name-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 1rem;
+}
+
 .profile-name {
   margin: 0;
   font-size: 2rem;

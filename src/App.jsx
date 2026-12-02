@@ -38,7 +38,7 @@ export default function App() {
 
   return (
     <>
-      <ThemeBulb />
+      <ThemeBulb page={route?.page ?? "home"} />
       {route?.page === "case-study" ? (
         <CaseStudy slug={route.slug} />
       ) : route?.page === "work" ? (

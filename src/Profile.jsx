@@ -1,3 +1,5 @@
+import Boy from "./Boy.jsx";
+
 // A keyword in the intro: a coloured marker sweeps across it from the left, one keyword after another
 // (the order number sets when each one starts and its colour; see .kw in tokens.css).
 const Kw = ({ n, children }) => (
@@ -13,7 +15,10 @@ export default function Profile() {
       <span className="profile-photo">
         <img src="/me.png" alt="Sagnik Das" width="384" height="512" />
       </span>
-      <h1 className="profile-name">Sagnik Das</h1>
+      <div className="profile-name-row">
+        <h1 className="profile-name">Sagnik Das</h1>
+        <Boy />
+      </div>
       <p className="profile-role">Design Engineer</p>
       <p className="profile-about">
         I'm Sagnik — a <Kw n={0}>Design Engineer</Kw> with 4+ years of experience bridging <Kw n={1}>frontend engineering</Kw> and{" "}

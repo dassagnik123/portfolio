@@ -102,3 +102,86 @@
     animation: none;
   }
 }
+
+/* Shot: the pebble that flies from the boy's slingshot to the bulb (made by ThemeBulb). */
+.pebble {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 70;
+  width: 6px;
+  height: 6px;
+  margin: -3px 0 0 -3px;
+  background: #8d8d98;
+  box-shadow: 0 0 0 1px #1f1f2a;
+  pointer-events: none;
+}
+
+/* The pebble hits: a hard jolt on the cord that settles back into the usual sway. */
+.bulb.is-hit {
+  animation:
+    bulb-jolt 0.7s steps(10, end) 1,
+    bulb-sway 2.4s steps(1, end) 0.7s infinite;
+}
+
+@keyframes bulb-jolt {
+  0% { transform: rotate(0deg); }
+  10% { transform: rotate(-16deg); }
+  25% { transform: rotate(11deg); }
+  42% { transform: rotate(-7deg); }
+  60% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Glass shards fall, sparks rise: little squares flying out of the bulb. */
+.bulb-bit {
+  position: fixed;
+  z-index: 70;
+  pointer-events: none;
+  animation: bulb-bit 0.8s cubic-bezier(0.2, 0.7, 0.4, 1) forwards;
+}
+
+@keyframes bulb-bit {
+  to {
+    transform: translate(var(--dx), var(--dy));
+    opacity: 0;
+  }
+}
+
+.bulb-button:disabled {
+  cursor: default;
+}
+
+/* The boy next to my name: a one-pixel bob in two frames, like an old sprite. */
+.boy {
+  display: block;
+  flex: none;
+  animation: boy-idle 1s steps(1, end) infinite;
+}
+
+.boy-art {
+  position: relative;
+  display: block;
+}
+
+.boy-sling {
+  position: absolute;
+  display: block;
+}
+
+@keyframes boy-idle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(3px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .boy,
+  .bulb.is-hit {
+    animation: none;
+  }
+
+  .bulb-bit {
+    animation-duration: 1ms;
+  }
+}

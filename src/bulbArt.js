@@ -1,4 +1,4 @@
-// Pixel art for the hanging bulb (from the interactive version): lit, and the same bulb with the light out.
+// Pixel art for the hanging bulb (from the interactive version): lit, and broken.
 export const PALETTE = {
   D: "#3b3b46", // socket shadow
   S: "#9a9aa8", // socket metal
@@ -10,8 +10,8 @@ export const PALETTE = {
   F: "#fffbe0", // filament
 };
 
-// The same bulb with the light gone out (the dark theme): the glass is intact but dim.
-export const OFF_PALETTE = { ...PALETTE, Y: "#8a7440", L: "#9a8650", A: "#6f5320", F: "#54462c", W: "#b8a878" };
+// Same colors with the light gone out.
+export const BROKEN_PALETTE = { ...PALETTE, Y: "#b8953a", L: "#c9b06a", A: "#9c6a1d", F: "#6b5a3a" };
 
 export const BULB_ART = [
   "...DSSSD...",
@@ -29,4 +29,23 @@ export const BULB_ART = [
   ".OAYYYYYAO.",
   "..OAAYAAO..",
   "...OOOOO...",
+];
+
+// Jagged glass left in the socket and a dangling filament; same size so nothing shifts.
+export const BROKEN_ART = [
+  "...DSSSD...",
+  "...DDDDD...",
+  "...DSSSD...",
+  "...DDDDD...",
+  "...OAYAO...",
+  "..OY.L.YO..",
+  ".OA.....A..",
+  "..O.F.F....",
+  "....F.F....",
+  "....F.F....",
+  ".....F.....",
+  "...........",
+  "...........",
+  "...........",
+  "...........",
 ];
