@@ -78,7 +78,8 @@
 
 /* ---------- The scene (from the interactive version) ---------- */
 .foot-scene {
-  --sky: linear-gradient(#cfe8ff, #f4fbff);
+  /* Starts as the page itself (transparent) and turns to sky blue lower down, so there is no edge. */
+  --sky: linear-gradient(to bottom, rgba(207, 232, 255, 0) 0%, rgba(207, 232, 255, 0.5) 30%, #cfe8ff 65%, #e2f1ff 100%);
   position: relative;
   height: clamp(240px, 32vh, 300px);
   overflow: hidden;
