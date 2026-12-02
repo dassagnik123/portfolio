@@ -2,9 +2,9 @@ import PixelArt from "./PixelArt.jsx";
 import { useSling } from "./scene.js";
 
 // The 8-bit boy in a cap, T-shirt, pants and boots, from the interactive version. He bobs a pixel like an
-// old sprite, swaps his legs as he walks, has them apart while he jumps, and holds up a slingshot when the bulb
-// is shot.
-const P = 3; // one art pixel, in screen px
+// old sprite, swaps his legs as he walks, has them apart while he jumps, waves, sits and sleeps, and holds up a
+// slingshot when the bulb is shot.
+const P = 2; // one art pixel, in screen px
 
 const PALETTE = {
   K: "#1f1f2a", // outline
@@ -91,14 +91,42 @@ export const BOY_PIXEL = P;
 export const BOY_WIDTH = ART[0].length * P;
 export const BOY_HEIGHT = ART.length * P;
 
-export default function Boy({ pose = "idle", step = 0, facing = 1 }) {
+// Sitting on the ground, legs crossed in front of him (a little shorter than standing; he rests on the
+// same line). Asleep: the same, with his eyes shut.
+const SIT_ART = [
+  ...ART.slice(0, 11),
+  ".KKPPPPPPKK.",
+  "..KPPPPPPK..",
+  ".KPpPPPPpPK.",
+  "KBBBKPPKBBBK",
+  "KbbbbKKbbbbK",
+  ".KKKKKKKKKK.",
+];
+const SLEEP_ART = SIT_ART.map((row, y) => (y === 5 ? "..KSKSSKSK.." : row));
+
+// Waving: the standing boy without his right arm, and a raised arm (waved by CSS) drawn on top.
+const WAVE_ART = ART.map((row, y) => (y === 10 ? "KSKTTTTTTK.." : y === 11 ? "KSKtTTTTtK.." : row));
+const ARM_ART = ["KSK", "KSK", ".SK", ".SK", ".SK", ".SK"];
+
+// Poses: stand (bobbing), walk (legs swap every step), jump (legs apart), wave, sit and sleep.
+export default function Boy({ pose = "stand", step = 0, facing = 1 }) {
   const sling = useSling();
-  // Idle: standing, bobbing. Walk: the legs swap every step. Jump: the legs stay apart.
   const stride = pose === "jump" || (pose === "walk" && step % 2 === 1);
+  const art = pose === "sit" ? SIT_ART : pose === "sleep" ? SLEEP_ART : pose === "wave" ? WAVE_ART : stride ? STRIDE_ART : ART;
   return (
-    <span className={`boy${pose === "idle" ? "" : " is-moving"}`} aria-hidden>
-      <span className="boy-art" style={facing < 0 ? { transform: "scaleX(-1)" } : undefined}>
-        <PixelArt art={stride ? STRIDE_ART : ART} palette={PALETTE} pixel={P} />
+    <span className={`boy${pose === "stand" ? "" : " is-moving"}`} aria-hidden>
+      <span className="boy-art" style={{ height: ART.length * P, ...(facing < 0 && { transform: "scaleX(-1)" }) }}>
+        <PixelArt art={art} palette={PALETTE} pixel={P} />
+        {pose === "wave" && (
+          <span className="boy-arm" style={{ left: 9 * P, top: 5 * P }}>
+            <PixelArt art={ARM_ART} palette={PALETTE} pixel={P} />
+          </span>
+        )}
+        {pose === "sleep" && (
+          <span className="boy-zzz" style={{ left: 10 * P, top: -2 * P }}>
+            Z z z
+          </span>
+        )}
         {sling && (
           // The handle sits in his right hand. `data-sling` lets the bulb find where the pebble starts.
           <span className="boy-sling" data-sling style={{ left: 10 * P, top: 4 * P }}>

@@ -1,15 +1,23 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Boy, { BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
+import { useSling } from "./scene.js";
 
 const MARGIN = 8; // how far below the top of the screen his head must be to count as visible
 const JUMP_MS = 520;
 const STEP_MS = 130; // how long each walking frame lasts
 const STOP_MS = 160; // he stops walking this long after the scrolling stops
 
-// The boy walks the page with you. He starts next to my name and then stands on the thin line beside each
-// section heading. While you scroll through a section he walks along its line (the way you scroll); when
-// his head reaches the top of the screen he jumps to the next section's line and starts walking again.
-// Scroll back up and he walks back and hops up. (He is placed on the page, not on the screen.)
+// The boy walks the page with you. He starts sitting next to my name; when you scroll he gets up and walks
+// along the thin line beside each section heading (the way you scroll), and when his head reaches the top of
+// the screen he jumps to the next section's line and walks on. Scroll back up and he walks back and hops up.
+// (He is placed on the page, not on the screen.)
+// When you stop he stands about, waving now and then at random. Left alone in one spot he sits down to rest
+// and, after a while longer, falls asleep. At the first spot (by the name) he just sits, then sleeps.
+const WAVE_EVERY = [3000, 7000]; // a random wave this often while he stands about
+const WAVE_MS = 1500;
+const REST_AFTER = 10000; // standing still this long: he sits down
+const SLEEP_AFTER = 10000; // sitting this long more: he falls asleep
+const FIRST_SLEEP_AFTER = 15000; // by the name: he sits, and sleeps after this
 export default function BoyGuide() {
   const boyRef = useRef(null);
   const active = useRef(0);
@@ -17,11 +25,45 @@ export default function BoyGuide() {
   const jump = useRef(null);
   const lastScroll = useRef(0);
   const stopTimer = useRef(0);
-  const [pose, setPose] = useState("idle"); // idle | walk | jump
+  const timers = useRef([]);
+  const sling = useSling();
+  const [pose, setPose] = useState("sit"); // sit | sleep | stand | wave | walk | jump
   const [step, setStep] = useState(0);
   const [facing, setFacing] = useState(1);
   const [ready, setReady] = useState(false);
   const calm = () => window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  const later = (fn, ms) => timers.current.push(setTimeout(fn, ms));
+  const clearIdle = () => {
+    timers.current.forEach(clearTimeout);
+    timers.current = [];
+  };
+
+  // He is standing about (or sitting by the name): waves now and then, rests, then sleeps.
+  const startIdle = () => {
+    clearIdle();
+    const first = active.current === 0;
+    setPose(first ? "sit" : "stand");
+    if (calm()) return;
+    if (first) {
+      later(() => setPose("sleep"), FIRST_SLEEP_AFTER);
+      return;
+    }
+    const wave = () =>
+      later(() => {
+        setPose("wave");
+        later(() => {
+          setPose("stand");
+          wave();
+        }, WAVE_MS);
+      }, WAVE_EVERY[0] + Math.random() * (WAVE_EVERY[1] - WAVE_EVERY[0]));
+    wave();
+    later(() => {
+      clearIdle();
+      setPose("sit");
+      later(() => setPose("sleep"), SLEEP_AFTER);
+    }, REST_AFTER);
+  };
 
   // Where he can stand, in page coordinates. First the slot beside the name, then each section line. Each
   // spot has the stretch of the line he walks along (from, to), the height of his feet, and the scroll
@@ -81,6 +123,7 @@ export default function BoyGuide() {
     boyRef.current.style.transform = `translate(${target.x}px, ${target.y}px)`;
     if (calm()) return;
     jump.current?.cancel();
+    clearIdle();
     setPose("jump");
     const top = Math.min(here.y, target.y) - 70; // the top of the arc, above both
     const animation = boyRef.current.animate(
@@ -94,7 +137,9 @@ export default function BoyGuide() {
     jump.current = animation;
     // Only the latest jump may end the pose (a cancelled one must not).
     const done = () => {
-      if (jump.current === animation) setPose(window.scrollY !== lastScroll.current ? "walk" : "idle");
+      if (jump.current !== animation) return;
+      if (window.scrollY !== lastScroll.current) setPose("walk");
+      else startIdle();
     };
     animation.onfinish = done;
     animation.oncancel = done;
@@ -135,11 +180,14 @@ export default function BoyGuide() {
         const to = pick();
         if (to !== active.current) go(to);
         else place(active.current);
-        // He walks while the page is moving and stands still a moment after it stops.
+        // He walks while the page is moving, and a moment after it stops he settles (stands, waves, rests).
         if (!calm()) {
+          clearIdle();
           setPose((now) => (now === "jump" ? now : "walk"));
           clearTimeout(stopTimer.current);
-          stopTimer.current = setTimeout(() => setPose((now) => (now === "jump" ? now : "idle")), STOP_MS);
+          stopTimer.current = setTimeout(() => {
+            if (!jump.current || jump.current.playState !== "running") startIdle();
+          }, STOP_MS);
         }
       });
     };
@@ -150,6 +198,16 @@ export default function BoyGuide() {
       window.removeEventListener("scroll", onScroll);
     };
   }, []);
+
+  // He starts out sitting by my name. While the bulb is being shot he stands up with the slingshot, and
+  // afterwards he settles again.
+  useEffect(() => {
+    if (sling) {
+      clearIdle();
+      setPose("stand");
+    } else if (ready) startIdle();
+    return clearIdle;
+  }, [sling, ready]);
 
   // The walking frames: the legs swap every STEP_MS while he is walking.
   useEffect(() => {
