@@ -150,12 +150,13 @@ export default function Socials() {
   );
 }
 
-// The same socials as icons only (used in the footer): each in its own tile that fills with the product's
+// The same socials as icons only (used in the footer; `only` lists which ones to show): each in its own tile that fills with the product's
 // colour on hover, and always in its colour on a phone. The phone icon opens a dropdown with the two numbers.
-export function SocialIcons() {
+export function SocialIcons({ only }) {
+  const shown = only ? socials.filter((item) => only.includes(item.icon)) : socials;
   return (
     <ul className="social-icons">
-      {socials.map((item) => (
+      {shown.map((item) => (
         <li key={item.label}>
           {item.numbers ? (
             <PhoneMenu numbers={item.numbers} />
