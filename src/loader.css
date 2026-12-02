@@ -49,23 +49,21 @@
 }
 
 .loader-count {
-  margin: 1.5rem 0 0;
-  font-size: 3rem;
-  font-weight: 700;
+  margin: 1rem 0 0;
+  font-size: 0.95rem;
+  font-weight: 600;
   line-height: 1;
-  letter-spacing: -0.03em;
   font-variant-numeric: tabular-nums;
 }
 
 .loader-count span {
-  margin-left: 0.15rem;
-  font-size: 1.25rem;
+  margin-left: 0.1rem;
   font-weight: 500;
   color: var(--text-secondary);
 }
 
 .loader-name {
-  margin: 1rem 0 0;
+  margin: 0.75rem 0 0;
   font-size: 0.85rem;
   font-weight: 600;
   letter-spacing: 0.14em;
