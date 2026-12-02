@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Boy, { BOY_FOOT, BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
-import { useSling } from "./scene.js";
+import { useBow, useSling } from "./scene.js";
 
 const MARGIN = 8; // how far below the top of the screen his head must be to count as visible
 const JUMP_MS = 520;
@@ -27,6 +27,7 @@ export default function BoyGuide() {
   const stopTimer = useRef(0);
   const timers = useRef([]);
   const sling = useSling();
+  const bow = useBow();
   const [pose, setPose] = useState("sit"); // sit | sleep | stand | wave | walk | jump
   const [step, setStep] = useState(0);
   const [facing, setFacing] = useState(1);
@@ -214,12 +215,13 @@ export default function BoyGuide() {
   // He starts out sitting by my name. While the bulb is being shot he stands up with the slingshot, and
   // afterwards he settles again.
   useEffect(() => {
-    if (sling) {
+    if (sling || bow) {
       clearIdle();
       setPose("stand");
+      if (bow) setFacing(bow.facing);
     } else if (ready) startIdle();
     return clearIdle;
-  }, [sling, ready]);
+  }, [sling, bow, ready]);
 
   // The walking frames: the legs swap every STEP_MS while he is walking.
   useEffect(() => {

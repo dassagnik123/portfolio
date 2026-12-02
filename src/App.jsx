@@ -2,12 +2,14 @@ import { useCallback, useEffect, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
 import AfterWork from "./AfterWork.jsx";
 import Footer from "./Footer.jsx";
+import Fireworks from "./Fireworks.jsx";
 import Loader from "./Loader.jsx";
 import BoyGuide from "./BoyGuide.jsx";
 import Cards from "./Cards.jsx";
 import { projects } from "./data.js";
 import Profile from "./Profile.jsx";
 import Socials from "./Socials.jsx";
+import SoundToggle from "./SoundToggle.jsx";
 import ThemeBulb from "./ThemeBulb.jsx";
 import WorkPage from "./WorkPage.jsx";
 
@@ -45,6 +47,7 @@ export default function App() {
   return (
     <>
       {loading && <Loader onDone={doneLoading} />}
+      <SoundToggle />
       <ThemeBulb page={route?.page ?? "home"} />
       {route?.page === "case-study" ? (
         <CaseStudy slug={route.slug} />
@@ -53,6 +56,7 @@ export default function App() {
       ) : (
         <>
           <BoyGuide />
+          <Fireworks />
           <main className="page">
             <Profile />
             <div className="panel">

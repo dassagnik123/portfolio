@@ -238,3 +238,31 @@
     animation-duration: 1ms;
   }
 }
+
+/* Sound on / off: a small square button fixed in the top-right corner. */
+.sound-toggle {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: background-color var(--duration-micro) ease;
+}
+
+.sound-toggle:hover {
+  background: var(--surface-hover);
+}
+
+.sound-toggle:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}

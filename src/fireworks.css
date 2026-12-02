@@ -1,0 +1,59 @@
+/* The fireworks in the bottom-left corner (from the interactive version). Dark theme only, and not on a phone. */
+
+.fireworks {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .fireworks[data-visible="true"] {
+    display: block;
+  }
+}
+
+/* One canvas over the whole screen for the arrow, the rockets, the sparks and the bursts. */
+.fireworks-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  pointer-events: none;
+}
+
+.firecracker {
+  position: fixed;
+  z-index: 6;
+  padding: 8px;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.firecracker:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+/* A lit spinner whirls round (in chunky steps, like an old sprite). */
+.fc-charki.is-burning svg {
+  animation: charki-spin 0.2s steps(8, end) infinite;
+}
+
+@keyframes charki-spin {
+  to { transform: rotate(360deg); }
+}
+
+/* A flower pot rattles in place while it erupts. */
+.fc-tubri.is-burning svg {
+  animation: tubri-shake 0.12s steps(1, end) infinite;
+}
+
+@keyframes tubri-shake {
+  0% { transform: translate(-1px, 0); }
+  50% { transform: translate(1px, -1px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fc-charki.is-burning svg,
+  .fc-tubri.is-burning svg {
+    animation: none;
+  }
+}

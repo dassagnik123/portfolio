@@ -1,5 +1,5 @@
 import PixelArt from "./PixelArt.jsx";
-import { useSling } from "./scene.js";
+import { useBow, useSling } from "./scene.js";
 
 // The 8-bit boy in a cap, T-shirt, pants and boots, from the interactive version. He bobs a pixel like an
 // old sprite, swaps his legs as he walks, has them apart while he jumps, waves, sits and sleeps, and holds up a
@@ -87,6 +87,45 @@ const SLING_EMPTY = [
   ".KSwSK.",
 ];
 
+// The bow held out in his right hand for the fireworks. "drawn": the string pulled back with a flaming arrow
+// nocked; "loose": just after the shot.
+const BOW_PALETTE = {
+  W: "#8b5a2b", // bow wood
+  R: "#e8e2cf", // string (pale, so it shows at night)
+  S: "#c9a46a", // arrow shaft
+  A: "#9a9aa8", // arrowhead
+  O: "#ff8a3c", // flame
+  Y: "#ffd23f", // flame tip
+};
+
+const BOW_DRAWN = [
+  "...WW......",
+  "..R.WW.....",
+  ".R...W.....",
+  "R.....W....",
+  "R.....W..Y.",
+  "RSSSSSWSAOY",
+  "R.....W..Y.",
+  "R.....W....",
+  ".R...W.....",
+  "..R.WW.....",
+  "...WW......",
+];
+
+const BOW_LOOSE = [
+  "...WW......",
+  "..R.WW.....",
+  ".R...W.....",
+  "R.....W....",
+  "R.....W....",
+  "R.....W....",
+  "R.....W....",
+  "R.....W....",
+  ".R...W.....",
+  "..R.WW.....",
+  "...WW......",
+];
+
 export const BOY_PIXEL = P;
 export const BOY_WIDTH = ART[0].length * P;
 export const BOY_HEIGHT = ART.length * P;
@@ -114,6 +153,7 @@ const ARM_ART = ["KSK", "KSK", ".SK", ".SK", ".SK", ".SK"];
 // Poses: stand (bobbing), walk (legs swap every step), jump (legs apart), wave, sit and sleep.
 export default function Boy({ pose = "stand", step = 0, facing = 1 }) {
   const sling = useSling();
+  const bow = useBow();
   const stride = pose === "jump" || (pose === "walk" && step % 2 === 1);
   const art = pose === "sit" ? SIT_ART : pose === "sleep" ? SLEEP_ART : pose === "wave" ? WAVE_ART : stride ? STRIDE_ART : ART;
   return (
@@ -128,6 +168,12 @@ export default function Boy({ pose = "stand", step = 0, facing = 1 }) {
         {pose === "sleep" && (
           <span className="boy-zzz" style={{ left: 10 * P, top: -2 * P }}>
             Z z z
+          </span>
+        )}
+        {bow && (
+          // Grip in his right hand; the arrow points the way he faces. `data-bow` lets the fireworks find its tip.
+          <span className="boy-sling" data-bow style={{ left: 9 * P, top: 5 * P }}>
+            <PixelArt art={bow.state === "drawn" ? BOW_DRAWN : BOW_LOOSE} palette={BOW_PALETTE} pixel={P} />
           </span>
         )}
         {sling && (

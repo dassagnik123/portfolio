@@ -7,6 +7,7 @@ import "./album.css";
 import "./bulb.css";
 import "./footer.css";
 import "./loader.css";
+import "./fireworks.css";
 import { playClick } from "./sound.js";
 
 createRoot(document.getElementById("root")).render(
