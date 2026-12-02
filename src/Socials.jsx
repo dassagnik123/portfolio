@@ -102,3 +102,30 @@ export default function Socials() {
     </section>
   );
 }
+
+// The same socials as icons only (used in the footer): each in its own tile that fills with the product's
+// colour on hover, and always in its colour on a phone. The phone icon calls the first number.
+export function SocialIcons() {
+  return (
+    <ul className="social-icons">
+      {socials.map((item) => {
+        const href = item.numbers ? item.numbers[0].href : item.href;
+        const label = item.numbers ? `Call ${item.numbers[0].text}` : item.label;
+        return (
+          <li key={item.label}>
+            <a
+              className="social-card icon-only"
+              data-brand={item.icon}
+              href={href}
+              aria-label={label}
+              title={label}
+              {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
+            >
+              <Icon name={item.icon} />
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
