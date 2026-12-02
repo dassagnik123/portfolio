@@ -1,7 +1,8 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
 import AfterWork from "./AfterWork.jsx";
 import Footer from "./Footer.jsx";
+import Loader from "./Loader.jsx";
 import BoyGuide from "./BoyGuide.jsx";
 import Cards from "./Cards.jsx";
 import { projects } from "./data.js";
@@ -22,6 +23,9 @@ const readRoute = () => {
 // Experience, then 5 to 9.
 export default function App() {
   const [route, setRoute] = useState(readRoute);
+  // The loading screen shows once, when the page first opens.
+  const [loading, setLoading] = useState(true);
+  const doneLoading = useCallback(() => setLoading(false), []);
 
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
@@ -40,6 +44,7 @@ export default function App() {
 
   return (
     <>
+      {loading && <Loader onDone={doneLoading} />}
       <ThemeBulb page={route?.page ?? "home"} />
       {route?.page === "case-study" ? (
         <CaseStudy slug={route.slug} />
