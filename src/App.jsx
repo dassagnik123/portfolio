@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
 import AfterWork from "./AfterWork.jsx";
+import Footer from "./Footer.jsx";
 import BoyGuide from "./BoyGuide.jsx";
 import Cards from "./Cards.jsx";
 import { projects } from "./data.js";
@@ -55,6 +56,7 @@ export default function App() {
               <AfterWork />
             </div>
           </main>
+          <Footer />
         </>
       )}
     </>

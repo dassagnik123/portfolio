@@ -1,0 +1,175 @@
+/* The footer: the contact text, and the animated scene of a cyclist riding past hills and trees. */
+
+.site-footer {
+  position: relative;
+}
+
+/* The text sits in the same column as the page above it. */
+.footer-contact {
+  display: grid;
+  gap: 1.25rem;
+  padding: 0 1.5rem 3rem;
+}
+
+@media (min-width: 900px) {
+  .footer-contact {
+    width: min(max(40rem, 50vw), 56rem, 100% - 3rem);
+    margin: 0 auto;
+    padding: 0 0 4rem;
+  }
+}
+
+.footer-title {
+  margin: 0;
+  max-width: 24ch;
+  font-size: clamp(1.9rem, 4vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.footer-title em {
+  font-style: normal;
+  color: var(--text-secondary);
+}
+
+.footer-text {
+  margin: 0;
+  max-width: 36rem;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.footer-details {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+  margin: 0;
+}
+
+.footer-cta {
+  color: var(--text-primary);
+  font-weight: 700;
+  text-underline-offset: 5px;
+}
+
+.footer-small {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.footer-small a {
+  color: inherit;
+}
+
+.footer-cta:hover,
+.footer-small a:hover {
+  color: var(--text-primary);
+}
+
+.footer-note {
+  margin: 0.5rem 0 0;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+/* ---------- The scene (from the interactive version) ---------- */
+.foot-scene {
+  --sky: linear-gradient(#cfe8ff, #f4fbff);
+  position: relative;
+  height: clamp(240px, 32vh, 300px);
+  overflow: hidden;
+  background: var(--sky);
+  pointer-events: none;
+}
+
+:root[data-theme="dark"] .foot-scene {
+  --sky: #000000;
+}
+
+.foot-scene .block {
+  display: block;
+}
+
+.foot-scene .absolute {
+  position: absolute;
+}
+
+.foot-scene .inset-0 {
+  inset: 0;
+}
+
+:root[data-theme="dark"] .foot-scene > :not(.foot-sky) { filter: brightness(0.5) saturate(0.8); }
+/* At night the sky is unfiltered: no birds, but twinkling stars. */
+:root[data-theme="dark"] .foot-sky .foot-drift:has(.foot-bob) { display: none; }
+:root[data-theme="dark"] .foot-sky .foot-drift svg { filter: brightness(0.45); }
+.foot-ufo { display: none; position: absolute; left: 0; top: 8%; animation: ufo-x 34s ease-in-out -9s infinite alternate; }
+:root[data-theme="dark"] .foot-ufo { display: block; }
+.foot-ufo-fly { position: relative; display: block; animation: ufo-y 7s ease-in-out infinite alternate; }
+.foot-ufo-beam {
+  position: absolute;
+  left: 50%;
+  top: 70%;
+  width: 56px;
+  height: 90px;
+  translate: -50% 0;
+  background: linear-gradient(rgba(158, 247, 214, 0.45), transparent);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  opacity: 0;
+  animation: ufo-beam 9s steps(1, end) infinite;
+}
+.foot-ufo-lights { position: absolute; left: 0; right: 0; top: 17px; height: 5px; animation: ufo-blink 0.6s steps(1, end) infinite; background: rgba(255, 255, 255, 0.35); mix-blend-mode: overlay; }
+@keyframes ufo-x { 0% { transform: translateX(-12vw); } 35% { transform: translateX(30vw); } 55% { transform: translateX(22vw); } 100% { transform: translateX(100vw); } }
+@keyframes ufo-y { 0% { transform: translateY(0) rotate(-4deg); } 30% { transform: translateY(46px) rotate(3deg); } 60% { transform: translateY(14px) rotate(-3deg); } 100% { transform: translateY(60px) rotate(4deg); } }
+@keyframes ufo-beam { 0%, 55% { opacity: 0; } 55.1%, 75% { opacity: 1; } 75.1%, 100% { opacity: 0; } }
+@keyframes ufo-blink { 50% { opacity: 0; } }
+.foot-star { display: none; position: absolute; background: #fff6c8; box-shadow: 0 0 4px 1px rgba(255, 246, 200, 0.55); animation: foot-twinkle ease-in-out infinite; }
+:root[data-theme="dark"] .foot-star { display: block; }
+@keyframes foot-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+.foot-sky { position: absolute; inset: 0 0 150px 0; }
+.foot-drift { position: absolute; left: 0; animation: foot-fly linear infinite; }
+.foot-bob { position: relative; display: block; animation: foot-bob ease-in-out infinite alternate; }
+.foot-layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; background-size: var(--tile) 100%; animation: foot-scroll linear infinite; }
+.foot-hills { bottom: 96px; height: 84px; animation-duration: 40s; }
+.foot-grass { position: absolute; left: 0; right: 0; bottom: 0; height: 100px; background: #9bd36e; border-top: 4px solid #86c25c; }
+.foot-trees { bottom: 80px; height: 88px; animation-duration: 11s; }
+.foot-road {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 26px;
+  height: 50px;
+  background:
+    repeating-linear-gradient(90deg, #f6f0dc 0 28px, transparent 28px 64px) center / 64px 4px no-repeat repeat-x,
+    #8a8a99;
+  border-top: 4px solid #a9a9b8;
+  border-bottom: 4px solid #6f6f80;
+  animation: foot-dashes 0.4s linear infinite;
+}
+.foot-grass-front { bottom: 0; height: 24px; animation-duration: 3s; }
+.foot-ride { position: absolute; left: 58%; bottom: 36px; width: 112px; height: 104px; scale: 1.15; transform-origin: bottom center; }
+.foot-ride-bob { position: relative; width: 112px; height: 104px; animation: foot-bob 0.42s ease-in-out infinite alternate; }
+.foot-wheel { position: absolute; top: 60px; animation: foot-spin 0.85s linear infinite; }
+.foot-swap-a { animation: foot-swap-a 0.5s linear infinite; }
+.foot-swap-b { animation: foot-swap-b 0.5s linear infinite; }
+@keyframes foot-scroll { to { background-position-x: calc(var(--tile) * -1); } }
+@keyframes foot-dashes { to { background-position-x: -64px, 0; } }
+@keyframes foot-fly { from { transform: translateX(-160px); } to { transform: translateX(calc(100vw + 160px)); } }
+@keyframes foot-bob { from { transform: translateY(0); } to { transform: translateY(-5px); } }
+@keyframes foot-spin { to { transform: rotate(360deg); } }
+@keyframes foot-swap-a { 0%, 49.9% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes foot-swap-b { 0%, 49.9% { opacity: 0; } 50%, 100% { opacity: 1; } }
+
+@media (max-width: 700px) {
+  .foot-ride { left: 52%; scale: 0.85; }
+  .foot-scene { height: clamp(210px, 30vh, 260px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .foot-ufo, .foot-ufo-fly, .foot-ufo-beam, .foot-ufo-lights, .foot-star, .foot-drift, .foot-bob, .foot-layer, .foot-road, .foot-ride-bob, .foot-wheel, .foot-swap-a, .foot-swap-b { animation: none; }
+  .foot-drift { left: 30%; }
+  .foot-swap-b { opacity: 0; }
+}
