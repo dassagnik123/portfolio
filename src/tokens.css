@@ -828,3 +828,58 @@ body {
     transition: none;
   }
 }
+
+/* The phone icon's dropdown with the two numbers (footer, and the icon-only Socials on a phone). */
+button.social-card {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+.phone-menu {
+  position: relative;
+}
+
+.phone-list {
+  position: absolute;
+  top: calc(100% + 0.5rem);
+  left: 0;
+  z-index: 45;
+  min-width: 10rem;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--text-primary) 10%, var(--background));
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
+  animation: phone-list-in var(--duration-micro) ease both;
+}
+
+@keyframes phone-list-in {
+  from {
+    opacity: 0;
+    translate: 0 -4px;
+  }
+}
+
+.phone-list a {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 8px;
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.phone-list a:hover,
+.phone-list a:focus-visible {
+  background: var(--surface-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phone-list {
+    animation: none;
+  }
+}

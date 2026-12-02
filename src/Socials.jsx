@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from "react";
 import { socials as allSocials } from "./data.js";
 
 const socials = allSocials.filter((item) => !item.hidden);
@@ -49,7 +50,56 @@ function LinkArrow() {
   );
 }
 
-// One card with both numbers; on a phone (icons only) a single phone icon that calls the first number.
+// The phone as an icon: click it and a small dropdown opens with the two numbers, each a call link. It
+// closes on a click elsewhere, on Escape, or once you pick a number.
+function PhoneMenu({ numbers }) {
+  const [open, setOpen] = useState(false);
+  const box = useRef(null);
+
+  useEffect(() => {
+    if (!open) return undefined;
+    const outside = (e) => {
+      if (!box.current.contains(e.target)) setOpen(false);
+    };
+    const escape = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, [open]);
+
+  return (
+    <div ref={box} className="phone-menu">
+      <button
+        type="button"
+        className="social-card icon-only"
+        data-brand="phone"
+        aria-haspopup="menu"
+        aria-expanded={open}
+        aria-label="Call me: show the two numbers"
+        title="Call me"
+        onClick={() => setOpen((now) => !now)}
+      >
+        <Icon name="phone" />
+      </button>
+      {open && (
+        <ul className="phone-list" role="menu">
+          {numbers.map((n) => (
+            <li key={n.href} role="none">
+              <a role="menuitem" href={n.href} onClick={() => setOpen(false)}>
+                {n.text}
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+    </div>
+  );
+}
+
+// One card with both numbers; on a phone (icons only) a single phone icon that opens a dropdown with both.
 function Phone({ item }) {
   return (
     <>
@@ -68,10 +118,7 @@ function Phone({ item }) {
         </div>
       </li>
       <li className="social-single">
-        <a className="social-card" data-brand={item.icon} href={item.numbers[0].href} aria-label={`Call ${item.numbers[0].text}`}>
-          <LinkArrow />
-          <Icon name={item.icon} />
-        </a>
+        <PhoneMenu numbers={item.numbers} />
       </li>
     </>
   );
@@ -104,28 +151,28 @@ export default function Socials() {
 }
 
 // The same socials as icons only (used in the footer): each in its own tile that fills with the product's
-// colour on hover, and always in its colour on a phone. The phone icon calls the first number.
+// colour on hover, and always in its colour on a phone. The phone icon opens a dropdown with the two numbers.
 export function SocialIcons() {
   return (
     <ul className="social-icons">
-      {socials.map((item) => {
-        const href = item.numbers ? item.numbers[0].href : item.href;
-        const label = item.numbers ? `Call ${item.numbers[0].text}` : item.label;
-        return (
-          <li key={item.label}>
+      {socials.map((item) => (
+        <li key={item.label}>
+          {item.numbers ? (
+            <PhoneMenu numbers={item.numbers} />
+          ) : (
             <a
               className="social-card icon-only"
               data-brand={item.icon}
-              href={href}
-              aria-label={label}
-              title={label}
+              href={item.href}
+              aria-label={item.label}
+              title={item.label}
               {...(item.external ? { target: "_blank", rel: "noreferrer" } : {})}
             >
               <Icon name={item.icon} />
             </a>
-          </li>
-        );
-      })}
+          )}
+        </li>
+      ))}
     </ul>
   );
 }

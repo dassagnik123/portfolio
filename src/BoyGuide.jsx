@@ -76,7 +76,8 @@ export default function BoyGuide() {
     const sx = window.scrollX;
     const sy = window.scrollY;
     const list = [{ from: box.left + sx, to: profile.right + sx - BOY_WIDTH - 8, feet: box.bottom + sy }];
-    document.querySelectorAll(".page .section-label").forEach((label) => {
+    // The section headings in the page, then the Contact heading in the footer.
+    document.querySelectorAll(".page .section-label, .footer-contact .section-label").forEach((label) => {
       const rect = label.getBoundingClientRect();
       const text = document.createRange();
       text.selectNodeContents(label);
@@ -108,9 +109,11 @@ export default function BoyGuide() {
     boyRef.current.style.transform = `translate(${at.x}px, ${at.y}px)`;
   };
 
-  // The first spot whose head is still on screen.
+  // The first spot whose head is still on screen; at the very bottom of the page, the last one (Contact).
   const pick = () => {
     const list = spots.current;
+    const bottom = document.documentElement.scrollHeight - window.innerHeight;
+    if (list.length > 1 && window.scrollY >= bottom - 2) return list.length - 1;
     for (let i = 0; i < list.length; i++) if (window.scrollY <= list[i].until) return i;
     return list.length - 1;
   };
