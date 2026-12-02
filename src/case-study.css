@@ -452,8 +452,9 @@
     gap: 3rem;
   }
 
+  /* Room for the back arrow on the left and the hanging bulb on the right. */
   .cs-nav {
-    padding-inline: 3.6rem;
+    padding-inline: 3.6rem 5.25rem;
   }
 }
 

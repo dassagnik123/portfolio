@@ -1,0 +1,104 @@
+/* The hanging bulb that switches the theme. It hangs from the top edge at the right, on a cord, and sways
+   in choppy retro steps. Lit (light theme) it has a banded amber glow. */
+
+.pixel-art {
+  display: block;
+}
+
+.bulb {
+  --cord: 2.75rem;
+  position: fixed;
+  top: 0;
+  right: 4.5rem;
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0;
+  animation: bulb-sway 2.4s steps(1, end) infinite;
+  pointer-events: none;
+}
+
+.bulb-cord {
+  width: 3px;
+  height: var(--cord);
+  background: #6b6b78;
+}
+
+.bulb-body {
+  position: relative;
+}
+
+.bulb-button {
+  position: relative;
+  display: block;
+  margin: -0.75rem;
+  padding: 0.75rem;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+.bulb-button:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.bulb-glass {
+  display: block;
+}
+
+/* Hard-edged rings instead of a smooth blur, like a palette-limited light. */
+.bulb-glow {
+  position: absolute;
+  left: 50%;
+  top: 62%;
+  width: 100px;
+  height: 100px;
+  translate: -50% -50%;
+  background: radial-gradient(
+    circle,
+    rgba(255, 210, 63, 0.3) 0 22%,
+    rgba(255, 190, 50, 0.17) 22% 38%,
+    rgba(255, 170, 40, 0.09) 38% 54%,
+    transparent 54%
+  );
+  animation: bulb-flicker 3.2s steps(1, end) infinite;
+  pointer-events: none;
+}
+
+@keyframes bulb-sway {
+  0% { transform: rotate(0deg); }
+  12.5% { transform: rotate(1.5deg); }
+  25% { transform: rotate(3deg); }
+  37.5% { transform: rotate(1.5deg); }
+  50% { transform: rotate(0deg); }
+  62.5% { transform: rotate(-1.5deg); }
+  75% { transform: rotate(-3deg); }
+  87.5% { transform: rotate(-1.5deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes bulb-flicker {
+  0%, 100% { opacity: 1; }
+  46% { opacity: 0.8; }
+  50% { opacity: 1; }
+  88% { opacity: 0.9; }
+  92% { opacity: 1; }
+}
+
+/* Phones: a shorter cord, closer to the corner. */
+@media (max-width: 639px) {
+  .bulb {
+    --cord: 2rem;
+    right: 3rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bulb,
+  .bulb-glow {
+    animation: none;
+  }
+}

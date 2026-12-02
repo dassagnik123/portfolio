@@ -5,7 +5,7 @@ import Cards from "./Cards.jsx";
 import { projects } from "./data.js";
 import Profile from "./Profile.jsx";
 import Socials from "./Socials.jsx";
-import ThemeToggle from "./ThemeToggle.jsx";
+import ThemeBulb from "./ThemeBulb.jsx";
 import WorkPage from "./WorkPage.jsx";
 
 // "#/case-study/<slug>" opens a case study, "#/work" lists all of them; anything else is the home page.
@@ -38,7 +38,7 @@ export default function App() {
 
   return (
     <>
-      <ThemeToggle />
+      <ThemeBulb />
       {route?.page === "case-study" ? (
         <CaseStudy slug={route.slug} />
       ) : route?.page === "work" ? (

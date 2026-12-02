@@ -81,33 +81,6 @@ body {
   z-index: 2;
 }
 
-.theme-toggle {
-  position: fixed;
-  top: 1rem;
-  right: 1rem;
-  z-index: 50;
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: var(--background);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition: background-color var(--duration-micro) ease;
-}
-
-.theme-toggle:hover {
-  background: var(--surface-hover);
-}
-
-.theme-toggle:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
 /* Page: a single column, no cards. Its width is about 4 of 8 columns (720px at 1440px) on a big screen,
    never less than 40rem or more than 56rem; on a phone it is the full width with side margins. The
    page scrolls like any page. Order: intro, Socials, Work, Experience, 5 to 9. */

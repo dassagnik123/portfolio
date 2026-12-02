@@ -4,6 +4,7 @@ import App from "./App.jsx";
 import "./tokens.css";
 import "./case-study.css";
 import "./album.css";
+import "./bulb.css";
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
