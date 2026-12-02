@@ -1,8 +1,8 @@
 import PixelArt from "./PixelArt.jsx";
 import { useSling } from "./scene.js";
 
-// The 8-bit boy in a cap, T-shirt, pants and boots, from the interactive version. He stands to the right of
-// my name, bobbing a pixel like an old sprite. When the bulb is shot he holds up a slingshot.
+// The 8-bit boy in a cap, T-shirt, pants and boots, from the interactive version. He bobs a pixel like an
+// old sprite, has his legs apart while he jumps, and holds up a slingshot when the bulb is shot.
 const P = 3; // one art pixel, in screen px
 
 const PALETTE = {
@@ -43,6 +43,17 @@ const ART = [
   "..KKKKKKKKK.",
 ];
 
+// Mid-jump frame: same body, legs apart.
+const STRIDE_ART = [
+  ...ART.slice(0, 13),
+  "...KPPKPPK..",
+  "..KPpKKPpK..",
+  "..KPpK.KPpK.",
+  ".KBBK...KBBK",
+  ".KbbbK..KbbK",
+  ".KKKKK..KKKK",
+];
+
 // The Y-shaped slingshot held up in his right hand while he aims; the pebble sits in the band.
 const SLING_PALETTE = {
   W: "#8b5a2b", // wood
@@ -76,13 +87,15 @@ const SLING_EMPTY = [
 ];
 
 export const BOY_PIXEL = P;
+export const BOY_WIDTH = ART[0].length * P;
+export const BOY_HEIGHT = ART.length * P;
 
-export default function Boy() {
+export default function Boy({ jumping = false }) {
   const sling = useSling();
   return (
-    <span className="boy" aria-hidden>
+    <span className={`boy${jumping ? " is-jumping" : ""}`} aria-hidden>
       <span className="boy-art">
-        <PixelArt art={ART} palette={PALETTE} pixel={P} />
+        <PixelArt art={jumping ? STRIDE_ART : ART} palette={PALETTE} pixel={P} />
         {sling && (
           // The handle sits in his right hand. `data-sling` lets the bulb find where the pebble starts.
           <span className="boy-sling" data-sling style={{ left: 10 * P, top: 4 * P }}>

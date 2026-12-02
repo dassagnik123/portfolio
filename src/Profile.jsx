@@ -1,4 +1,4 @@
-import Boy from "./Boy.jsx";
+import { BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
 
 // A keyword in the intro: a coloured marker sweeps across it from the left, one keyword after another
 // (the order number sets when each one starts and its colour; see .kw in tokens.css).
@@ -17,7 +17,8 @@ export default function Profile() {
       </span>
       <div className="profile-name-row">
         <h1 className="profile-name">Sagnik Das</h1>
-        <Boy />
+        {/* Room for the boy, who is drawn by BoyGuide (he stands here at first) */}
+        <span className="boy-slot" style={{ width: BOY_WIDTH, height: BOY_HEIGHT }} aria-hidden />
       </div>
       <p className="profile-role">Design Engineer</p>
       <p className="profile-about">

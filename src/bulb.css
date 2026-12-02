@@ -153,11 +153,31 @@
   cursor: default;
 }
 
+/* The boy is placed on the page (not the screen): by BoyGuide, on the slot next to my name and then on the
+   line beside each section heading. The slot only holds the room he stands in at first. */
+.boy-guide {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.boy-slot {
+  display: block;
+  flex: none;
+}
+
 /* The boy next to my name: a one-pixel bob in two frames, like an old sprite. */
 .boy {
   display: block;
   flex: none;
   animation: boy-idle 1s steps(1, end) infinite;
+}
+
+.boy.is-jumping {
+  animation: none;
 }
 
 .boy-art {
