@@ -173,6 +173,7 @@
 .boy {
   display: block;
   flex: none;
+  transform-origin: 50% 100%;
   animation: boy-idle 1s steps(1, end) infinite;
 }
 
@@ -219,9 +220,10 @@
   display: block;
 }
 
+/* The bob is a small squash with his feet fixed (not a move up or down), so his boots stay on the line. */
 @keyframes boy-idle {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.95); }
 }
 
 @media (prefers-reduced-motion: reduce) {

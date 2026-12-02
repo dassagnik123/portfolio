@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import Boy, { BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
+import Boy, { BOY_FOOT, BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
 import { useSling } from "./scene.js";
 
 const MARGIN = 8; // how far below the top of the screen his head must be to count as visible
@@ -100,7 +100,7 @@ export default function BoyGuide() {
     const end = Number.isFinite(spot.until) ? spot.until : Math.max(document.documentElement.scrollHeight - window.innerHeight, start + 1);
     const progress = Math.min(Math.max((window.scrollY - start) / Math.max(end - start, 1), 0), 1);
     const x = calm() ? spot.from : spot.from + (spot.to - spot.from) * progress;
-    return { x, y: spot.feet - BOY_HEIGHT };
+    return { x, y: spot.feet - BOY_HEIGHT + BOY_FOOT };
   };
 
   const place = (index) => {
@@ -161,7 +161,14 @@ export default function BoyGuide() {
     window.addEventListener("resize", relayout);
     // Images and videos that load later move things: measure again after the page has loaded.
     window.addEventListener("load", relayout);
+    // And a quiet check while the page is still: if something moved the lines, he stays on them.
+    const check = setInterval(() => {
+      if (jump.current && jump.current.playState === "running") return;
+      spots.current = measure();
+      if (spots.current.length) place(active.current);
+    }, 400);
     return () => {
+      clearInterval(check);
       observer.disconnect();
       window.removeEventListener("resize", relayout);
       window.removeEventListener("load", relayout);
@@ -173,6 +180,8 @@ export default function BoyGuide() {
     const onScroll = () => {
       cancelAnimationFrame(frame);
       frame = requestAnimationFrame(() => {
+        // Measured again on every scroll frame, so a late change in the layout never leaves him floating.
+        spots.current = measure();
         if (!spots.current.length) return;
         const y = window.scrollY;
         if (y !== lastScroll.current) setFacing(y > lastScroll.current ? 1 : -1);

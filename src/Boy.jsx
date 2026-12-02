@@ -90,6 +90,9 @@ const SLING_EMPTY = [
 export const BOY_PIXEL = P;
 export const BOY_WIDTH = ART[0].length * P;
 export const BOY_HEIGHT = ART.length * P;
+// The last two rows of the sprite are his soles and outline, nearly black, so on the dark page his boots seem
+// to end two rows above the bottom of the picture. He is set that much lower so the boots stand right on the line.
+export const BOY_FOOT = 2 * P;
 
 // Sitting on the ground, legs crossed in front of him (a little shorter than standing; he rests on the
 // same line). Asleep: the same, with his eyes shut.
