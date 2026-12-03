@@ -38,7 +38,7 @@ export default function ProjectCard({ project }) {
           <li key={tag}>{tag}</li>
         ))}
       </ul>
-      {/* On hover (or keyboard focus) this panel slides in from the right over the whole card. */}
+      {/* On hover (or keyboard focus) this panel slides in from the left over the whole card. */}
       <span className="project-slide" aria-hidden>
         <span>
           View Case Study

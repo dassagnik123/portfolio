@@ -884,7 +884,7 @@ button.social-card {
   }
 }
 
-/* On hover the card is covered by a panel that slides in from the right, with "View Case Study" in the
+/* On hover the card is covered by a panel that slides in from the left, with "View Case Study" in the
    middle. The card keeps its content underneath; the panel is clipped to the card's rounded corners. */
 .project-card {
   position: relative;
@@ -902,7 +902,7 @@ button.social-card {
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.01em;
-  translate: 101% 0;
+  translate: -101% 0; /* waiting outside the left edge */
   transition: translate 450ms var(--ease-wipe);
   pointer-events: none;
 }
@@ -912,7 +912,7 @@ button.social-card {
   align-items: center;
   gap: 0.4rem;
   opacity: 0;
-  translate: 12px 0;
+  translate: -12px 0;
   transition:
     opacity 250ms ease,
     translate 350ms var(--ease-wipe);
