@@ -92,7 +92,7 @@
 @media (max-width: 639px) {
   .bulb {
     --cord: 2rem;
-    right: 3rem;
+    right: 5.5rem; /* well clear of the sound button in the corner, so a tap on one never hits the other */
   }
 }
 
