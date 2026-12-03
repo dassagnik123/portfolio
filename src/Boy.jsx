@@ -1,3 +1,4 @@
+import { BULB_ART, BULB_UNLIT_PALETTE } from "./bulbArt.js";
 import PixelArt from "./PixelArt.jsx";
 import { useBow, useSling } from "./scene.js";
 
@@ -150,8 +151,9 @@ const SLEEP_ART = SIT_ART.map((row, y) => (y === 5 ? "..KSKSSKSK.." : row));
 const WAVE_ART = ART.map((row, y) => (y === 10 ? "KSKTTTTTTK.." : y === 11 ? "KSKtTTTTtK.." : row));
 const ARM_ART = ["KSK", "KSK", ".SK", ".SK", ".SK", ".SK"];
 
-// Poses: stand (bobbing), walk (legs swap every step), jump (legs apart), wave, sit and sleep.
-export default function Boy({ pose = "stand", step = 0, facing = 1 }) {
+// Poses: stand (bobbing), walk (legs swap every step; also used for climbing), jump (legs apart), wave, sit and
+// sleep. `carrying`: the new bulb in his hand (the repair scene).
+export default function Boy({ pose = "stand", step = 0, facing = 1, carrying = false }) {
   const sling = useSling();
   const bow = useBow();
   const stride = pose === "jump" || (pose === "walk" && step % 2 === 1);
@@ -168,6 +170,12 @@ export default function Boy({ pose = "stand", step = 0, facing = 1 }) {
         {pose === "sleep" && (
           <span className="boy-zzz" style={{ left: 10 * P, top: -2 * P }}>
             Z z z
+          </span>
+        )}
+        {carrying && (
+          // The new bulb, held up in his right hand.
+          <span className="boy-sling" style={{ left: 10 * P, top: 5 * P }}>
+            <PixelArt art={BULB_ART} palette={BULB_UNLIT_PALETTE} pixel={2} />
           </span>
         )}
         {bow && (

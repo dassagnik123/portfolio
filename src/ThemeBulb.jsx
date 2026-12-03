@@ -1,25 +1,44 @@
 import { useEffect, useRef, useState } from "react";
 import { BROKEN_ART, BROKEN_PALETTE, BULB_ART, PALETTE } from "./bulbArt.js";
-import { BOY_PIXEL } from "./Boy.jsx";
+import Boy, { BOY_FOOT, BOY_HEIGHT, BOY_PIXEL, BOY_WIDTH } from "./Boy.jsx";
 import PixelArt from "./PixelArt.jsx";
-import { setSling } from "./scene.js";
+import { setRepairing, setSling } from "./scene.js";
 import { playBulbBreak, playBulbOn } from "./sound.js";
 import { setTheme, useTheme } from "./theme.js";
 
 const P = 2; // one art pixel, in screen px
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+const LADDER_W = 36;
+const STEP_MS = 130; // how long each walking or climbing frame lasts
+
+// Runs `apply(t)` with t going from 0 to 1 over `ms` milliseconds, one call per frame.
+const tween = (ms, apply) =>
+  new Promise((resolve) => {
+    const started = performance.now();
+    const frame = (now) => {
+      const t = Math.min(1, (now - started) / ms);
+      apply(t, now - started);
+      if (t < 1) requestAnimationFrame(frame);
+      else resolve();
+    };
+    requestAnimationFrame(frame);
+  });
 
 // The theme switch: an 8-bit light bulb hanging on a cord from the top edge, swinging in chunky steps
 // (from the interactive version). Lit is the light theme, broken is the dark theme.
 //  - Click the lit bulb: the boy next to my name takes aim with his slingshot, fires a pebble across the
 //    page, the bulb jolts and shatters, and the dark theme grows out of it as a circle.
-//  - Click the broken bulb: a new bulb is screwed in with a few sparks and the light theme grows out of it.
+//  - Click the broken bulb: the boy picks up a new bulb, walks over, a ladder pops up under the bulb (from the
+//    interactive version), he climbs it, screws the new bulb in with a few sparks, and the light theme grows out
+//    of it. Then he climbs down and walks back.
 export default function ThemeBulb({ page }) {
   const theme = useTheme();
   const glassRef = useRef(null);
   const [left, setLeft] = useState(null);
   const [phase, setPhase] = useState("idle"); // idle | aiming | flying | hit | fixing
   const [bits, setBits] = useState([]); // glass shards or sparks flying out of the bulb
+  // The repair scene: the boy (x, feet, pose, step), the ladder's height, and whether he carries the new bulb.
+  const [scene, setScene] = useState(null);
 
   // On a big screen the bulb hangs in the empty space just after the content column (not at the edge
   // of the screen). Where there is no column (the case study slides) or no room, it stays at the
@@ -103,13 +122,74 @@ export default function ThemeBulb({ page }) {
     setSling(null);
   };
 
-  // The fix: a new bulb is in, sparks fly, and the light comes back.
+  // The fix: the boy brings a new bulb, a ladder pops up, he climbs, screws it in and the light comes back.
   const fix = async () => {
+    const guide = document.querySelector(".boy-guide")?.getBoundingClientRect();
+    if (calm() || !guide) {
+      // Reduced motion (or no boy on the screen): just the new bulb and the light.
+      setPhase("fixing");
+      playBulbOn();
+      burst("sparks");
+      await wait(calm() ? 0 : 450);
+      setTheme("light", centre());
+      setPhase("idle");
+      return;
+    }
+
+    setPhase("climbing");
+    const glass = glassRef.current.getBoundingClientRect();
+    const underX = glass.left + glass.width / 2 - BOY_WIDTH / 2; // where he stands, so his head is under the bulb
+    const startX = guide.left;
+    const startFeet = guide.bottom - BOY_FOOT;
+    // The floor he walks on: where he is standing now, but far enough below the bulb for a ladder.
+    const floor = Math.max(startFeet, glass.bottom + BOY_HEIGHT + 90);
+    const ladderTop = glass.bottom + 6;
+    const topFeet = glass.bottom + BOY_HEIGHT - 8; // feet on the top rung: his head just under the bulb
+    const facing = underX >= startX ? 1 : -1;
+    const base = { x: startX, feet: floor, floor, pose: "stand", step: 0, facing, carrying: true, ladder: 0 };
+    setRepairing(true);
+    setScene(base);
+
+    // 1. New bulb in hand, he walks until he is under the broken one.
+    const distance = Math.abs(underX - startX);
+    await tween(Math.max(500, distance * 2.2), (t, ms) =>
+      setScene({ ...base, x: startX + (underX - startX) * t, feet: startFeet + (floor - startFeet) * Math.min(1, t * 3), pose: "walk", step: Math.floor(ms / STEP_MS) }),
+    );
+
+    // 2. A ladder pops up from the floor to the bulb.
+    const ladderHeight = floor + 6 - ladderTop;
+    const stood = { ...base, x: underX, facing: 1 };
+    await tween(450, (t) => setScene({ ...stood, ladder: Math.round((ladderHeight * t) / 8) * 8 }));
+    await wait(200);
+
+    // 3. He climbs until his head is just under the bulb.
+    const up = { ...stood, ladder: ladderHeight };
+    await tween(Math.max(900, (floor - topFeet) * 4), (t, ms) =>
+      setScene({ ...up, feet: floor + (topFeet - floor) * t, pose: "walk", step: Math.floor(ms / STEP_MS) }),
+    );
+    await wait(250);
+
+    // 4. The new bulb goes in: sparks, the click, and the light comes back as a circle growing from the bulb.
+    const top = { ...up, feet: topFeet, pose: "stand", carrying: false };
+    setScene(top);
     setPhase("fixing");
     playBulbOn();
     burst("sparks");
-    await wait(calm() ? 0 : 450);
+    await wait(350);
     setTheme("light", centre());
+    await wait(550);
+
+    // 5. Down the ladder (which then pops away) and back to where he was.
+    await tween(Math.max(700, (floor - topFeet) * 3), (t, ms) =>
+      setScene({ ...top, feet: topFeet + (floor - topFeet) * t, pose: "walk", step: Math.floor(ms / STEP_MS) }),
+    );
+    const down = { ...top, feet: floor, pose: "stand" };
+    await tween(300, (t) => setScene({ ...down, ladder: Math.round((ladderHeight * (1 - t)) / 8) * 8 }));
+    await tween(Math.max(500, distance * 2.2), (t, ms) =>
+      setScene({ ...down, ladder: 0, x: underX + (startX - underX) * t, feet: floor + (startFeet - floor) * Math.max(0, (t - 0.7) / 0.3), facing: -1, pose: "walk", step: Math.floor(ms / STEP_MS) }),
+    );
+    setScene(null);
+    setRepairing(false);
     setPhase("idle");
   };
 
@@ -137,6 +217,16 @@ export default function ThemeBulb({ page }) {
           </button>
         </div>
       </div>
+      {scene && (
+        <>
+          {scene.ladder > 0 && (
+            <div className="ladder" aria-hidden style={{ left: Math.round(scene.x + BOY_WIDTH / 2 - LADDER_W / 2), top: Math.round(scene.floor + 6 - scene.ladder), width: LADDER_W, height: scene.ladder }} />
+          )}
+          <div className="repair-boy" aria-hidden style={{ transform: `translate(${Math.round(scene.x)}px, ${Math.round(scene.feet - BOY_HEIGHT + BOY_FOOT)}px)` }}>
+            <Boy pose={scene.pose} step={scene.step} facing={scene.facing} carrying={scene.carrying} />
+          </div>
+        </>
+      )}
       {bits.map((bit) => (
         <span
           key={bit.id}

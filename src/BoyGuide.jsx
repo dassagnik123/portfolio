@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import Boy, { BOY_FOOT, BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
-import { useBow, useSling } from "./scene.js";
+import { useBow, useRepairing, useSling } from "./scene.js";
 
 const MARGIN = 8; // how far below the top of the screen his head must be to count as visible
 const JUMP_MS = 520;
@@ -28,6 +28,7 @@ export default function BoyGuide() {
   const timers = useRef([]);
   const sling = useSling();
   const bow = useBow();
+  const repairing = useRepairing();
   const [pose, setPose] = useState("sit"); // sit | sleep | stand | wave | walk | jump
   const [step, setStep] = useState(0);
   const [facing, setFacing] = useState(1);
@@ -231,7 +232,7 @@ export default function BoyGuide() {
   }, [pose]);
 
   return (
-    <div ref={boyRef} className="boy-guide" style={{ opacity: ready ? 1 : 0 }}>
+    <div ref={boyRef} className="boy-guide" style={{ opacity: ready && !repairing ? 1 : 0 }}>
       <Boy pose={pose} step={step} facing={facing} />
     </div>
   );

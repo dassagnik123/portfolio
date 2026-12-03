@@ -266,3 +266,23 @@
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }
+
+/* The repair scene (from the interactive version): the boy and the ladder are drawn on the screen. */
+.repair-boy {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 59;
+  pointer-events: none;
+}
+
+/* Pixel ladder: two wooden rails with rungs every 16px. */
+.ladder {
+  position: fixed;
+  z-index: 58;
+  pointer-events: none;
+  background:
+    linear-gradient(#6b4226, #6b4226) left / 6px 100% no-repeat,
+    linear-gradient(#6b4226, #6b4226) right / 6px 100% no-repeat,
+    repeating-linear-gradient(to bottom, transparent 0 10px, #8b5a2b 10px 16px);
+}

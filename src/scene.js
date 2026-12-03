@@ -32,3 +32,20 @@ const subscribeBow = (fn) => {
 };
 
 export const useBow = () => useSyncExternalStore(subscribeBow, () => bow);
+
+// True while the boy is up the ladder fixing the bulb: the boy who walks the page steps aside, since the
+// scene draws its own boy on the screen.
+let repairing = false;
+const repairListeners = new Set();
+
+export function setRepairing(next) {
+  repairing = next;
+  repairListeners.forEach((fn) => fn());
+}
+
+const subscribeRepair = (fn) => {
+  repairListeners.add(fn);
+  return () => repairListeners.delete(fn);
+};
+
+export const useRepairing = () => useSyncExternalStore(subscribeRepair, () => repairing);

@@ -13,6 +13,9 @@ export const PALETTE = {
 // Same colors with the light gone out.
 export const BROKEN_PALETTE = { ...PALETTE, Y: "#b8953a", L: "#c9b06a", A: "#9c6a1d", F: "#6b5a3a" };
 
+// A fresh, unlit bulb: the one the boy carries up the ladder.
+export const BULB_UNLIT_PALETTE = { ...PALETTE, O: "#8a7a5a", A: "#d8ccaa", Y: "#ece4c8", L: "#f6f0dc", W: "#ffffff", F: "#8a7a5a" };
+
 export const BULB_ART = [
   "...DSSSD...",
   "...DDDDD...",
