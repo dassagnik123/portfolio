@@ -20,12 +20,12 @@ export default function Profile() {
         {/* Room for the boy, who is drawn by BoyGuide (he stands here at first) */}
         <span className="boy-slot" style={{ width: BOY_WIDTH, height: BOY_HEIGHT }} aria-hidden />
       </div>
-      <p className="profile-role">Design Engineer</p>
+      <p className="profile-role">Frontend Engineer</p>
       <p className="profile-about">
-        I'm Sagnik — a <Kw n={0}>Design Engineer</Kw> with 4+ years of experience bridging <Kw n={1}>frontend engineering</Kw> and{" "}
-        <Kw n={2}>product design</Kw>. I've worked on <Kw n={3}>B2B SaaS dashboards</Kw>, <Kw n={4}>customer support tools</Kw>,{" "}
-        <Kw n={5}>procurement workflows</Kw>, and <Kw n={6}>HR portals</Kw>, turning complex requirements into intuitive, scalable, and
-        visually polished interfaces.
+        I'm Sagnik — a <Kw n={0}>Frontend Engineer</Kw> with <Kw n={1}>4+ years</Kw> of experience building B2B products and internal tools
+        from <Kw n={2}>0 → 1</Kw>, including dashboards, <Kw n={3}>customer support platforms</Kw>,{" "}
+        <Kw n={4}>procurement workflows</Kw>, and <Kw n={5}>HR portals</Kw>. Now transitioning into <Kw n={6}>Product Design</Kw>, combining
+        my engineering background with a passion for creating intuitive user experiences.
       </p>
     </aside>
   );
