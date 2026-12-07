@@ -65,7 +65,7 @@ export const experience = [
     role: "Software Engineer Intern",
     company: "Keross R&D",
     dates: "Mar 2022 – Nov 2022",
-    points: ["Built UI components in production React and Next.js codebases, guided by senior engineers."],
+    points: ["Built applications using HTML, CSS and JavaScript, connected to the company's internal APIs, with the guidance of senior engineers."],
   },
 ];
 

@@ -20,6 +20,8 @@
   --kw-5: #22c55e;
   --kw-6: #eab308;
   --kw-7: #38bdf8;
+  --kw-8: #f43f5e;
+  --kw-9: #84cc16;
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -152,7 +154,7 @@ body {
 }
 
 /* Keywords in the intro: white bold text on a coloured marker that sweeps across from the left, each a
-   little after the one before (each keyword has its own colour, --kw-1 to --kw-7). It plays once when
+   little after the one before (each keyword has its own colour, --kw-1 to --kw-9). It plays once when
    the page opens. */
 .kw {
   --c: var(--kw-1);
@@ -185,6 +187,12 @@ body {
 }
 .kw:nth-of-type(7) {
   --c: var(--kw-7);
+}
+.kw:nth-of-type(8) {
+  --c: var(--kw-8);
+}
+.kw:nth-of-type(9) {
+  --c: var(--kw-9);
 }
 
 @keyframes kw-sweep {
