@@ -51,7 +51,7 @@ export const experience = [
     dates: "Apr 2025 – Oct 2026",
     points: [
       "Redesigned and rebuilt the customer support dashboard and ticket list: clearer hierarchy, simpler filters, fewer steps to resolve a ticket.",
-      "Designed tender-management and digital-signature flows that turn multi-step work into clear journeys.",
+      "Designed and built tender-management and digital-signature flows that turn multi-step work into clear journeys.",
       "Built HRMS portals (exams, onboarding, training, appraisal, exit) in Next.js, React and TypeScript.",
     ],
   },
