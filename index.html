@@ -9,6 +9,8 @@
     <style>
       /* The page colour before the stylesheet arrives, so there is no white flash. */
       html[data-theme="dark"] { background: #000; color-scheme: dark; }
+      html[data-look="paint"][data-theme="dark"] { background: #0a1224; }
+      html[data-look="paint"][data-theme="light"] { background: #f1e6c4; }
     </style>
     <script>
       // Apply the saved theme (black by default) before the first paint, so there is no flash.
@@ -16,6 +18,8 @@
         var saved = localStorage.getItem("theme");
         document.documentElement.dataset.theme = saved === "light" ? "light" : "dark";
       } catch (e) {}
+      // The painted look is the main one; ?bento on the address gives the black-and-white Bento look instead.
+      if (!/[?&]bento(=|&|$)/.test(location.search)) document.documentElement.dataset.look = "paint";
     </script>
   </head>
   <body>

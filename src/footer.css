@@ -88,7 +88,7 @@
 }
 
 :root[data-theme="dark"] .foot-scene {
-  --sky: #000000;
+  --sky: transparent; /* the page (and its painted strokes) shows through, so there is no edge */
 }
 
 .foot-scene .block {
@@ -131,6 +131,42 @@
 :root[data-theme="dark"] .foot-star { display: block; }
 @keyframes foot-twinkle { 0%, 100% { opacity: 0.2; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
 .foot-sky { position: absolute; inset: 0 0 150px 0; }
+
+/* The painted look at night (dark theme): the same disc is a pale moon with a few craters, high in the sky. */
+:root[data-look="paint"][data-theme="dark"] .foot-sun {
+  display: block;
+  position: absolute;
+  left: 34%;
+  top: 14%;
+  width: 84px;
+  height: 84px;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 32% 36%, rgba(180, 168, 130, 0.55) 0 7px, transparent 8px),
+    radial-gradient(circle at 64% 28%, rgba(180, 168, 130, 0.45) 0 5px, transparent 6px),
+    radial-gradient(circle at 58% 66%, rgba(180, 168, 130, 0.5) 0 9px, transparent 10px),
+    radial-gradient(circle at 30% 70%, rgba(180, 168, 130, 0.4) 0 4px, transparent 5px),
+    radial-gradient(circle at 40% 35%, #fffbe6 0%, #f1e9c6 60%, #ddd2a6 100%);
+  box-shadow: 0 0 20px 6px rgba(255, 248, 210, 0.3);
+}
+
+/* The painted look in the light theme: dawn instead of a blue day. The sky fades from the page into peach and
+   then orange at the horizon, and an orange sun is just rising behind the hills. */
+.foot-sun { display: none; }
+:root[data-look="paint"][data-theme="light"] .foot-scene {
+  --sky: linear-gradient(to bottom, rgba(255, 226, 190, 0) 0%, rgba(255, 226, 190, 0.05) 10%, rgba(255, 226, 190, 0.22) 25%, rgba(255, 210, 160, 0.55) 40%, #ffc48c 55%, #ff9d5c 68%, #ff8a3d 100%);
+}
+:root[data-look="paint"][data-theme="light"] .foot-sun {
+  display: block;
+  position: absolute;
+  left: 34%;
+  bottom: -20px;
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 45%, #ffb347 0%, #ff8a1f 55%, #f26a0a 100%);
+  box-shadow: 0 0 22px 8px rgba(255, 150, 50, 0.5); /* a small halo: a bigger one would be cut off flat by the top of the scene */
+}
 .foot-drift { position: absolute; left: 0; animation: foot-fly linear infinite; }
 .foot-bob { position: relative; display: block; animation: foot-bob ease-in-out infinite alternate; }
 .foot-layer { position: absolute; left: 0; right: 0; background-repeat: repeat-x; background-size: var(--tile) 100%; animation: foot-scroll linear infinite; }

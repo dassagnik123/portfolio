@@ -191,6 +191,7 @@ export default function FooterScene() {
   return (
     <div aria-hidden className="foot-scene">
       <div className="foot-sky">
+        <span className="foot-sun" />
         <span className="foot-ufo">
           <span className="foot-ufo-fly">
             <span className="foot-ufo-beam" />

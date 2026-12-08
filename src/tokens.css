@@ -22,6 +22,7 @@
   --kw-7: #38bdf8;
   --kw-8: #f43f5e;
   --kw-9: #84cc16;
+  --kw-10: #06b6d4;
   --duration-micro: 150ms;
   --duration-wipe: 350ms;
   --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
@@ -50,6 +51,47 @@
   /* X is black: on the dark page its card turns white instead. */
   --brand-x: #ffffff;
   --on-brand-x: #000000;
+}
+
+/* The painted look (?paint): the colours of the painted portrait site. Light is its vanilla-cream page with
+   plum text; dark is the same deep navy blue. Only colours change, not the layout. */
+:root[data-look="paint"][data-theme="light"] {
+  --background: #f1e6c4;
+  --text-primary: #300d21;
+  --surface: rgba(48, 13, 33, 0.05);
+  --surface-hover: rgba(48, 13, 33, 0.1);
+  --text-secondary: #68183f;
+  --text-muted: #861e50;
+  --focus: #300d21;
+  --frame: #f8f0d8;
+
+  /* Painted paper behind the page (see PaperBackground.jsx): stroke colours, warmer strokes, grain. */
+  /* The card's hover panel: a deep magenta rose with cream text. */
+  --slide-bg: #a52662;
+  --slide-text: #fff8f5;
+
+  --paper-base: #f1e6c4;
+  --paper-strokes: #fbf6e6, #f8f0d8, #f4e9cc;
+  --paper-warm: #e9d2a3, #dcc08a;
+  --paper-grain: #f8f0d8, #c9aa6b;
+  --paper-edge: #fdf8ea, #cdb482; /* the lit ridge and the shadowed edge of a thick dab */
+}
+
+:root[data-look="paint"][data-theme="dark"] {
+  --background: #0a1224;
+  --text-primary: #eef1f8;
+  --surface: rgba(238, 241, 248, 0.07);
+  --surface-hover: rgba(238, 241, 248, 0.13);
+  --text-secondary: #bcc6dc;
+  --text-muted: #8f9cb9;
+  --focus: #eef1f8;
+  --frame: #121c33;
+
+  --paper-base: #0a1224;
+  --paper-strokes: #14213d, #1b2a4a, #101a33;
+  --paper-warm: #1f3560, #28437a;
+  --paper-grain: #2a3f6b, #050a14;
+  --paper-edge: #2c416e, #050a16;
 }
 
 html,
@@ -133,6 +175,35 @@ body {
   filter: grayscale(1);
 }
 
+/* The painted look shows the painted portrait in its own colours, as an open cutout: no box, no crop. */
+.profile-photo.is-paint {
+  width: auto;
+  height: 7.5rem;
+  overflow: visible;
+  border-radius: 0;
+}
+
+.profile-photo.is-paint img {
+  width: auto;
+  height: 100%;
+  scale: 1;
+  filter: none;
+}
+
+/* The painted paper sits behind everything, so the body itself must not paint over it. */
+:root[data-look="paint"] body {
+  background: transparent;
+}
+
+.paper-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
 .profile-name-row {
   display: flex;
   align-items: flex-end;
@@ -154,7 +225,7 @@ body {
 }
 
 /* Keywords in the intro: white bold text on a coloured marker that sweeps across from the left, each a
-   little after the one before (each keyword has its own colour, --kw-1 to --kw-9). It plays once when
+   little after the one before (each keyword has its own colour, --kw-1 to --kw-10). It plays once when
    the page opens. */
 .kw {
   --c: var(--kw-1);
@@ -193,6 +264,9 @@ body {
 }
 .kw:nth-of-type(9) {
   --c: var(--kw-9);
+}
+.kw:nth-of-type(10) {
+  --c: var(--kw-10);
 }
 
 @keyframes kw-sweep {
@@ -905,10 +979,10 @@ button.social-card {
   z-index: 2;
   display: grid;
   place-items: center;
-  background: color-mix(in srgb, var(--text-primary) 82%, transparent);
+  background: color-mix(in srgb, var(--slide-bg, var(--text-primary)) 82%, transparent);
   -webkit-backdrop-filter: blur(2px);
   backdrop-filter: blur(2px);
-  color: var(--background);
+  color: var(--slide-text, var(--background));
   font-size: 1rem;
   font-weight: 500;
   letter-spacing: 0.01em;

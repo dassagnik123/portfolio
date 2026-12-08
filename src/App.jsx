@@ -4,6 +4,8 @@ import AfterWork from "./AfterWork.jsx";
 import Footer from "./Footer.jsx";
 import Fireworks from "./Fireworks.jsx";
 import Loader from "./Loader.jsx";
+import PaperBackground from "./PaperBackground.jsx";
+import { isPaint } from "./look.js";
 import BoyGuide from "./BoyGuide.jsx";
 import Cards from "./Cards.jsx";
 import { projects } from "./data.js";
@@ -46,6 +48,7 @@ export default function App() {
 
   return (
     <>
+      {isPaint && <PaperBackground />}
       {loading && <Loader onDone={doneLoading} />}
       <SoundToggle />
       <ThemeBulb page={route?.page ?? "home"} />
