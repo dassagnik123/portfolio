@@ -23,6 +23,10 @@ export const recruitmentCaseStudy = {
       text: "HR Tech – Recruitment & Onboarding"
     },
     {
+      label: "Product",
+      text: "Runs hiring in one place, with AI to help."
+    },
+    {
       label: "Role",
       text: "UI/UX Designer & Front-end Developer"
     },
@@ -36,7 +40,7 @@ export const recruitmentCaseStudy = {
     },
     {
       label: "Status",
-      text: "Prototype, currently in development"
+      text: "Prototype, currently under development"
     },
     {
       label: "Live demo",

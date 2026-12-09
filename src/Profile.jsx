@@ -24,9 +24,8 @@ export default function Profile() {
       <p className="profile-role">Design Engineer</p>
       <p className="profile-about">
         I'm Sagnik — a <Kw n={0}>Frontend Developer</Kw> with <Kw n={1}>4+ years</Kw> of experience building <Kw n={2}>B2B</Kw> products and
-        internal tools from <Kw n={3}>0 → 1</Kw>, including <Kw n={4}>dashboards</Kw>, <Kw n={5}>customer support platforms</Kw>,{" "}
-        <Kw n={6}>digital signature</Kw>, <Kw n={7}>tender management</Kw>, and <Kw n={8}>HR portals</Kw>. Now transitioning into{" "}
-        <Kw n={9}>Product Design</Kw>, combining my engineering background with a passion for creating intuitive user experiences.
+        internal tools from <Kw n={3}>0 → 1</Kw>, including dashboards, customer support platforms, digital
+        signature, tender management, and HR portals. Now transitioning into <Kw n={4}>Product Design</Kw>, combining my engineering background with a passion for creating intuitive user experiences.
       </p>
     </aside>
   );

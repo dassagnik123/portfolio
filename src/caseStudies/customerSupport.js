@@ -22,6 +22,10 @@ export const ticketDashboardCaseStudy = {
       text: "B2B SaaS – Internal Tool"
     },
     {
+      label: "Product",
+      text: "A ticketing portal that flags SLA risks."
+    },
+    {
       label: "Role",
       text: "UI/UX Designer & Developer"
     },

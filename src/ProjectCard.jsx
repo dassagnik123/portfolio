@@ -1,9 +1,27 @@
 import { useEffect, useRef } from "react";
+import { caseStudies } from "./caseStudies/index.js";
+
+// From the case study's 1-minute overview: the summary, then these few facts (each cut at its " — ").
+const FACTS = ["Product", "Role", "Status"];
+
+// The cover is at least 16:10, and as wide as the video itself when that is wider, so a wide video is never
+// cut off at the right.
+const coverRatio = (videoRatio) => {
+  const [w, h] = videoRatio.split("/").map(Number);
+  return Math.max(w / h, 16 / 10);
+};
 
 // A Work card: the walkthrough video as the cover (muted, looping, only playing while on screen and
-// not at all with reduced motion; the screenshot is its poster), then the name and tags.
+// not at all with reduced motion; the screenshot is its poster), then the name, a short version of the
+// case study's 1-minute overview, and the tags.
 export default function ProjectCard({ project }) {
   const ref = useRef(null);
+  const overview = caseStudies[project.slug]?.overview ?? [];
+  // The summary is left out where it only repeats the title.
+  const plain = (text) => text?.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  const summaryText = overview.find((row) => row.label === "Summary")?.text;
+  const summary = plain(summaryText) === plain(project.title) ? null : summaryText;
+  const facts = FACTS.map((label) => overview.find((row) => row.label === label)).filter(Boolean);
   useEffect(() => {
     const video = ref.current;
     if (!video || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
@@ -23,6 +41,7 @@ export default function ProjectCard({ project }) {
       <video
         ref={ref}
         className="project-cover"
+        style={{ aspectRatio: coverRatio(project.videoRatio) }}
         src={project.video}
         poster={project.image}
         aria-label={project.imageAlt}
@@ -33,6 +52,17 @@ export default function ProjectCard({ project }) {
         disablePictureInPicture
       />
       <span className="card-title project-heading">{project.title}</span>
+      {summary && <span className="project-summary">{summary}</span>}
+      {facts.length > 0 && (
+        <dl className="project-facts">
+          {facts.map((row) => (
+            <div key={row.label}>
+              <dt>{row.label}</dt>
+              <dd>{row.text.split(" — ")[0]}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
       <ul className="project-badges" aria-label="Tags">
         {project.tags.map((tag) => (
           <li key={tag}>{tag}</li>

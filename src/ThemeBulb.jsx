@@ -10,6 +10,9 @@ const P = 2; // one art pixel, in screen px
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 const LADDER_W = 36;
 const STEP_MS = 130; // how long each walking or climbing frame lasts
+const HOP_MS = 520; // a hop down to the floor, or back up to his spot
+const HOP_HEIGHT = 40; // how high the hop goes above the straight line
+const HOP_ACROSS = 60; // how far sideways a hop takes him
 
 // Runs `apply(t)` with t going from 0 to 1 over `ms` milliseconds, one call per frame.
 const tween = (ms, apply) =>
@@ -146,30 +149,41 @@ export default function ThemeBulb({ page }) {
     const ladderTop = glass.bottom + 6;
     const topFeet = glass.bottom + BOY_HEIGHT - 8; // feet on the top rung: his head just under the bulb
     const facing = underX >= startX ? 1 : -1;
-    const base = { x: startX, feet: floor, floor, pose: "stand", step: 0, facing, carrying: true, ladder: 0 };
+    // He starts exactly where the page's boy is standing, so the swap can't be seen.
+    const base = { x: startX, feet: startFeet, floor, pose: "stand", step: 0, facing, carrying: true, ladder: 0 };
     setRepairing(true);
     setScene(base);
 
-    // 1. New bulb in hand, he walks until he is under the broken one.
-    const distance = Math.abs(underX - startX);
+    // A hop in an arc from one spot to another (down to the floor, or back up to where he was).
+    const hop = (from, to) =>
+      tween(HOP_MS, (t) =>
+        setScene({ ...from, x: from.x + (to.x - from.x) * t, feet: from.feet + (to.feet - from.feet) * t - 4 * HOP_HEIGHT * t * (1 - t), pose: "jump" }),
+      );
+
+    // 1. If he is too high up for a ladder, he first hops down a little way towards the bulb.
+    const walkFrom = floor === startFeet ? startX : startX + facing * Math.min(HOP_ACROSS, Math.abs(underX - startX));
+    if (walkFrom !== startX || floor !== startFeet) await hop(base, { x: walkFrom, feet: floor });
+
+    // 2. New bulb in hand, he walks until he is under the broken one.
+    const distance = Math.abs(underX - walkFrom);
     await tween(Math.max(500, distance * 2.2), (t, ms) =>
-      setScene({ ...base, x: startX + (underX - startX) * t, feet: startFeet + (floor - startFeet) * Math.min(1, t * 3), pose: "walk", step: Math.floor(ms / STEP_MS) }),
+      setScene({ ...base, x: walkFrom + (underX - walkFrom) * t, feet: floor, pose: "walk", step: Math.floor(ms / STEP_MS) }),
     );
 
-    // 2. A ladder pops up from the floor to the bulb.
+    // 3. A ladder pops up from the floor to the bulb.
     const ladderHeight = floor + 6 - ladderTop;
     const stood = { ...base, x: underX, facing: 1 };
     await tween(450, (t) => setScene({ ...stood, ladder: Math.round((ladderHeight * t) / 8) * 8 }));
     await wait(200);
 
-    // 3. He climbs until his head is just under the bulb.
+    // 4. He climbs until his head is just under the bulb.
     const up = { ...stood, ladder: ladderHeight };
     await tween(Math.max(900, (floor - topFeet) * 4), (t, ms) =>
       setScene({ ...up, feet: floor + (topFeet - floor) * t, pose: "walk", step: Math.floor(ms / STEP_MS) }),
     );
     await wait(250);
 
-    // 4. The new bulb goes in: sparks, the click, and the light comes back as a circle growing from the bulb.
+    // 5. The new bulb goes in: sparks, the click, and the light comes back as a circle growing from the bulb.
     const top = { ...up, feet: topFeet, pose: "stand", carrying: false };
     setScene(top);
     setPhase("fixing");
@@ -179,15 +193,25 @@ export default function ThemeBulb({ page }) {
     setTheme("light", centre());
     await wait(550);
 
-    // 5. Down the ladder (which then pops away) and back to where he was.
+    // 6. Down the ladder (which then pops away) and back to where he was.
     await tween(Math.max(700, (floor - topFeet) * 3), (t, ms) =>
       setScene({ ...top, feet: topFeet + (floor - topFeet) * t, pose: "walk", step: Math.floor(ms / STEP_MS) }),
     );
     const down = { ...top, feet: floor, pose: "stand" };
     await tween(300, (t) => setScene({ ...down, ladder: Math.round((ladderHeight * (1 - t)) / 8) * 8 }));
-    await tween(Math.max(500, distance * 2.2), (t, ms) =>
-      setScene({ ...down, ladder: 0, x: underX + (startX - underX) * t, feet: floor + (startFeet - floor) * Math.max(0, (t - 0.7) / 0.3), facing: -1, pose: "walk", step: Math.floor(ms / STEP_MS) }),
+    // His spot may have moved while he was up there (the light theme lays the page out a little
+    // differently), so he heads for where the page's boy stands now.
+    const home = document.querySelector(".boy-guide")?.getBoundingClientRect() ?? guide;
+    const endX = home.left;
+    const endFeet = home.bottom - BOY_FOOT;
+    const hopBack = Math.abs(endFeet - floor) > 1;
+    const back = underX <= endX ? 1 : -1;
+    const walkTo = hopBack ? endX - back * Math.min(HOP_ACROSS, Math.abs(endX - underX)) : endX;
+    await tween(Math.max(500, Math.abs(walkTo - underX) * 2.2), (t, ms) =>
+      setScene({ ...down, ladder: 0, x: underX + (walkTo - underX) * t, facing: back, pose: "walk", step: Math.floor(ms / STEP_MS) }),
     );
+    // 7. Back up (or down) to his spot, then the page's boy takes over there.
+    if (hopBack) await hop({ ...down, ladder: 0, x: walkTo, facing: back }, { x: endX, feet: endFeet });
     setScene(null);
     setRepairing(false);
     setPhase("idle");

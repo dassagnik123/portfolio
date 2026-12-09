@@ -1,0 +1,757 @@
+/* The opening: a sketchbook opens on the table, a page turns, and the boy steps out of it to his seat. */
+
+/* The sketchbook's two typefaces (both under the SIL Open Font License), served from public/fonts. */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-italic.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Newsreader";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/newsreader-italic.woff2") format("woff2");
+}
+
+.intro {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  pointer-events: none;
+}
+
+/* The page colour and its painted paper, hiding the site until the book falls away. */
+.intro-backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--background);
+  pointer-events: auto;
+  transition: opacity 700ms ease;
+}
+
+/* Its painted paper sits inside it rather than behind the whole page. */
+.intro-backdrop .paper-bg {
+  position: absolute;
+  z-index: 0;
+}
+
+.intro.is-leaving .intro-backdrop {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 250ms; /* after the book has gone, so the book and the site are never seen on top of each other */
+}
+
+.intro-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ---------- The book ---------- */
+
+/* Two pages side by side. Closed, only the right half (the cover) shows, so it moves left a quarter of its
+   width to sit in the middle; open, it is centred as a spread. */
+.sb-book {
+  --page-w: min(500px, 42vw, calc((100dvh - 8rem) / 1.25));
+  --page-h: calc(var(--page-w) * 1.25);
+  --board: 0px; /* how far the hard cover reaches past the pages: the open book shows only paper */
+  /* Cold-pressed watercolour paper: its pressed grain, lit from the top left, kept light. */
+  --tooth: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='320' height='320'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.045' numOctaves='5' seed='7' stitchTiles='stitch'/%3E%3CfeDiffuseLighting lighting-color='%23fff' surfaceScale='1.4'%3E%3CfeDistantLight azimuth='225' elevation='58'/%3E%3C/feDiffuseLighting%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='.16' intercept='.84'/%3E%3CfeFuncG type='linear' slope='.16' intercept='.84'/%3E%3CfeFuncB type='linear' slope='.16' intercept='.84'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23p)'/%3E%3C/svg%3E");
+  /* A fine paper grain, laid over every page. */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .22 0 0 0 0 .12 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --turn: 1000ms;
+  position: relative;
+  width: calc(var(--page-w) * 2);
+  height: var(--page-h);
+  transform-style: preserve-3d;
+  translate: calc(var(--page-w) * -0.5) 0;
+  transition: translate var(--turn) var(--ease-wipe);
+}
+
+.sb-book.is-open {
+  translate: 0 0;
+}
+
+/* The desk the book lies on: the perspective it is seen in, and its shadow. Its box is the
+   open book's, whatever the book is doing. */
+.sb-stage {
+  position: relative;
+  perspective: 1750px;
+  perspective-origin: 50% 46%;
+  animation: sb-enter 500ms var(--ease-wipe) backwards;
+  transition:
+    scale 350ms ease,
+    opacity 300ms ease;
+}
+
+/* The book falls away (a little nearer, then gone) as the site appears. */
+.intro.is-leaving .sb-stage {
+  scale: 1.06;
+  opacity: 0;
+}
+
+/* The book leans a few degrees towards the pointer (Intro.jsx sets --rx and --ry). */
+.sb-tilt {
+  transform-style: preserve-3d;
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+
+/* Its shadow on the desk: three soft pools that fade out well inside their own bounds, so there is no edge
+   anywhere. Closed, only the cover's half of the book is there, so the shadow is under that. */
+.sb-shadow {
+  position: absolute;
+  inset: 0 25%;
+  pointer-events: none;
+  transition: inset var(--turn, 1000ms) var(--ease-wipe);
+}
+
+.sb-shadow.is-open {
+  inset: 0;
+}
+
+.sb-cast {
+  position: absolute;
+  opacity: calc(1 - var(--shade, 0) * 0.45);
+}
+
+.sb-cast.is-ambient {
+  inset: 18% 3% -8%;
+  background: radial-gradient(50% 50% at 50% 58%, rgb(var(--book-shade) / 0.34) 0%, rgb(var(--book-shade) / 0.19) 40%, rgb(var(--book-shade) / 0) 74%);
+  filter: blur(26px);
+}
+
+.sb-cast.is-contact {
+  inset: 72% 6% -6%;
+  background: radial-gradient(50% 44% at 50% 42%, rgb(var(--book-shade) / 0.4) 0%, rgb(var(--book-shade) / 0.17) 48%, rgb(var(--book-shade) / 0) 78%);
+  filter: blur(11px);
+}
+
+.sb-cast.is-hair {
+  inset: 90% 8% -4%;
+  background: radial-gradient(50% 52% at 50% 40%, rgb(var(--book-shade) / 0.34) 0%, rgb(var(--book-shade) / 0) 76%);
+  filter: blur(4px);
+}
+
+@keyframes sb-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+}
+
+/* The right-hand page under the leaves, and each leaf: the right half of the book. */
+.sb-base,
+.sb-leaf {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+}
+
+/* The back cover, behind the right-hand page. */
+.sb-board {
+  position: absolute;
+  top: calc(var(--board) * -1);
+  bottom: calc(var(--board) * -1);
+  left: 50%;
+  right: calc(var(--board) * -1);
+  border-radius: 0 14px 14px 0;
+  background: var(--book-cover-deep);
+}
+
+/* The pages under the right-hand page: their edges show along the outer side and the bottom. */
+.sb-base {
+  border-radius: 0 14px 14px 0;
+  box-shadow:
+    1px 1px 0 var(--book-page-line),
+    2px 2px 0 var(--book-paper),
+    3px 3px 0 var(--book-page-line),
+    4px 4px 0 var(--book-paper),
+    5px 5px 0 var(--book-page-line);
+}
+
+/* Each loose page shows a thin edge, so the turned ones build up a stack on the left. */
+.sb-leaf:not(.sb-cover-leaf) .sb-front {
+  border-radius: 0 14px 14px 0;
+  box-shadow: 1px 1px 0 var(--book-page-line);
+}
+
+.sb-leaf:not(.sb-cover-leaf) .sb-back {
+  border-radius: 14px 0 0 14px;
+  box-shadow: -1px 1px 0 var(--book-page-line);
+}
+
+/* The cover is the hard board, a little larger than the pages; inside it the first sketch is pasted in. */
+.sb-cover-leaf {
+  top: calc(var(--board) * -1);
+  height: calc(100% + var(--board) * 2);
+  width: calc(50% + var(--board));
+}
+
+.sb-inside-cover {
+  box-sizing: border-box;
+  height: 100%;
+  padding: var(--board) 0 var(--board) var(--board);
+  border-radius: 14px 0 0 14px;
+  background: var(--book-paper); /* the endpaper fills it, so no cover shows round the corners */
+}
+
+/* A leaf turns over to the left around the spine, showing its back as the left-hand page. */
+.sb-leaf {
+  transform-origin: left center;
+  transform-style: preserve-3d;
+  transition: transform var(--turn) cubic-bezier(0.55, 0.05, 0.3, 1);
+}
+
+.sb-leaf.is-turned {
+  transform: rotateY(-180deg);
+}
+
+.sb-front,
+.sb-back {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.sb-back {
+  transform: rotateY(180deg);
+}
+
+/* While a leaf turns its face darkens a little, as paper does when it lifts away from the light. */
+.sb-front::after,
+.sb-back::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, rgba(40, 25, 10, 0.25), transparent 60%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.sb-leaf.is-turned .sb-front::after,
+.sb-leaf.is-turned .sb-back::after {
+  animation: sb-shade var(--turn) ease-in-out;
+}
+
+@keyframes sb-shade {
+  50% {
+    opacity: 1;
+  }
+}
+
+/* ---------- A page curling over (Intro.jsx, Curl) ---------- */
+
+/* The leaf turns about the spine (--tt), and each strip within it bends a little further (--td). */
+.sb-curl {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 50%;
+  height: 100%;
+  z-index: 30;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+  transform: rotateY(calc(-1 * var(--tt, 0deg)));
+}
+
+.sb-strip {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: calc(var(--page-w) / var(--n));
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: left center;
+}
+
+.sb-strip .sb-strip {
+  left: 100%;
+  transform: rotateY(var(--td, 0deg));
+}
+
+/* Each face shows its own slice of the whole page (--k slices in), and is shaded from one edge to the other by
+   how far it faces away from the light (--a1, --a2, set per strip). */
+.sb-face {
+  position: absolute;
+  inset: 0 -1px 0 0; /* a hair wider, so no seam shows between strips */
+  overflow: hidden;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.sb-face.is-back {
+  transform: rotateY(180deg);
+}
+
+.sb-slice {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: var(--page-w);
+  height: 100%;
+  translate: calc(var(--page-w) / var(--n) * var(--k) * -1) 0;
+}
+
+.sb-face::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgb(var(--book-shade) / var(--a1, 0)), rgb(var(--book-shade) / var(--a2, 0)));
+}
+
+.sb-face.is-back::after {
+  background: linear-gradient(90deg, rgb(var(--book-shade) / var(--a2, 0)), rgb(var(--book-shade) / var(--a1, 0)));
+}
+
+/* The shadow a lifting page throws on the pages beneath it, darkest at the spine. */
+.sb-gutter-shade {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 23%;
+  pointer-events: none;
+  opacity: calc(var(--shade, 0) * 0.62);
+}
+
+.sb-gutter-shade.is-left {
+  right: 50%;
+  z-index: 29;
+  background: linear-gradient(270deg, rgb(var(--book-shade) / 0.3), rgb(var(--book-shade) / 0) 82%);
+}
+
+.sb-gutter-shade.is-right {
+  left: 50%;
+  z-index: 19;
+  background: linear-gradient(90deg, rgb(var(--book-shade) / 0.24), rgb(var(--book-shade) / 0) 82%);
+}
+
+/* The pages of a spread are turned by their curl; their flat leaf just lands, turned, when it is done. */
+.sb-book:not(.is-single) .sb-leaf:not(.sb-cover-leaf) {
+  transition: none;
+}
+
+/* ---------- Paper and cover ---------- */
+
+.sb-paper {
+  box-sizing: border-box;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.25rem, 3.5vw, 2.5rem);
+  overflow: hidden;
+  background: var(--grain), var(--book-paper);
+  background-blend-mode: normal;
+  color: var(--book-ink);
+  font-family: var(--book-text);
+}
+
+/* The paper shades towards the spine on both pages. */
+/* The words of each page sit in its middle, centred. */
+.sb-right {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  border-radius: 0 14px 14px 0;
+  background:
+    linear-gradient(to right, var(--book-paper-edge), rgb(var(--book-shade) / 0.05) 3%, transparent 12%),
+    radial-gradient(120% 90% at 40% 45%, transparent 60%, rgb(var(--book-shade) / 0.06)),
+    var(--tooth),
+    var(--book-paper);
+  background-blend-mode: normal, normal, multiply, normal;
+}
+
+.sb-left {
+  border-radius: 14px 0 0 14px;
+  background:
+    linear-gradient(to left, var(--book-paper-edge), rgb(var(--book-shade) / 0.05) 3%, transparent 12%),
+    radial-gradient(120% 90% at 60% 45%, transparent 60%, rgb(var(--book-shade) / 0.06)),
+    var(--tooth),
+    var(--book-paper);
+  background-blend-mode: normal, normal, multiply, normal;
+}
+
+/* Olive cloth with a fine weave, and a cream label with my name. */
+.sb-cover {
+  height: 100%;
+  display: grid;
+  place-items: center;
+  border-radius: 0 14px 14px 0;
+  background:
+    repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(0, 0, 0, 0.05) 0 1px, transparent 1px 3px),
+    linear-gradient(to right, var(--book-cover-deep), var(--book-cover) 12%);
+}
+
+.sb-label {
+  display: grid;
+  gap: 0.4rem;
+  padding: 1.1rem 1.6rem;
+  border-radius: 3px;
+  background: var(--book-paper);
+  color: var(--book-ink);
+  text-align: center;
+  font-family: var(--book-text);
+}
+
+.sb-label-name {
+  font-family: var(--book-display);
+  font-size: clamp(1.7rem, 3vw, 2.3rem);
+  line-height: 1;
+}
+
+.sb-label-sub {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--book-ink-soft);
+}
+
+/* ---------- What is written on the pages ---------- */
+
+/* An ink sketch on a left-hand page. Each line draws itself in (pathLength 1) once its page is open, the
+   magenta ones a moment after the ink. */
+.sb-sketch {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+}
+
+.sb-sketch svg {
+  width: 100%;
+  max-height: 80%;
+  fill: none;
+  stroke-width: 1.5; /* a fine pen */
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.sb-sketch path,
+.sb-sketch rect,
+.sb-sketch circle {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.sb-ink {
+  stroke: var(--book-ink);
+}
+
+/* The washes: flat, soft-edged colour laid into the paper (multiplied, as paint is), soaking in once the ink
+   is down. They are fills, so they take no part in the line drawing. */
+.sb-sketch .sb-wash * {
+  stroke: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  animation: none;
+}
+
+.sb-wash {
+  mix-blend-mode: multiply;
+  opacity: 0;
+}
+
+.sb-sketch.is-drawn .sb-wash {
+  animation: sb-soak 1600ms ease 1400ms forwards;
+}
+
+@keyframes sb-soak {
+  to {
+    opacity: 0.55;
+  }
+}
+
+.sb-wash .is-ochre {
+  fill: var(--book-wash-ochre);
+}
+
+.sb-wash .is-blue {
+  fill: var(--book-wash-blue);
+}
+
+.sb-wash .is-rose {
+  fill: var(--book-wash-rose);
+}
+
+/* The lighter second pass of the pen, a little off the first. */
+.sb-retrace {
+  opacity: 0.3;
+  stroke-width: 1;
+  transform: translate(1.8px, 1.2px);
+}
+
+.sb-accent {
+  stroke: var(--book-accent);
+}
+
+.sb-sketch.is-drawn path,
+.sb-sketch.is-drawn rect,
+.sb-sketch.is-drawn circle {
+  animation: sb-draw 1400ms ease-in-out forwards;
+  animation-delay: 300ms; /* once the page has settled */
+}
+
+.sb-sketch.is-drawn .sb-accent > * {
+  animation-delay: 1000ms;
+}
+
+@keyframes sb-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* On a phone the sketch sits small above its page's text. */
+.sb-sketch.is-small {
+  flex: none;
+  height: 34%;
+  margin-bottom: 0.75rem;
+}
+
+.sb-sketch.is-small svg {
+  max-height: 100%;
+}
+
+.sb-caption {
+  margin-top: 0.6rem;
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--book-ink-soft);
+}
+
+/* Each page: a small "Page 01" at the top, a handwritten title, then a few lines. */
+.sb-kicker {
+  margin: 0 0 1rem;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--book-accent);
+}
+
+.sb-hand {
+  margin: 0;
+  font-family: var(--book-display);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: 0.01em;
+  text-wrap: balance;
+}
+
+.sb-note {
+  max-width: 30ch;
+  margin: 1rem 0 0;
+  font-size: clamp(0.95rem, 1.5vw, 1.15rem);
+  line-height: 1.5;
+  color: var(--book-ink-soft);
+  text-wrap: pretty;
+}
+
+/* The last page ends with "Let's go!". */
+.sb-go {
+  margin: 2rem 0 0;
+  align-self: center;
+  font-family: var(--book-display);
+  font-style: italic;
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  color: var(--book-accent);
+}
+
+
+/* ---------- One page wide, on a phone ---------- */
+
+/* The page as tall as fits with room below it for the boy (about 5.5rem) and the Skip button; the book moves
+   up by that room so the two together are centred, and left by half its cover edge, which only shows on the
+   right. */
+.sb-book.is-single {
+  --page-w: min(360px, calc(100vw - 2.5rem));
+  --page-h: min(calc(var(--page-w) * 1.5), calc(100dvh - 12rem));
+  width: var(--page-w);
+  translate: calc(var(--board) * -0.5) 0;
+}
+
+.sb-stage.is-single {
+  margin-bottom: 6rem;
+}
+
+.is-single .sb-gutter-shade {
+  display: none;
+}
+
+.is-single .sb-base,
+.is-single .sb-leaf,
+.is-single .sb-board {
+  left: 0;
+  width: 100%;
+}
+
+.is-single .sb-board {
+  width: auto;
+}
+
+.is-single .sb-cover-leaf {
+  width: calc(100% + var(--board));
+}
+
+/* With no room on the left, a turned leaf fades away as it goes over. */
+.is-single .sb-leaf {
+  transition:
+    transform var(--turn) cubic-bezier(0.55, 0.05, 0.3, 1),
+    opacity calc(var(--turn) * 0.5) ease calc(var(--turn) * 0.4);
+}
+
+.is-single .sb-leaf.is-turned {
+  opacity: 0;
+}
+
+/* A phone page: the sketch, then the words, together in the middle of the page and a little larger. */
+.is-single .sb-paper {
+  justify-content: center;
+  padding: 1.5rem 1.4rem;
+}
+
+.is-single .sb-sketch.is-small {
+  height: auto;
+  flex: 0 1 34%;
+  min-height: 6rem;
+  margin-bottom: 1.25rem;
+}
+
+.is-single .sb-kicker {
+  margin-bottom: 0.75rem;
+}
+
+.is-single .sb-hand {
+  font-size: 2.4rem;
+}
+
+.is-single .sb-note {
+  margin-bottom: 0;
+  font-size: 1.05rem;
+}
+
+.is-single .sb-go {
+  margin: 1.75rem 0 0;
+}
+
+/* ---------- The boy ---------- */
+
+.intro-actor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 36px; /* his width (BOY_WIDTH) */
+  opacity: 0;
+  will-change: transform;
+}
+
+/* He is there from the start, beside the book, coming in with it. */
+.intro-actor.is-in {
+  opacity: 1;
+  animation: sb-fade-in 500ms ease backwards; /* opacity only: his place is set as a transform */
+}
+
+@keyframes sb-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* He grows from his feet, so he stays standing on the same spot. */
+.intro-sprite {
+  display: block;
+  transform-origin: 50% 100%;
+}
+
+.intro-skip {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  pointer-events: auto;
+  padding: 0.5rem 0.9rem;
+  border: 1px solid var(--text-secondary);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--text-secondary);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    color var(--duration-micro) ease,
+    border-color var(--duration-micro) ease;
+}
+
+.intro-skip:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.intro-skip:focus-visible {
+  outline: 2px solid var(--text-primary);
+  outline-offset: 3px;
+}
+
+/* The page's own boy waits, hidden, until the intro hands him over. */
+.intro-on .boy-guide {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sb-stage,
+  .sb-shadow {
+    animation: none;
+    transition: none;
+  }
+
+  .sb-sketch path,
+  .sb-sketch rect,
+  .sb-sketch circle {
+    stroke-dashoffset: 0;
+    animation: none !important;
+  }
+
+  .sb-wash {
+    opacity: 0.55;
+    animation: none !important;
+  }
+
+  .intro-backdrop,
+  .sb-book,
+  .sb-leaf {
+    animation: none;
+    transition: none;
+  }
+}

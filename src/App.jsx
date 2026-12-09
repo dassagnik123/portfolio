@@ -3,7 +3,7 @@ import CaseStudy from "./CaseStudy.jsx";
 import AfterWork from "./AfterWork.jsx";
 import Footer from "./Footer.jsx";
 import Fireworks from "./Fireworks.jsx";
-import Loader from "./Loader.jsx";
+import Intro from "./Intro.jsx";
 import PaperBackground from "./PaperBackground.jsx";
 import { isPaint } from "./look.js";
 import BoyGuide from "./BoyGuide.jsx";
@@ -27,7 +27,7 @@ const readRoute = () => {
 // Experience, then 5 to 9.
 export default function App() {
   const [route, setRoute] = useState(readRoute);
-  // The loading screen shows once, when the page first opens.
+  // The intro plays once, when the page first opens.
   const [loading, setLoading] = useState(true);
   const doneLoading = useCallback(() => setLoading(false), []);
 
@@ -37,19 +37,20 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHash);
   }, []);
 
-  // A new page opens at its top; back on the home page, land on the section named in the address.
+  // A new page opens at its top; back on the home page, land on the section named in the address (after the
+  // intro, which plays at the top of the page).
   useEffect(() => {
     if (route) window.scrollTo(0, 0);
-    else {
+    else if (!loading) {
       const id = window.location.hash.slice(1);
       if (id) document.getElementById(id)?.scrollIntoView();
     }
-  }, [route]);
+  }, [route, loading]);
 
   return (
     <>
       {isPaint && <PaperBackground />}
-      {loading && <Loader onDone={doneLoading} />}
+      {loading && <Intro onDone={doneLoading} />}
       <SoundToggle />
       <ThemeBulb page={route?.page ?? "home"} />
       {route?.page === "case-study" ? (

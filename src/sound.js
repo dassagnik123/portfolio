@@ -26,6 +26,8 @@ export function setMuted(value) {
     // Private mode: the choice just lasts for this visit.
   }
   if (value && context?.state === "running") context.suspend();
+  // Turning the sound back on (a click) brings the music back too.
+  if (!value) startMusic();
   listeners.forEach((fn) => fn());
 }
 
@@ -177,3 +179,156 @@ export function playSpray(seconds = 3) {
   if (!ctx) return;
   sweep(ctx, { seconds, peak: 0.035, from: 2500, to: 4500 });
 }
+
+// ---- background music: a light, happy loop, made here like the other sounds (no music file) ----
+// C, G, Am, F over and over at an easy walking pace: a plucked strum, a soft bass, a little marimba
+// tune and quiet drums. It sits well under the other sounds, starts with the first click, tap or key
+// press, pauses while the tab is hidden and stops with the sound button.
+
+const BPM = 100;
+const STEP = 60 / BPM / 4; // one sixteenth note, in seconds
+
+const CHORDS = [
+  { bass: 48, notes: [60, 64, 67, 72] }, // C
+  { bass: 43, notes: [59, 62, 67, 71] }, // G
+  { bass: 45, notes: [57, 60, 64, 69] }, // Am
+  { bass: 41, notes: [57, 60, 65, 69] }, // F
+];
+
+// The tune: eight bars, [step in the bar, note, length in steps]. The first four bars are busy, the
+// next four answer them with more room.
+const TUNE = [
+  [[0, 76, 2], [2, 79, 2], [4, 81, 3], [8, 79, 2], [10, 76, 2], [12, 74, 4]],
+  [[0, 74, 2], [2, 79, 2], [4, 74, 2], [6, 71, 2], [8, 74, 4], [12, 67, 4]],
+  [[0, 72, 2], [2, 76, 2], [4, 81, 4], [8, 79, 2], [10, 76, 2], [12, 72, 3]],
+  [[0, 72, 2], [2, 74, 2], [4, 77, 4], [8, 76, 4], [12, 74, 2], [14, 72, 2]],
+  [[0, 84, 4], [6, 81, 2], [8, 79, 6]],
+  [[0, 79, 2], [2, 81, 2], [4, 79, 2], [6, 74, 2], [8, 79, 6]],
+  [[0, 76, 4], [6, 79, 2], [8, 81, 4], [12, 84, 4]],
+  [[0, 81, 2], [2, 79, 2], [4, 77, 2], [6, 76, 2], [8, 74, 4], [12, 72, 4]],
+];
+
+const STRUM = [0, 3, 6, 8, 11, 14]; // the steps of a bar the chord is strummed on
+const hz = (note) => 440 * 2 ** ((note - 69) / 12);
+
+let music = null; // { master, echo, timer, step, next }
+
+// One plucked or struck note: an oscillator that fades out, through a soft filter, into `out`.
+const pluck = (ctx, out, { at, note, seconds, peak, type = "triangle", cutoff = 2400 }) => {
+  const oscillator = ctx.createOscillator();
+  oscillator.type = type;
+  oscillator.frequency.value = hz(note);
+  const filter = ctx.createBiquadFilter();
+  filter.type = "lowpass";
+  filter.frequency.value = cutoff;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.linearRampToValueAtTime(peak, at + 0.006);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + seconds);
+  oscillator.connect(filter).connect(gain).connect(out);
+  oscillator.start(at);
+  oscillator.stop(at + seconds + 0.05);
+};
+
+// Noise through a filter, into `out` (the drums).
+const hit = (ctx, out, { at, seconds, peak, type, frequency }) => {
+  const source = ctx.createBufferSource();
+  source.buffer = noise;
+  const filter = ctx.createBiquadFilter();
+  filter.type = type;
+  filter.frequency.value = frequency;
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.linearRampToValueAtTime(peak, at + 0.002);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + seconds);
+  source.connect(filter).connect(gain).connect(out);
+  source.start(at, Math.random() * 0.5);
+  source.stop(at + seconds + 0.05);
+};
+
+const kick = (ctx, out, at) => {
+  const oscillator = ctx.createOscillator();
+  oscillator.frequency.setValueAtTime(130, at);
+  oscillator.frequency.exponentialRampToValueAtTime(45, at + 0.18);
+  const gain = ctx.createGain();
+  gain.gain.setValueAtTime(0.0001, at);
+  gain.gain.linearRampToValueAtTime(0.32, at + 0.004);
+  gain.gain.exponentialRampToValueAtTime(0.0001, at + 0.28);
+  oscillator.connect(gain).connect(out);
+  oscillator.start(at);
+  oscillator.stop(at + 0.3);
+};
+
+// Everything that sounds on one sixteenth note.
+const playStep = (ctx, step, at) => {
+  const { master, echo } = music;
+  const bar = Math.floor(step / 16);
+  const inBar = step % 16;
+  const chord = CHORDS[bar % CHORDS.length];
+
+  if (STRUM.includes(inBar)) {
+    // A quick strum: the strings one after the other, upstrokes a little softer.
+    const soft = inBar % 4 === 0 ? 1 : 0.7;
+    chord.notes.forEach((note, i) => pluck(ctx, master, { at: at + i * 0.012, note, seconds: 0.45, peak: 0.045 * soft }));
+  }
+  if (inBar === 0 || inBar === 8 || inBar === 10) {
+    pluck(ctx, master, { at, note: chord.bass + (inBar === 10 ? 12 : 0), seconds: 0.5, peak: 0.16, type: "sine", cutoff: 600 });
+  }
+  TUNE[bar % TUNE.length]
+    .filter(([start]) => start === inBar)
+    .forEach(([, note, length]) => {
+      // A marimba-like note: a round tone and a quiet bright one on top, with a little echo.
+      const seconds = Math.min(length * STEP + 0.3, 0.9);
+      pluck(ctx, echo, { at, note, seconds, peak: 0.08, type: "sine", cutoff: 5000 });
+      pluck(ctx, echo, { at, note: note + 24, seconds: 0.12, peak: 0.015, type: "sine", cutoff: 8000 });
+    });
+
+  if (inBar === 0 || inBar === 8) kick(ctx, master, at);
+  if (inBar === 4 || inBar === 12) hit(ctx, master, { at, seconds: 0.14, peak: 0.08, type: "bandpass", frequency: 1600 });
+  if (inBar % 2 === 1) hit(ctx, master, { at, seconds: 0.04, peak: inBar % 4 === 3 ? 0.03 : 0.018, type: "highpass", frequency: 7000 });
+};
+
+export function startMusic() {
+  const ctx = audio(); // also wakes the sound up again after it was turned off
+  if (!ctx || music) return;
+  // Everything goes through one quiet volume that fades in over a few seconds.
+  const master = ctx.createGain();
+  master.gain.setValueAtTime(0.0001, ctx.currentTime);
+  master.gain.exponentialRampToValueAtTime(0.5, ctx.currentTime + 4);
+  master.connect(ctx.destination);
+  // The tune's echo: three sixteenths later, a bit quieter each time.
+  const echo = ctx.createGain();
+  const delay = ctx.createDelay(1);
+  delay.delayTime.value = STEP * 3;
+  const feedback = ctx.createGain();
+  feedback.gain.value = 0.28;
+  echo.connect(master);
+  echo.connect(delay).connect(feedback).connect(delay);
+  feedback.connect(master);
+
+  music = { master, echo, step: 0, next: ctx.currentTime + 0.1, timer: 0 };
+  // Look a little ahead and book the notes due before then, so the timing stays even.
+  music.timer = window.setInterval(() => {
+    if (ctx.state !== "running") return;
+    while (music.next < ctx.currentTime + 0.2) {
+      playStep(ctx, music.step, music.next);
+      music.step = (music.step + 1) % (16 * TUNE.length);
+      music.next += STEP;
+    }
+  }, 50);
+}
+
+// The music starts with the first click, tap or key press (browsers keep pages quiet until then).
+const begin = () => {
+  if (muted) return;
+  startMusic();
+  ["pointerdown", "keydown", "touchend"].forEach((type) => window.removeEventListener(type, begin));
+};
+["pointerdown", "keydown", "touchend"].forEach((type) => window.addEventListener(type, begin));
+
+// A hidden tab goes quiet; it carries on from where it was when it comes back.
+document.addEventListener("visibilitychange", () => {
+  if (!context || muted) return;
+  if (document.hidden) context.suspend();
+  else context.resume();
+});

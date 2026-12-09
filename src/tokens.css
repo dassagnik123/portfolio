@@ -12,6 +12,22 @@
   --frame: #ffffff;
   --section-gap: 4rem; /* space between two sections */
 
+  /* The sketchbook in the intro (Intro.jsx): a real object on the table, so the same in both themes. */
+  --book-paper: #f8f3e8; /* bright, slightly warm watercolour paper */
+  --book-wash-ochre: #d8b47a; /* the watercolour washes behind the ink */
+  --book-wash-blue: #8ea2c8;
+  --book-wash-rose: #e2a2b6;
+  --book-display: "Instrument Serif", Georgia, serif; /* the sketchbook's titles */
+  --book-text: "Newsreader", Georgia, serif; /* and its words */
+  --book-paper-edge: rgba(70, 45, 20, 0.16); /* the shade of the paper towards the spine */
+  --book-page-line: #e4dac4; /* the edges of the stacked pages */
+  --book-ink: #2b2118;
+  --book-ink-soft: #6b5846;
+  --book-accent: #a52662; /* the magenta of the portrait's shadows */
+  --book-cover: #56602f; /* the olive of the portrait's shirt */
+  --book-cover-deep: #3f4722;
+  --book-shade: 58 43 20; /* the brown of shadows on paper, as r g b (used with an opacity) */
+
   /* The selection-box colour of each intro keyword, in order. */
   --kw-1: #8b5cf6;
   --kw-2: #ec4899;
@@ -104,6 +120,13 @@ body {
   transition:
     background-color var(--duration-micro) ease,
     color var(--duration-micro) ease;
+}
+
+/* Room for the scrollbar is always kept, so the page doesn't shift sideways when the intro gives the
+   scrolling back (and the boy lands exactly on his seat). */
+html {
+  scrollbar-gutter: stable;
+  scrollbar-color: var(--text-muted) var(--background); /* the scrollbar follows the theme: thumb, then track */
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -563,7 +586,7 @@ body {
 .project-cover {
   display: block;
   width: 100%;
-  aspect-ratio: 16 / 10; /* the same shape for every project, cropped from the top-left */
+  aspect-ratio: 16 / 10; /* at least this wide (ProjectCard sets it wider for a wide video); cropped from the top-left */
   object-fit: cover;
   object-position: top left;
   margin-bottom: 0.5rem;
@@ -575,6 +598,41 @@ body {
 .project-card .card-title {
   padding-inline: 0.4rem;
   color: var(--text-primary);
+}
+
+/* Under the title, a short version of the case study's 1-minute overview: the summary, then a few facts. */
+.project-summary {
+  padding-inline: 0.4rem;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--text-secondary);
+  text-wrap: pretty;
+}
+
+.project-facts {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.2rem 0.9rem;
+  width: 100%;
+  margin: 0.4rem 0 0;
+  padding: 0.55rem 0.4rem 0;
+  border-top: 1px solid var(--surface-hover);
+  font-size: 0.8rem;
+  line-height: 1.4;
+}
+
+.project-facts div {
+  display: contents;
+}
+
+.project-facts dt {
+  color: var(--text-secondary);
+}
+
+.project-facts dd {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: 500;
 }
 
 /* The full problem-statement title, then the tags as badges. */
