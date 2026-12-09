@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import CaseStudy from "./CaseStudy.jsx";
 import AfterWork from "./AfterWork.jsx";
 import Footer from "./Footer.jsx";
@@ -31,6 +31,16 @@ export default function App() {
   const [loading, setLoading] = useState(true);
   const doneLoading = useCallback(() => setLoading(false), []);
 
+  // Opening or refreshing the home page always starts at the top, beside my name. A section name left in the
+  // address (#work, after "Back to work") is dropped, so a refresh doesn't jump down to it; it only scrolls
+  // when it is followed from within the site.
+  const startsOnHome = useRef(readRoute() === null);
+  useEffect(() => {
+    if (!startsOnHome.current) return;
+    if (window.location.hash) window.history.replaceState(null, "", window.location.pathname + window.location.search);
+    window.scrollTo(0, 0);
+  }, []);
+
   useEffect(() => {
     const onHash = () => setRoute(readRoute());
     window.addEventListener("hashchange", onHash);
@@ -41,7 +51,11 @@ export default function App() {
   // intro, which plays at the top of the page).
   useEffect(() => {
     if (route) window.scrollTo(0, 0);
-    else if (!loading) {
+    else if (!loading && startsOnHome.current) {
+      // The intro has just ended. Some phones restore the old scroll position late, so top again.
+      startsOnHome.current = false;
+      window.scrollTo(0, 0);
+    } else if (!loading) {
       const id = window.location.hash.slice(1);
       if (id) document.getElementById(id)?.scrollIntoView();
     }
