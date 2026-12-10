@@ -160,7 +160,7 @@ const Sketch = ({ index, drawn, small }) => {
 // The three pages of the story, each on a right-hand page.
 const PAGES = [
   { n: "01", title: "The Beginning", text: "I'm Sagnik, a Frontend Engineer who loves turning ideas into digital experiences." },
-  { n: "02", title: "The Shift", text: "I started coding before the AI era. AI sparked my curiosity for design, bringing two worlds together." },
+  { n: "02", title: "The Shift", text: "I started coding back when AI wasn't part of our everyday workflow. As it became a bigger part of how we create, I found myself exploring design too." },
   { n: "03", title: "The Now", text: "Today, I'm exploring the space between design and engineering, building products as a Design Engineer." },
 ];
 
