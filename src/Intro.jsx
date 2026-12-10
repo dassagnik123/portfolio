@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Boy, { BOY_FOOT, BOY_HEIGHT, BOY_WIDTH } from "./Boy.jsx";
 import { isPaint } from "./look.js";
 import PaperBackground from "./PaperBackground.jsx";
+import { playCoverOpen, playPageTurn } from "./sound.js";
 
 const ENTER_MS = 500; // the closed book settles on the table
 const COVER_MS = 500; // then it stays closed a moment, so the cover can be read, before it opens
@@ -47,7 +48,7 @@ const Cover = () => (
   <div className="sb-cover">
     <span className="sb-label">
       <span className="sb-label-name">Sagnik Das</span>
-      <span className="sb-label-sub">Sketchbook · Portfolio</span>
+      <span className="sb-label-sub">The Journey</span>
     </span>
   </div>
 );
@@ -325,6 +326,7 @@ export default function Intro({ onDone }) {
       await sleep(ENTER_MS + COVER_MS);
       if (stopped) return;
       setTurned(1);
+      playCoverOpen();
       await sleep(OPEN_MS);
       setPose("stand"); // he waved as it opened; now he waits while the page is read
       await sleep(READ_MS);
@@ -332,6 +334,7 @@ export default function Intro({ onDone }) {
       for (let leaf = 2; leaf <= 3; leaf++) {
         if (stopped) return;
         setTurned(leaf);
+        playPageTurn();
         if (!compact) setCurling(leaf);
         await sleep(TURN_MS + (leaf === 3 ? LAST_READ_MS : READ_MS));
       }

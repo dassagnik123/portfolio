@@ -180,6 +180,27 @@ export function playSpray(seconds = 3) {
   sweep(ctx, { seconds, peak: 0.035, from: 2500, to: 4500 });
 }
 
+// ---- the sketchbook in the intro: paper, not clicks ----
+
+// A page turning: a soft rustle as it lifts, the hiss of it sliding over, and a light flap as it lands
+// (timed to the turn, which takes a second).
+export function playPageTurn() {
+  const ctx = audio();
+  if (!ctx) return;
+  sweep(ctx, { seconds: 0.4, peak: 0.09, from: 900, to: 2600 });
+  sweep(ctx, { at: 0.25, seconds: 0.5, peak: 0.07, from: 3200, to: 1300 });
+  burst(ctx, { at: 0.78, seconds: 0.09, peak: 0.11, type: "lowpass", frequency: 1100, q: 0.7 });
+}
+
+// The cover opening: the heavier board swinging over with a low whoosh, then a soft thud as it lies flat.
+export function playCoverOpen() {
+  const ctx = audio();
+  if (!ctx) return;
+  sweep(ctx, { seconds: 0.7, peak: 0.09, from: 350, to: 1100 });
+  burst(ctx, { at: 0.86, seconds: 0.2, peak: 0.2, type: "lowpass", frequency: 260, q: 0.8 });
+  burst(ctx, { at: 0.86, seconds: 0.05, peak: 0.03, type: "bandpass", frequency: 1800, q: 1 });
+}
+
 // ---- background music: a light, happy loop, made here like the other sounds (no music file) ----
 // C, G, Am, F over and over at an easy walking pace: a plucked strum, a soft bass, a little marimba
 // tune and quiet drums. It sits well under the other sounds, starts with the first click, tap or key
