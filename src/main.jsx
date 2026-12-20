@@ -6,7 +6,7 @@ import "./case-study.css";
 import "./album.css";
 import "./bulb.css";
 import "./footer.css";
-import "./intro.css";
+import "./loader.css";
 import "./fireworks.css";
 import { playClick } from "./sound.js";
 

@@ -126,7 +126,7 @@ function Phone({ item }) {
 
 export default function Socials() {
   return (
-    <section className="socials" aria-labelledby="socials-heading">
+    <section id="socials" className="socials" aria-labelledby="socials-heading">
       <h2 id="socials-heading" className="section-label">
         Socials
       </h2>

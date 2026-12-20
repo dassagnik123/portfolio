@@ -89,8 +89,10 @@ export default function BoyGuide() {
         feet: rect.top + rect.height / 2 + sy, // on the line
       });
     });
+    // The navbar covers the top of the screen, so he jumps on before he would walk under it.
+    const covered = document.querySelector(".top-nav")?.offsetHeight ?? 0;
     list.forEach((spot) => {
-      spot.until = spot.feet - BOY_HEIGHT - MARGIN;
+      spot.until = spot.feet - BOY_HEIGHT - MARGIN - covered;
     });
     list[list.length - 1].until = Infinity;
     return list;

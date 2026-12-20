@@ -5,7 +5,7 @@ import { SocialIcons } from "./Socials.jsx";
 // under it the animated scene of a cyclist riding past hills and trees.
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer id="contact" className="site-footer">
       <div className="footer-contact">
         <h2 className="section-label">Contact</h2>
         <p className="footer-title">

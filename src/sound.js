@@ -206,6 +206,9 @@ export function playCoverOpen() {
 // tune and quiet drums. It sits well under the other sounds, starts with the first click, tap or key
 // press, pauses while the tab is hidden and stops with the sound button.
 
+// Switched off for now. The music is kept here as a backup: set this to true to hear it again.
+const MUSIC_ENABLED = false;
+
 const BPM = 100;
 const STEP = 60 / BPM / 4; // one sixteenth note, in seconds
 
@@ -311,7 +314,7 @@ const playStep = (ctx, step, at) => {
 
 export function startMusic() {
   const ctx = audio(); // also wakes the sound up again after it was turned off
-  if (!ctx || music) return;
+  if (!MUSIC_ENABLED || !ctx || music) return;
   // Everything goes through one quiet volume that fades in over a few seconds.
   const master = ctx.createGain();
   master.gain.setValueAtTime(0.0001, ctx.currentTime);

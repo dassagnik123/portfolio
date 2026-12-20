@@ -25,7 +25,7 @@ export default function Experience() {
   const company = experience[0].company;
 
   return (
-    <section aria-labelledby="experience-heading">
+    <section id="experience" aria-labelledby="experience-heading">
       <h2 id="experience-heading" className="section-label">
         Experience
       </h2>
