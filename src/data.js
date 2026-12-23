@@ -3,7 +3,7 @@ export const contact = {
   email: "dassagnikdas1999@gmail.com",
   linkedin: "https://www.linkedin.com/in/sagnik-das-42b6261a3",
   twitter: "https://x.com/dasSagnik1999",
-  resume: "/resume.pdf",
+  resume: "/Sagnik_das_Design_engineer.pdf",
   phones: ["7595895302", "8617240715"],
 };
 
