@@ -259,6 +259,20 @@ figcaption {
   line-height: 1.45;
 }
 
+/* The working product: ink and bold, underlined; the underline turns orange on hover */
+.overview dd a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--p-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.overview dd a:hover {
+  text-decoration-color: var(--p-orange);
+}
+
 section {
   display: grid;
   grid-template-columns: subgrid;

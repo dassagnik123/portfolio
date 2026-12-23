@@ -14,6 +14,14 @@ function el(tag, props = {}, children = []) {
   return node;
 }
 
+/* A link out (the working product): opens in a new tab, and says so to a screen reader. Only web addresses become links. */
+function link(href, text) {
+  if (!/^https?:\/\//i.test(href)) return text;
+  const a = el("a", { href, target: "_blank", rel: "noopener", textContent: text });
+  a.setAttribute("aria-label", `${text.replace(/\s*↗$/, "")} (opens in a new tab)`);
+  return a;
+}
+
 function figure({ src, alt, caption }) {
   return el("figure", {}, [
     el("img", { src, alt, loading: "lazy", decoding: "async" }),
@@ -141,8 +149,8 @@ if (!study) {
     el(
       "dl",
       { className: "overview" },
-      (study.overview || []).map(({ label, text }) =>
-        el("div", {}, [el("dt", { textContent: label }), el("dd", { textContent: text })]),
+      (study.overview || []).map(({ label, text, href }) =>
+        el("div", {}, [el("dt", { textContent: label }), el("dd", {}, [href ? link(href, text) : text])]),
       ),
     ),
     ...sections.map(({ heading, blocks, id }) =>
