@@ -268,8 +268,7 @@
         gap: 10px;
       }
 
-      .social,
-      .available {
+      .social {
         height: 53px;
         display: flex;
         align-items: center;
@@ -424,26 +423,6 @@
 
       .sep {
         color: var(--p-muted);
-      }
-
-      .available {
-        padding: 0 22px;
-      }
-
-      .dot {
-        position: relative;
-        width: 9px;
-        height: 9px;
-        border-radius: 50%;
-        background: var(--p-green);
-      }
-
-      .halo {
-        position: absolute;
-        inset: 0;
-        border-radius: 50%;
-        background: var(--p-green);
-        opacity: 0;
       }
 
       /* Grid: 76px margins, 17px gaps */
@@ -1260,8 +1239,7 @@
           flex-wrap: wrap;
         }
 
-        .social,
-        .available {
+        .social {
           height: 46px;
         }
 
@@ -1619,10 +1597,6 @@
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></span>
               <span class="reveal" aria-hidden="true"><span><span class="reveal-in">Resume</span></span></span>
             </a>
-            <div class="available rise">
-              <span class="dot" aria-hidden="true"><span class="halo"></span></span>
-              Available for Work
-            </div>
           </div>
         </header>
 
@@ -2091,7 +2065,6 @@
         ).join("");
 
         let rises = $$(".rise", stage); // less the picture, when the wave lands in its place
-        const halo = $(".halo", profile);
 
         /* The one clock: a long Web Animation. A recorder that seeks Web Animations drives all of it. */
         let clock = null;
@@ -2116,7 +2089,6 @@
           if (e.pointerType !== "mouse") return;
           const pill = e.target.closest(".social");
           if (pill) light(pill);
-          else if (e.target.closest(".available")) light(null);
           // in a gap between pills, the open one stays open
         });
         pillRow.addEventListener("pointerleave", () => light(null));
@@ -2516,13 +2488,6 @@
             el.style.opacity = p;
             el.style.translate = `0 ${(RISE.distance * (1 - p)).toFixed(2)}px`;
           });
-
-          /* Available: a halo that swells and fades every 1.8s */
-          if (!calm) {
-            const ph = (t % 1800) / 1800;
-            halo.style.transform = `scale(${1 + 1.4 * ph})`;
-            halo.style.opacity = (0.55 * (1 - ph)).toFixed(3);
-          }
 
           /* AI Playground */
           if (!calm) rollPlayground(t);
