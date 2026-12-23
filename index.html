@@ -165,6 +165,26 @@
         opacity: 0;
       }
 
+      /* Phones (the script's `phone`, 720px): the word in thirds down the screen, SAG, the pill, NIK, in big letters.
+         The pill opens between them: a line across, a slit, then the pill, pushing the halves apart (openingFrames).
+         It's less long than on a desktop, so more of me shows on either side. */
+      @media (max-width: 720px) {
+        .loader {
+          --fs: min(25vw, 12.5vh);
+        }
+
+        .word {
+          top: 50%;
+          flex-direction: column;
+          gap: 0.1em;
+        }
+
+        .word-pill {
+          width: 2.4em;
+          height: 1.6em;
+        }
+      }
+
       /* ================= Screen 2: the profile ================= */
 
       .profile {
@@ -436,6 +456,11 @@
       .row {
         display: flex;
         gap: 17px;
+      }
+
+      /* The footer belongs to the scrolling column on phones; a desktop's profile is one screen (see the 820px rules) */
+      .foot {
+        display: none;
       }
 
       .row-1 .card {
@@ -1249,12 +1274,138 @@
           width: auto;
         }
 
+        /* One column, the rows dissolved into it, so the cards can go in their own order: Work, AI Playground,
+           Experience, 5 to 9. (The rows still go inert as a whole while a card is open.) */
         .row {
-          flex-direction: column;
+          display: contents;
+        }
+
+        .c-work {
+          order: 1;
+        }
+
+        .c-play {
+          order: 2;
+        }
+
+        .c-exp {
+          order: 3;
+        }
+
+        .c-off {
+          order: 4;
         }
 
         .row .card {
           width: auto;
+        }
+
+        /* The footer: the line for anyone hiring, then "Say hi" and the way back to the top */
+        .foot {
+          display: grid;
+          gap: 16px;
+          margin-top: 56px;
+          padding-top: 32px;
+          border-top: 1px solid var(--p-line);
+        }
+
+        .foot-title {
+          margin: 0;
+          font-size: 30px;
+          font-weight: 700;
+          line-height: 1.12;
+          letter-spacing: -0.02em;
+          text-wrap: balance;
+        }
+
+        .foot-title span {
+          color: var(--p-ink-2);
+        }
+
+        .foot-text {
+          margin: 0;
+          color: var(--p-ink-2);
+          font-size: 16px;
+          line-height: 1.6;
+          text-wrap: pretty;
+        }
+
+        .foot-end {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          margin-top: 8px;
+        }
+
+        /* Pills like the socials: an orange dot grows from the middle to fill them, and the words go white */
+        .foot-btn {
+          position: relative;
+          isolation: isolate;
+          display: inline-grid;
+          place-items: center;
+          height: 46px;
+          border: 1px solid var(--p-line);
+          border-radius: 999px;
+          background: var(--p-pill);
+          box-shadow: var(--p-shadow);
+          color: var(--p-ink);
+          font: inherit;
+          font-size: 15px;
+          font-weight: 650;
+          text-decoration: none;
+          cursor: pointer;
+          transition: color 0.25s ease calc(var(--t-fill) * 0.3);
+        }
+
+        .foot-btn::before {
+          content: "";
+          position: absolute;
+          inset: -1px;
+          z-index: -1;
+          border-radius: inherit;
+          background: var(--p-orange);
+          clip-path: circle(0 at 50% 50%);
+          transition: clip-path var(--t-fill) var(--ease-fill);
+          pointer-events: none;
+        }
+
+        .foot-btn:hover,
+        .foot-btn:focus-visible {
+          color: var(--p-on-orange);
+        }
+
+        .foot-btn:hover::before,
+        .foot-btn:focus-visible::before {
+          clip-path: circle(80% at 50% 50%);
+        }
+
+        .foot-btn:focus-visible {
+          border-radius: 999px;
+        }
+
+        .foot-hi {
+          padding: 0 22px;
+        }
+
+        .to-top {
+          width: 46px;
+          padding: 0;
+        }
+
+        .to-top svg {
+          width: 19px;
+          height: 19px;
+          fill: none;
+          stroke: currentColor;
+          stroke-width: 2;
+          stroke-linecap: round;
+          stroke-linejoin: round;
+        }
+
+        .foot-note {
+          margin: 8px 0 0;
+          color: var(--p-muted);
+          font-size: 13px;
         }
 
         .row .c-work,
@@ -1390,7 +1541,8 @@
         }
 
         /* No growing dot: the orange is simply there */
-        .social::before {
+        .social::before,
+        .foot-btn::before {
           transition: none;
         }
       }
@@ -1575,6 +1727,22 @@
             </div>
           </section>
         </main>
+
+        <!-- The footer (phones: the column that scrolls): the line for anyone hiring, from the earlier version, and a way back up -->
+        <footer class="foot" aria-labelledby="foot-title">
+          <h2 class="foot-title" id="foot-title">Looking for a designer <span>who can also ship?</span></h2>
+          <p class="foot-text">
+            Thanks for stopping by. I’m looking for full-time Design Engineer or UX / Product Design roles, so if you’d like to chat,
+            say hi. I’d love to hear from you.
+          </p>
+          <div class="foot-end">
+            <a class="foot-btn foot-hi" href="mailto:dassagnikdas1999@gmail.com">Say hi</a>
+            <button class="foot-btn to-top" type="button" aria-label="Back to the top">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5" /><path d="m6 11 6-6 6 6" /></svg>
+            </button>
+          </div>
+          <p class="foot-note">© <span class="foot-year">2026</span> Sagnik Das</p>
+        </footer>
       </div>
     </div>
 
@@ -2284,6 +2452,16 @@
           card: $(".c-play", profile),
           trigger: $(".see-all", profile),
           build: () => playGrid.childElementCount || (playGrid.innerHTML = PLAYGROUND.map((p) => `<li>${playLink(p)}</li>`).join("")),
+        });
+
+        /* The footer (phones): this year, and the way back to the top of the column, where reading (and tabbing) carries on
+           from the headline. */
+        $(".foot-year", profile).textContent = new Date().getFullYear();
+        $(".to-top", profile).addEventListener("click", () => {
+          profile.scrollTo({ top: 0, behavior: calm ? "instant" : "smooth" });
+          const headline = $(".headline", profile);
+          headline.tabIndex = -1;
+          headline.focus({ preventScroll: true });
         });
 
         /* Case studies: the row grows into its page, and the page shrinks back into it. */
