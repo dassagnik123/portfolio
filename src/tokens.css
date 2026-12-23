@@ -1,1184 +1,143 @@
-/* Design tokens. The theme is the data-theme attribute on <html> (set before first paint in index.html). */
-:root,
-:root[data-theme="light"] {
-  color-scheme: light;
-  --background: #ffffff;
-  --text-primary: #1a1a1a;
-  --surface: rgba(26, 26, 26, 0.04);
-  --surface-hover: rgba(26, 26, 26, 0.08);
-  --text-secondary: #555555;
-  --text-muted: #7a7a7a;
-  --focus: #1a1a1a;
-  --frame: #ffffff;
-  --section-gap: 4rem; /* space between two sections */
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --highlight: var(--text-muted); /* the colour of the scrollbar, and of my name */
+/* Shared by every page: the font, the colour, shadow and motion tokens, and the page-to-page morph. */
 
-  /* The sketchbook in the intro (Intro.jsx): a real object on the table, so the same in both themes. */
-  --book-paper: #f8f3e8; /* bright, slightly warm watercolour paper */
-  --book-wash-ochre: #d8b47a; /* the watercolour washes behind the ink */
-  --book-wash-blue: #8ea2c8;
-  --book-wash-rose: #e2a2b6;
-  --book-display: "Instrument Serif", Georgia, serif; /* the sketchbook's titles */
-  --book-text: "Newsreader", Georgia, serif; /* and its words */
-  --book-paper-edge: rgba(70, 45, 20, 0.16); /* the shade of the paper towards the spine */
-  --book-page-line: #e4dac4; /* the edges of the stacked pages */
-  --book-ink: #2b2118;
-  --book-ink-soft: #6b5846;
-  --book-accent: #a52662; /* the magenta of the portrait's shadows */
-  --book-cover: #56602f; /* the olive of the portrait's shirt */
-  --book-cover-deep: #3f4722;
-  --book-shade: 58 43 20; /* the brown of shadows on paper, as r g b (used with an opacity) */
-
-  /* The selection-box colour of each intro keyword, in order. */
-  --kw-1: #8b5cf6;
-  --kw-2: #ec4899;
-  --kw-3: #f97316;
-  --kw-4: #14b8a6;
-  --kw-5: #22c55e;
-  --kw-6: #eab308;
-  --kw-7: #38bdf8;
-  --kw-8: #f43f5e;
-  --kw-9: #84cc16;
-  --kw-10: #06b6d4;
-  --duration-micro: 150ms;
-  --duration-wipe: 350ms;
-  --ease-wipe: cubic-bezier(0.22, 1, 0.36, 1);
-
-  /* Each product's own colour, and the text colour that reads on it (shown on card hover). */
-  --brand-x: #000000;
-  --on-brand-x: #ffffff;
-  --brand-linkedin: #0a66c2;
-  --brand-gmail: #ea4335;
-  --brand-phone: #16a34a;
-  --brand-resume: #0f766e;
-  --on-brand-light: #ffffff;
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 400 800;
+  font-display: block;
+  src: url("/fonts/inter-latin-var.woff2") format("woff2");
 }
 
-:root[data-theme="dark"] {
-  color-scheme: dark;
-  --background: #000000;
-  --text-primary: #f2f2f2;
-  --surface: rgba(242, 242, 242, 0.06);
-  --surface-hover: rgba(242, 242, 242, 0.12);
-  --text-secondary: #b5b5b5;
-  --text-muted: #8a8a8a;
-  --focus: #f2f2f2;
-  --frame: #1f1f1f;
+:root {
+  /* Loader */
+  --page: #ffffff;
+  --paper: #f2f2f1;
+  --ink: #1d1d1d;
+  --hair: #b9b9b9;
+  --pill-fill: #d8d3cf;
 
-  /* X is black: on the dark page its card turns white instead. */
-  --brand-x: #ffffff;
-  --on-brand-x: #000000;
+  /* Profile */
+  --p-ink: #1e1c1a;
+  --p-ink-2: #5f5b56; /* secondary text: a little darker, so it reads clearly on the cards and the grey */
+  --p-muted: #8c8882; /* the quietest text (dates, separators): darker too, still a step below --p-ink-2 */
+  --p-card: #f5f3ef;
+  --p-pill: #faf9f7;
+  --p-chip: #e9e6e1;
+  --p-line: rgb(0 0 0 / 7%);
+  --p-dot: rgb(0 0 0 / 11%); /* the 5 to 9 board's dots */
+  --p-orange: #ee6a1f;
+  --p-green: #3bc45e;
+  --p-dark: #2a2624;
+  --p-shadow: 0 1px 2px rgb(30 28 26 / 4%), 0 8px 22px rgb(30 28 26 / 5%);
+  --p-shadow-up: 0 2px 4px rgb(30 28 26 / 5%), 0 16px 34px rgb(30 28 26 / 10%);
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  /* Hovered pills and buttons: an orange dot grows, unhurried, until it fills them; on it, words and icons go white. */
+  --t-fill: 0.9s;
+  --ease-fill: cubic-bezier(0.45, 0, 0.25, 1);
+  --p-on-orange: #ffffff;
+
+  /* Page to page */
+  --t-morph: 0.7s;
+  --ease-morph: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* The painted look (?paint): the colours of the painted portrait site. Light is its vanilla-cream page with
-   plum text; dark is the same deep navy blue. Only colours change, not the layout. */
-:root[data-look="paint"][data-theme="light"] {
-  --background: #f1e6c4;
-  --text-primary: #300d21;
-  --surface: rgba(48, 13, 33, 0.05);
-  --surface-hover: rgba(48, 13, 33, 0.1);
-  --text-secondary: #68183f;
-  --text-muted: #861e50;
-  --focus: #300d21;
-  --frame: #f8f0d8;
-
-  /* Painted paper behind the page (see PaperBackground.jsx): stroke colours, warmer strokes, grain. */
-  /* The card's hover panel: a deep magenta rose with cream text. */
-  --slide-bg: #a52662;
-  --slide-text: #fff8f5;
-
-  --paper-base: #f1e6c4;
-  --paper-strokes: #fbf6e6, #f8f0d8, #f4e9cc;
-  --paper-warm: #e9d2a3, #dcc08a;
-  --paper-grain: #f8f0d8, #c9aa6b;
-  --paper-edge: #fdf8ea, #cdb482; /* the lit ridge and the shadowed edge of a thick dab */
-}
-
-:root[data-look="paint"][data-theme="dark"] {
-  --background: #0a1224;
-  --text-primary: #eef1f8;
-  --surface: rgba(238, 241, 248, 0.07);
-  --surface-hover: rgba(238, 241, 248, 0.13);
-  --text-secondary: #bcc6dc;
-  --text-muted: #8f9cb9;
-  --focus: #eef1f8;
-  --frame: #121c33;
-
-  --paper-base: #0a1224;
-  --paper-strokes: #14213d, #1b2a4a, #101a33;
-  --paper-warm: #1f3560, #28437a;
-  --paper-grain: #2a3f6b, #050a14;
-  --paper-edge: #2c416e, #050a16;
-}
-
-html,
-body {
-  margin: 0;
-  min-height: 100%;
-  background: var(--background);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  transition:
-    background-color var(--duration-micro) ease,
-    color var(--duration-micro) ease;
-}
-
-/* Room for the scrollbar is always kept, so the page doesn't shift sideways when the intro gives the
-   scrolling back (and the boy lands exactly on his seat). */
-html {
-  scrollbar-gutter: stable;
-  scrollbar-color: var(--highlight) var(--background); /* the scrollbar follows the theme: thumb, then track */
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html,
-  body {
-    transition: none;
+/*
+  A case study row grows into its page, and the page shrinks back into the row.
+  Each page names the two parts it shares: the sheet (case-sheet: on the case study, the whole page)
+  and the title (case-title). The home page holds still underneath; only the sheet moves.
+  Browsers without cross-document view transitions just change page.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
   }
 }
 
-/* The theme change is a circle that grows from the button (see setTheme in theme.js): the old page stays
-   still underneath and the new one is revealed through the growing circle, so no cross-fade. */
+/* The home page neither fades out nor in: the page grows over it, or shrinks off it. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation: none;
-  mix-blend-mode: normal;
 }
 
-::view-transition-new(root) {
+::view-transition-group(case-sheet),
+::view-transition-group(case-title) {
+  animation-duration: var(--t-morph);
+  animation-timing-function: var(--ease-morph);
+}
+
+/* Above the home page both ways: coming back, the case study has no root, so the home page's would stack last, on top */
+::view-transition-group(case-sheet) {
+  z-index: 1;
+}
+
+::view-transition-group(case-title) {
   z-index: 2;
 }
 
-/* Page: a single column, no cards. Its width is about 4 of 8 columns (720px at 1440px) on a big screen,
-   never less than 40rem or more than 56rem; on a phone it is the full width with side margins. The
-   page scrolls like any page. Order: intro, Socials, Work, Experience, 5 to 9. */
-.page {
-  display: grid;
-  gap: var(--section-gap);
-  padding: 4.5rem 1.5rem 4rem; /* room above for the theme button */
-}
-
-@media (min-width: 900px) {
-  :root {
-    --section-gap: 5.5rem;
-  }
-
-  .page {
-    width: min(max(40rem, 50vw), 56rem, 100% - 3rem);
-    margin: 0 auto;
-    padding: 5rem 0 6rem;
-  }
-}
-
-/* The intro: the photo in a circle, then the name, the designation and a few lines about me. */
-.profile {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.75rem;
-}
-
-.profile-photo {
-  display: block;
-  width: 6rem;
-  height: 6rem;
-  margin-bottom: 0.75rem;
-  overflow: hidden;
-  border-radius: 14px;
-}
-
-/* Zoomed in on the face (a little less than before), in black and white. */
-.profile-photo img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 55% 56%;
-  scale: 1.6;
-  transform-origin: 55% 56%;
-  filter: grayscale(1);
-}
-
-/* The painted look shows the painted portrait in its own colours, as an open cutout: no box, no crop. */
-.profile-photo.is-paint {
-  width: auto;
-  height: 7.5rem;
-  overflow: visible;
-  border-radius: 0;
-}
-
-.profile-photo.is-paint img {
-  width: auto;
-  height: 100%;
-  scale: 1;
-  filter: none;
-}
-
-/* The painted paper sits behind everything, so the body itself must not paint over it. */
-:root[data-look="paint"] body {
-  background: transparent;
-}
-
-.paper-bg {
-  position: fixed;
-  inset: 0;
-  z-index: -1;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-}
-
-.profile-name-row {
-  display: flex;
-  align-items: flex-end;
-  gap: 1rem;
-}
-
-/* My name is set in Olivera, served from public/fonts. */
-@font-face {
-  font-family: "Olivera";
-  font-style: normal;
-  font-weight: 400;
-  font-display: swap;
-  src: url("/fonts/Olivera.ttf") format("truetype");
-}
-
-.profile-name {
-  margin: 0;
-  font-family: "Olivera", Georgia, serif;
-  font-size: clamp(2.5rem, 9vw, 4rem); /* Olivera sets small for its size */
-  font-weight: 400; /* Olivera has one weight; bold would be faked */
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  color: var(--highlight);
-}
-
-/* "I am" sits before the name in the same size and weight as the text below. */
-.profile-iam {
-  font-family: var(--font-body);
-  font-size: 1.05rem;
-  font-weight: 400;
-  letter-spacing: normal;
-  color: var(--text-secondary);
-}
-
-.profile-role {
-  margin: 0;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-/* Keywords in the intro: white bold text on a coloured marker that sweeps across from the left, each a
-   little after the one before (each keyword has its own colour, --kw-1 to --kw-10). It plays once when
-   the page opens. */
-.kw {
-  --c: var(--kw-1);
-  padding: 0.05em 0.25em;
-  margin: 0 -0.05em;
-  border-radius: 3px;
-  background: linear-gradient(color-mix(in srgb, var(--c) 60%, transparent), color-mix(in srgb, var(--c) 60%, transparent)) left center / 0% 100% no-repeat;
-  color: var(--text-primary);
-  font-weight: 600;
-  -webkit-box-decoration-break: clone;
-  box-decoration-break: clone;
-  animation: kw-sweep 700ms var(--ease-wipe) both;
-  animation-delay: calc(500ms + var(--n, 0) * 350ms);
-}
-
-.kw:nth-of-type(2) {
-  --c: var(--kw-2);
-}
-.kw:nth-of-type(3) {
-  --c: var(--kw-3);
-}
-.kw:nth-of-type(4) {
-  --c: var(--kw-4);
-}
-.kw:nth-of-type(5) {
-  --c: var(--kw-5);
-}
-.kw:nth-of-type(6) {
-  --c: var(--kw-6);
-}
-.kw:nth-of-type(7) {
-  --c: var(--kw-7);
-}
-.kw:nth-of-type(8) {
-  --c: var(--kw-8);
-}
-.kw:nth-of-type(9) {
-  --c: var(--kw-9);
-}
-.kw:nth-of-type(10) {
-  --c: var(--kw-10);
-}
-
-@keyframes kw-sweep {
-  to {
-    background-size: 100% 100%;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .kw {
-    animation: none;
-    background-size: 100% 100%;
-  }
-}
-
-.profile-about {
-  margin: 0.5rem 0 0;
-  font-size: 1.05rem;
-  line-height: 1.65;
-  color: var(--text-secondary);
-}
-
-/* The right panel and its sections. */
-.panel {
-  display: grid;
-  gap: var(--section-gap);
-  align-content: start;
-  min-width: 0;
-}
-
-.section-label {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin: 0 0 0.9rem;
-  font-size: 0.8rem;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: var(--text-secondary);
-}
-
-/* A sleek line runs on from each heading to the edge. */
-.section-label::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: var(--surface-hover);
-}
-
-.social-cards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.social-cards li {
-  display: flex;
-}
-
-.social-card {
-  display: flex;
-  flex: 1;
-  flex-direction: column;
-  gap: 0.2rem;
-  padding: 1.1rem;
-  border-radius: 14px;
-  background: var(--surface);
-  color: var(--text-primary);
-  text-decoration: none;
-  transition:
-    color var(--duration-micro) ease 80ms,
-    translate var(--duration-micro) ease;
-}
-
-.social-card > svg:not(.social-link) {
-  margin-bottom: 1.4rem;
-}
-
-.social-label {
-  font-weight: 600;
-}
-
-.social-note {
-  font-size: 0.75rem;
-  color: var(--text-secondary);
-  overflow-wrap: anywhere;
-}
-
-.social-card {
-  position: relative;
-}
-
-/* The link icon in the top-right corner appears on hover. */
-.social-link {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.1rem;
-  margin: 0;
-  opacity: 0;
-  transition: opacity var(--duration-micro) ease;
-}
-
-.social-card:hover .social-link,
-.social-card:focus-visible .social-link,
-.social-card:has(:focus-visible) .social-link {
-  opacity: 1;
-}
-
-/* The brand colour wipes in from the left on hover, and leaves towards the right. */
-.social-card {
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.social-card::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background: var(--brand, var(--surface-hover));
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform var(--duration-wipe) var(--ease-wipe);
-}
-
-.social-card:hover::before,
-.social-card:focus-visible::before,
-.social-card:has(:focus-visible)::before {
-  transform: scaleX(1);
-  transform-origin: left;
-}
-
-.social-card:hover,
-.social-card:focus-visible,
-.social-card:has(:focus-visible) {
-  color: var(--on-brand, var(--text-primary));
-  translate: 0 -2px;
-}
-
-/* The two phone numbers inside their one card: each is a link of its own. */
-.social-numbers {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.1rem 1rem;
-}
-
-.social-number {
-  text-decoration: none;
-}
-
-.social-number:hover,
-.social-number:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
-
-.social-card:hover .social-note,
-.social-card:focus-visible .social-note,
-.social-card:has(:focus-visible) .social-note {
-  color: inherit;
-  opacity: 0.85;
-}
-
-.social-card[data-brand="x"] {
-  --brand: var(--brand-x);
-  --on-brand: var(--on-brand-x);
-}
-
-.social-card[data-brand="linkedin"] {
-  --brand: var(--brand-linkedin);
-  --on-brand: var(--on-brand-light);
-}
-
-.social-card[data-brand="gmail"] {
-  --brand: var(--brand-gmail);
-  --on-brand: var(--on-brand-light);
-}
-
-.social-card[data-brand="resume"] {
-  --brand: var(--brand-resume);
-  --on-brand: var(--on-brand-light);
-}
-
-.social-card[data-brand="phone"] {
-  --brand: var(--brand-phone);
-  --on-brand: var(--on-brand-light);
-}
-
-.social-card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-/* Socials: the tiles side by side in one row on a big screen. */
-@media (min-width: 900px) {
-  .social-cards {
-    grid-template-columns: repeat(var(--tiles, 5), minmax(0, 1fr));
-  }
-
-  .social-card {
-    padding: 1rem;
-  }
-}
-
-/* A bit narrower: the notes a little smaller, so "@dasSagnik1999" stays on one line. */
-@media (min-width: 900px) and (max-width: 1199px) {
-  .social-card {
-    padding: 0.8rem;
-  }
-
-  .social-note {
-    font-size: 0.7rem;
-  }
-}
-
-/* Placeholder cards: Work and UX are two across, Other is one wide card. */
-.cards {
-  display: grid;
-  gap: 0.5rem;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cards-2 {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-}
-
-/* Phones: the Work cards one under the other. */
-@media (max-width: 639px) {
-  .cards-2 {
-    grid-template-columns: 1fr;
-  }
-}
-
-.cards > li {
-  display: flex;
-}
-
-.card {
-  flex: 1;
-  display: flex;
-  align-items: flex-end;
-  min-height: 7.5rem;
-  padding: 1rem;
-  border-radius: 14px;
-  background: var(--surface);
-}
-
-.card-title {
-  font-size: 0.85rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .social-card,
-  .social-card::before {
-    transition: none;
-  }
-
-  .social-card:hover,
-  .social-card:focus-visible {
-    translate: none;
-  }
-}
-
-/* A project in the Work row: the cover video, then the name and the tags. */
-.project-card {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 0.35rem;
-  padding: 0.6rem 0.6rem 1rem;
-  color: var(--text-primary);
-  text-decoration: none;
-  transition:
-    background-color var(--duration-micro) ease,
-    translate var(--duration-micro) ease;
-}
-
-.project-card:hover {
-  background: var(--surface-hover);
-  translate: 0 -2px;
-}
-
-.project-card:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-.project-cover {
-  display: block;
-  width: 100%;
-  aspect-ratio: 16 / 10; /* at least this wide (ProjectCard sets it wider for a wide video); cropped from the top-left */
-  object-fit: cover;
-  object-position: top left;
-  margin-bottom: 0.5rem;
-  border-radius: 8px;
-  background: var(--surface-hover);
-  pointer-events: none;
-}
-
-.project-card .card-title {
-  padding-inline: 0.4rem;
-  color: var(--text-primary);
-}
-
-/* The full problem-statement title, then the tags as badges. */
-.project-heading {
-  font-size: 1rem;
-  line-height: 1.3;
-  text-wrap: pretty;
-}
-
-.project-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.35rem;
-  margin: auto 0 0; /* pushed to the bottom of the card, whatever the heading's length */
-  padding: 0.6rem 0.4rem 0;
-  list-style: none;
-}
-
-.project-badges li {
-  padding: 0.2rem 0.55rem;
-  border-radius: 4px;
-  background: var(--surface-hover);
-  font-size: 0.65rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-card:hover {
-    translate: none;
-  }
-}
-
-/* The wide "See all" card under the Work cards. */
-.cards > .cards-wide {
-  grid-column: 1 / -1;
-}
-
-.see-all {
-  align-items: center;
-  justify-content: space-between;
-  min-height: 3.5rem;
-  padding-block: 0.9rem;
-  color: var(--text-primary);
-  text-decoration: none;
-  transition: background-color var(--duration-micro) ease;
-}
-
-.see-all .card-title {
-  color: var(--text-primary);
-}
-
-.see-all:hover {
-  background: var(--surface-hover);
-}
-
-.see-all:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-/* The navbar: stuck to the top of the home page, above the content and under the bulb, the sound button and
-   the photo album. */
-.top-nav {
-  position: sticky;
-  top: 0;
-  z-index: 50;
-  display: flex;
-  align-items: center;
-  min-height: 3.5rem;
-  background: color-mix(in srgb, var(--background) 88%, transparent);
-  -webkit-backdrop-filter: blur(8px);
-  backdrop-filter: blur(8px);
-  border-bottom: 1px solid var(--surface-hover);
-}
-
-/* On a narrow screen the links keep to the left of the bulb and wrap onto a second line. */
-.top-nav-links {
-  display: flex;
-  flex-wrap: wrap;
-  column-gap: 0.75rem;
-  max-width: calc(100% - 10rem); /* plus the padding, this ends before the bulb */
-  padding-left: 1.5rem;
-  font-size: 0.8rem;
-  font-weight: 600;
-}
-
-.top-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 1.75rem;
-  color: var(--text-primary);
-  text-decoration: none;
-  text-underline-offset: 6px;
-}
-
-.top-nav a:hover {
-  text-decoration: underline;
-}
-
-.top-nav a:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
-}
-
-/* In line with the column below. */
-@media (min-width: 900px) {
-  .top-nav-links {
-    column-gap: 1.75rem;
-    width: min(max(40rem, 50vw), 56rem, 100% - 3rem);
-    max-width: none;
-    margin: 0 auto;
-    padding: 0;
-    font-size: 0.9rem;
-  }
-
-  .top-nav a {
-    min-height: 2.75rem;
-  }
-}
-
-.page.home {
-  padding-top: 2rem;
-}
-
-/* A section reached from the navbar stops just below it. */
-#socials,
-#work,
-#playground,
-#experience,
-#contact {
-  scroll-margin-top: 4.5rem;
-}
-
-/* A click in the navbar glides the page to its section, rather than cutting to it. */
-@media (prefers-reduced-motion: no-preference) {
-  html:has(.top-nav) {
-    scroll-behavior: smooth;
-  }
-}
-
-/* On the smallest phones the links are a little smaller and take three lines. */
-@media (max-width: 340px) {
-  .top-nav-links {
-    column-gap: 0.625rem;
-    font-size: 0.75rem;
-  }
-
-  #socials,
-  #work,
-  #playground,
-  #experience,
-  #contact {
-    scroll-margin-top: 6rem;
-  }
-}
-
-/* My AI Playground: three across, one under the other on a phone. */
-.cards-3 {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-}
-
-@media (max-width: 639px) {
-  .cards-3 {
-    grid-template-columns: 1fr;
-  }
-}
-
-img.project-cover {
+/*
+  The sheet opens like a card lifting off the board: clipped, not stretched.
+  It is a solid card of its own, so while one face has left and the other not yet come, it is a plain card, never see-through.
+*/
+::view-transition-group(case-sheet) {
+  overflow: clip;
+  border-radius: 11px;
+  background: var(--p-card);
+  box-shadow: var(--p-shadow-up);
+}
+
+::view-transition-old(case-sheet),
+::view-transition-new(case-sheet) {
   height: auto;
+  object-fit: none;
+  object-position: left top; /* the page's corner stays with the card's, so nothing slides sideways */
+  animation-duration: calc(var(--t-morph) * 0.35);
+  animation-timing-function: ease-out;
 }
 
-.see-all-below {
-  margin-top: 0.5rem;
+/*
+  Shrinking (home), the page's face leaves at once, so its content never squeezes down over the row;
+  the card closes empty, and the row's face arrives only as it settles.
+*/
+.shrinking::view-transition-old(case-sheet) {
+  animation-duration: calc(var(--t-morph) * 0.25);
+  animation-timing-function: ease-out;
 }
 
-/* The "See all" page. */
-.work-page {
-  display: block;
-  padding-top: 5rem;
+.shrinking::view-transition-new(case-sheet) {
+  animation-delay: calc(var(--t-morph) * 0.6);
+  animation-duration: calc(var(--t-morph) * 0.4);
+  animation-timing-function: ease-in;
+  animation-fill-mode: both;
 }
 
-@media (min-width: 900px) {
-  .page.work-page {
-    width: min(60rem, 100% - 3rem);
-  }
+/* The title grows: the old wording leaves early and the new arrives late, so they never sit doubled. */
+::view-transition-old(case-title),
+::view-transition-new(case-title) {
+  height: 100%;
+  object-fit: contain;
+  object-position: left top;
 }
 
-.work-title {
-  margin: 0 0 1.5rem;
-  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
+::view-transition-old(case-title) {
+  animation-name: morph-out;
+  animation-duration: calc(var(--t-morph) * 0.4);
+  animation-timing-function: ease-out;
 }
 
-/* Experience, laid out like LinkedIn's: the company, then the roles on a timeline. No cards. */
-.experience-list {
-  display: block;
+::view-transition-new(case-title) {
+  animation-name: morph-in;
+  animation-timing-function: ease-in;
 }
 
-.exp-company {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-
-.exp-logo {
-  display: grid;
-  flex: none;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 4px;
-  background: var(--surface-hover);
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--text-secondary);
-}
-
-.exp-company-name {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.exp-meta {
-  margin: 0.1rem 0 0;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-/* The timeline: a thin line under the logo, a dot at each role. */
-.exp-roles {
-  margin: 0.25rem 0 0 1.25rem;
-  padding: 0 0 0 1.4rem;
-  list-style: none;
-  border-left: 2px solid var(--surface-hover);
-}
-
-.exp-roles > li {
-  position: relative;
-  padding: 0.9rem 0 0.4rem;
-}
-
-.exp-roles > li::before {
-  content: "";
-  position: absolute;
-  top: 1.2rem;
-  left: calc(-1.4rem - 5px);
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-muted);
-}
-
-.exp-role {
-  margin: 0;
-  font-size: 0.9rem;
-  font-weight: 600;
-  color: var(--text-secondary);
-}
-
-.exp-points {
-  display: grid;
-  gap: 0.35rem;
-  margin: 0.55rem 0 0;
-  padding-left: 1rem;
-  font-size: 0.85rem;
-  line-height: 1.55;
-  color: var(--text-muted);
-}
-
-.exp-points li::marker {
-  color: var(--text-muted);
-}
-
-/* 5 to 9: a board of tilted photo prints on a dotted panel, and a line of text under it. */
-.personal {
-  display: flex;
-  flex-direction: column;
-}
-
-.personal-board {
-  position: relative;
-  aspect-ratio: 2 / 1;
-  overflow: hidden;
-  border-radius: 14px;
-  background:
-    radial-gradient(var(--surface-hover) 1px, transparent 1px) 0 0 / 14px 14px,
-    var(--surface);
-}
-
-.print {
-  position: absolute;
-  margin: 0;
-  padding: 3px;
-  border-radius: 8px;
-  background: var(--frame);
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.5);
-  rotate: var(--tilt, 0deg);
-  transition:
-    rotate var(--duration-wipe) var(--ease-wipe),
-    scale var(--duration-wipe) var(--ease-wipe);
-}
-
-.print img {
-  display: block;
-  width: 100%;
-  aspect-ratio: 3 / 4;
-  object-fit: cover;
-  border-radius: 6px;
-}
-
-.print-round,
-.print-round img {
-  border-radius: 50%;
-}
-
-.print-round img {
-  aspect-ratio: 1;
-}
-
-@media (hover: hover) {
-  .print:hover {
-    rotate: 0deg;
-    scale: 1.08;
-    z-index: 20 !important;
-  }
-}
-
-.personal-text {
-  margin: 0.75rem 0 0;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.personal-text span {
-  color: var(--text-muted);
-}
-
-/* Phones: a taller board, so the photos have room. */
-@media (max-width: 899px) {
-  .personal-board {
-    aspect-ratio: 1.15 / 1;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .print {
-    transition: none;
-  }
-}
-
-/* Mobile: the Socials are only icons, in a row that wraps, each always in its product colour. One phone icon (it calls the first number). */
-.social-cards > .social-single {
-  display: none;
-}
-
-@media (max-width: 639px) {
-  .social-cards {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.55rem;
-  }
-
-  .social-cards > li {
-    display: block;
-  }
-
-  .social-phone {
-    display: none !important;
-  }
-
-  .social-cards > .social-single {
-    display: block;
-  }
-
-  .social-card {
-    display: grid;
-    place-items: center;
-    width: 3rem;
-    height: 3rem;
-    padding: 0;
-    border-radius: 12px;
-  }
-
-  .social-card > svg:not(.social-link) {
-    margin: 0;
-  }
-
-  .social-label,
-  .social-note,
-  .social-link {
-    display: none;
-  }
-
-  /* On a phone the product colour is always on, not only on hover. */
-  .social-card {
-    color: var(--on-brand);
-  }
-
-  .social-card::before {
-    transform: scaleX(1);
-  }
-}
-
-/* "See all images": a sticker stuck on the corner of the board. */
-.sticker {
-  position: absolute;
-  right: 0.9rem;
-  bottom: 0.9rem;
-  z-index: 30;
-  padding: 0.5rem 0.9rem;
-  border-radius: 999px;
-  background: var(--text-primary);
-  color: var(--background);
-  font-size: 0.85rem;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  text-decoration: none;
-  border: 0;
-  font-family: inherit;
-  cursor: pointer;
-  box-shadow: 0 6px 14px -6px rgba(0, 0, 0, 0.6);
-  rotate: -6deg;
-  transition:
-    rotate var(--duration-wipe) var(--ease-wipe),
-    scale var(--duration-wipe) var(--ease-wipe);
-}
-
-.sticker:hover,
-.sticker:focus-visible {
-  rotate: 0deg;
-  scale: 1.06;
-}
-
-.sticker:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .sticker {
-    transition: none;
-  }
-}
-
-/* The phone icon's dropdown with the two numbers (footer, and the icon-only Socials on a phone). */
-button.social-card {
-  appearance: none;
-  border: 0;
-  font: inherit;
-  cursor: pointer;
-}
-
-.phone-menu {
-  position: relative;
-}
-
-.phone-list {
-  position: absolute;
-  top: calc(100% + 0.5rem);
-  left: 0;
-  z-index: 45;
-  min-width: 10rem;
-  margin: 0;
-  padding: 0.35rem;
-  list-style: none;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--text-primary) 10%, var(--background));
-  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.7);
-  animation: phone-list-in var(--duration-micro) ease both;
-}
-
-@keyframes phone-list-in {
-  from {
+@keyframes morph-out {
+  to {
     opacity: 0;
-    translate: 0 -4px;
   }
 }
 
-.phone-list a {
-  display: block;
-  padding: 0.6rem 0.8rem;
-  border-radius: 8px;
-  color: var(--text-primary);
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.phone-list a:hover,
-.phone-list a:focus-visible {
-  background: var(--surface-hover);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .phone-list {
-    animation: none;
-  }
-}
-
-/* On hover the card is covered by a panel that slides in from the left, with "View Case Study" in the
-   middle. The card keeps its content underneath; the panel is clipped to the card's rounded corners. */
-.project-card {
-  position: relative;
-  overflow: hidden;
-}
-
-.project-slide {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: grid;
-  place-items: center;
-  background: color-mix(in srgb, var(--slide-bg, var(--text-primary)) 82%, transparent);
-  -webkit-backdrop-filter: blur(2px);
-  backdrop-filter: blur(2px);
-  color: var(--slide-text, var(--background));
-  font-size: 1rem;
-  font-weight: 500;
-  letter-spacing: 0.01em;
-  translate: -101% 0; /* waiting outside the left edge */
-  transition: translate 450ms var(--ease-wipe);
-  pointer-events: none;
-}
-
-.project-slide > span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  opacity: 0;
-  translate: -12px 0;
-  transition:
-    opacity 250ms ease,
-    translate 350ms var(--ease-wipe);
-}
-
-@media (hover: hover) {
-  .project-card:hover .project-slide,
-  .project-card:focus-visible .project-slide {
-    translate: 0 0;
-  }
-
-  .project-card:hover .project-slide > span,
-  .project-card:focus-visible .project-slide > span {
-    opacity: 1;
-    translate: 0 0;
-    transition-delay: 180ms;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .project-slide,
-  .project-slide > span {
-    transition: none;
+@keyframes morph-in {
+  0%,
+  35% {
+    opacity: 0;
   }
 }

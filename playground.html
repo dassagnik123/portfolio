@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI Playground — Sagnik Das</title>
+    <meta name="description" content="Side projects Sagnik Das made with AI." />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/tokens.css" />
+    <link rel="stylesheet" href="/src/page.css" />
+    <link rel="stylesheet" href="/src/playground-page.css" />
+    <!-- Render-blocking, and so in the head (see case-study.html). -->
+    <script type="module" src="/src/playground-page.js" blocking="render"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="/" aria-label="Back to Sagnik Das's home page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></svg>
+      </a>
+    </header>
+
+    <main class="play-page">
+      <p class="kicker">AI Playground</p>
+      <h1>Side projects I made with AI</h1>
+      <ul class="play-grid"></ul>
+    </main>
+  </body>
+</html>

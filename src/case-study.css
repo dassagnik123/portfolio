@@ -1,465 +1,330 @@
-/* Case study page: a slide deck in the black Bento look. Colours come from tokens.css. */
+/* The case study page: a sheet of the card's paper, the full width of the screen. Base styles: page.css. */
 
-.cs {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100dvh;
-  overflow: hidden;
-}
-
-.cs-back-icon {
-  position: fixed;
-  top: 0.75rem;
-  left: 1rem;
-  z-index: 31;
+/* Full width; the words keep to a reading column, the pictures go a little wider. */
+.sheet {
+  --text: min(760px, 100% - 48px);
+  --wide: min(1100px, 100% - 48px);
   display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  border-radius: 4px;
-  color: var(--text-primary);
-  transition: background-color var(--duration-micro) ease;
+  grid-template-columns: 1fr var(--text) 1fr;
+  padding: 56px 0 96px;
+  background: var(--p-card);
 }
 
-.cs-back-icon:hover {
-  background: var(--surface-hover);
+.sheet > * {
+  grid-column: 2;
 }
 
-.cs-back-icon:focus-visible,
-.cs-tab:focus-visible,
-.cs-step:focus-visible,
-.cs-link:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+.sheet > figure {
+  grid-column: 1 / -1;
+  width: var(--wide);
+  justify-self: center;
 }
 
-/* Top bar: all the slide names at once, in the middle (room kept for the arrow and the theme button). */
-.cs-nav {
-  flex: none;
-  padding: 0.85rem 4rem;
-  background: var(--background);
-  box-shadow: 0 1px 0 var(--surface-hover);
+/* The whole page and its title are the row and its title, grown: see the morph in tokens.css.
+   The page is the sheet, so it isn't also the root that stays behind. */
+:root {
+  view-transition-name: none;
 }
 
-.cs-sections {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 0.15rem;
+body {
+  view-transition-name: case-sheet;
+}
+
+.sheet h1 {
+  view-transition-name: case-title;
+}
+
+/* While it morphs, the page is one screen tall, so the row grows into a screen, not into the whole long page.
+   --read holds the spot a reader had scrolled to, so it shrinks back from what was on screen. */
+.morphing body {
+  height: 100vh;
+  overflow: clip;
+}
+
+.morphing body > * {
+  translate: 0 var(--read, 0px);
+}
+
+h1 {
   margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cs-tab {
-  display: block;
-  padding: 0.35rem 0.7rem;
-  border: 0;
-  border-radius: 4px;
-  background: none;
-  font: inherit;
-  font-size: 0.85rem;
-  font-weight: 500;
-  color: var(--text-secondary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-micro) ease,
-    color var(--duration-micro) ease;
-}
-
-.cs-tab:hover {
-  color: var(--text-primary);
-}
-
-.cs-tab.is-active {
-  background: var(--surface-hover);
-  color: var(--text-primary);
-}
-
-/* The slide: fills the space between the bars and scrolls inside when it is taller than the screen. */
-.cs-stage {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding: 2.5rem 1.5rem 2rem;
-  animation: cs-in 300ms ease both;
-}
-
-.cs-stage.from-left {
-  --cs-from: -2rem;
-}
-
-.cs-stage.from-right {
-  --cs-from: 2rem;
-}
-
-@keyframes cs-in {
-  from {
-    opacity: 0;
-    transform: translateX(var(--cs-from, 0));
-  }
-}
-
-.cs-stage > * {
-  max-width: 68rem;
-  margin-inline: auto;
-}
-
-.cs-cover-slide {
-  display: grid;
-  gap: 2rem;
-}
-
-.cs-cover-side {
-  display: grid;
-  gap: 1.25rem;
-  align-content: start;
-}
-
-.cs-tags {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0 0 1.25rem;
-  padding: 0;
-  list-style: none;
-}
-
-.cs-tags li {
-  padding: 0.25rem 0.7rem;
-  border-radius: 4px;
-  background: var(--surface-hover);
-  font-size: 0.7rem;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.cs-title {
-  margin: 0;
-  max-width: 22ch;
-  font-size: clamp(1.9rem, 4vw, 3rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
+  font-size: 42px;
+  font-weight: 650;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
-.cs-sub {
-  margin: 1rem 0 0;
-  font-weight: 600;
-  color: var(--text-secondary);
+.when {
+  display: flex;
+  gap: 24px;
+  margin: 18px 0 0;
+  font-size: 14px;
 }
 
-.cs-story {
-  margin: 1.5rem 0 0;
-  max-width: 40rem;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  color: var(--text-secondary);
+.when .k {
+  color: var(--p-ink-2);
+}
+
+.story {
+  margin: 34px 0 0;
+  font-size: 19px;
+  line-height: 1.6;
   text-wrap: pretty;
 }
 
-.cs-video {
+figure {
+  margin: 36px 0 0;
+}
+
+figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 14px;
-  background: var(--surface);
-  pointer-events: none;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-chip);
 }
 
-.cs-overview {
-  padding: 1.25rem;
-  border-radius: 14px;
-  background: var(--surface);
+/* The walkthrough at the top: the width of the words, not the wide pictures, so it opens the read without taking the screen. */
+.sheet > .demo {
+  grid-column: 2;
+  width: auto;
 }
 
-.cs-overview dl {
-  display: grid;
-  gap: 0.85rem;
-  margin: 0;
+.demo-frame {
+  position: relative;
 }
 
-.cs-overview dt {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--text-secondary);
-}
-
-.cs-overview dd {
-  margin: 0.2rem 0 0;
-}
-
-.cs-overview dd a {
-  color: var(--text-primary);
-  font-weight: 600;
-}
-
-.cs-section {
-  max-width: 68rem;
-}
-
-/* A text-only slide: a reading-width column in the middle of the screen, across and down (it starts
-   at the top if it is taller than the screen). The text itself stays left-aligned. */
-.cs-stage.is-centered {
-  display: flex;
-  flex-direction: column;
-  justify-content: safe center;
-}
-
-.cs-stage.is-centered > * {
-  width: 100%;
-  max-width: 46rem;
-}
-
-.cs-section.has-images {
-  display: grid;
-  gap: 1.5rem 3rem;
-}
-
-.cs-heading {
-  margin: 0 0 1.75rem;
-  font-size: clamp(1.7rem, 3.5vw, 2.5rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.02em;
-}
-
-.cs-thread,
-.cs-shots {
-  display: grid;
-  gap: 1.1rem;
-  align-content: start;
-}
-
-.cs-text {
-  margin: 0;
-  max-width: 44rem;
-  font-size: 1.15rem;
-  line-height: 1.7;
-  white-space: pre-line;
-  text-wrap: pretty;
-}
-
-.cs-figure {
-  margin: 0;
-  padding: 0.6rem;
-  border-radius: 14px;
-  background: var(--surface);
-}
-
-.cs-figure img {
+.demo video {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 8px;
+  border: 1px solid var(--p-line);
+  border-radius: 12px;
+  background: var(--p-chip);
+  object-fit: cover;
 }
 
-.cs-figure figcaption {
-  padding: 0.7rem 0.25rem 0.1rem;
-  font-size: 0.85rem;
-  line-height: 1.5;
-  color: var(--text-secondary);
-}
-
-.cs-foot {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: stretch;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-top: 3rem;
-  padding-top: 1.5rem;
-  box-shadow: 0 -1px 0 var(--surface-hover);
-}
-
-/* The two ways on at the end: back to the work list, or straight to the next project. */
-.cs-link {
+.demo-toggle {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
   display: inline-flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-  color: var(--text-primary);
-  font-weight: 600;
-  text-decoration: none;
-}
-
-.cs-link:hover .cs-link-label,
-.cs-link:focus-visible .cs-link-label {
-  text-decoration: underline;
-  text-underline-offset: 4px;
-}
-
-.cs-next {
-  align-items: flex-end;
-  max-width: 22rem;
-  text-align: right;
-}
-
-.cs-next-title {
-  font-size: 0.8rem;
-  font-weight: 400;
-  color: var(--text-secondary);
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/* Arrow buttons, dots and the hint under the slide. */
-.cs-controls {
-  flex: none;
-  display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.2rem;
-  padding: 0.7rem 1.5rem;
-  background: var(--background);
-  box-shadow: 0 -1px 0 var(--surface-hover);
-}
-
-.cs-steps {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 2rem;
-}
-
-.cs-step {
-  display: grid;
-  place-items: center;
-  width: 2.5rem;
-  height: 2.5rem;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--text-primary);
-  cursor: pointer;
-  transition:
-    background-color var(--duration-micro) ease,
-    opacity var(--duration-micro) ease;
-}
-
-.cs-step:hover:not(:disabled) {
-  background: var(--surface-hover);
-}
-
-.cs-step:disabled {
-  opacity: 0.3;
-  cursor: default;
-}
-
-.cs-dots {
-  display: flex;
-  gap: 0.4rem;
-}
-
-.cs-dots i {
-  width: 0.4rem;
-  height: 0.4rem;
+  gap: 7px;
+  height: 32px;
+  padding: 0 13px 0 11px;
+  border: 1px solid var(--p-line);
   border-radius: 999px;
-  background: var(--surface-hover);
-  transition:
-    width var(--duration-micro) ease,
-    background-color var(--duration-micro) ease;
+  background: var(--p-pill);
+  box-shadow: var(--p-shadow);
+  color: var(--p-ink);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
 }
 
-.cs-dots i.is-active {
-  width: 1.4rem;
-  background: var(--text-primary);
+/* Pause: two bars. Play: a triangle. */
+.demo-toggle::before {
+  content: "";
+  width: 9px;
+  height: 10px;
+  border-inline: 3px solid currentColor;
 }
 
-.cs-hint {
-  margin: 0;
-  font-size: 0.8rem;
-  text-align: center;
-  color: var(--text-secondary);
+.demo-toggle.paused::before {
+  border: 0;
+  background: currentColor;
+  clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-.cs-hint-swipe {
+/* The sections, down the left margin, when there's room for them beside the words. */
+.toc {
   display: none;
 }
 
-@media (pointer: coarse) {
-  .cs-hint-keys {
-    display: none;
-  }
+section {
+  scroll-margin-top: 24px;
+}
 
-  .cs-hint-swipe {
-    display: inline;
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
   }
 }
 
-@media (min-width: 900px) {
-  .cs-stage {
-    padding: 3rem 3rem 2.5rem;
-  }
-
-  .cs-cover-slide {
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
-    gap: 3.5rem;
-    align-items: start;
-  }
-
-  .cs-section.has-images {
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    align-items: start;
-  }
-
-  .cs-section.has-images .cs-heading {
-    grid-column: 1 / -1;
-    margin-bottom: 0.5rem;
-  }
-}
-
-/* Phones and small tablets: the slide names are one line that scrolls sideways, with the current one in
-   the middle (the spacing at both ends lets the first and the last one reach the middle too). */
-@media (max-width: 899px) {
-  .cs-sections {
+@media (min-width: 1240px) {
+  .sheet {
     position: relative;
-    flex-wrap: nowrap;
-    justify-content: flex-start;
-    overflow-x: auto;
-    padding-inline: 40%;
-    scrollbar-width: none;
   }
 
-  .cs-sections::-webkit-scrollbar {
-    display: none;
+  /* Out of the flow, in the left column the full height of the page, so the list can stay on screen as the page scrolls. */
+  .toc {
+    display: block;
+    position: absolute;
+    grid-column: 1 / 2; /* both lines: with only a start, a positioned item reaches the far edge */
+    inset: 0;
+    padding: 56px 56px 96px 32px;
   }
 
-  .cs-sections > li {
-    flex: none;
+  .toc-list {
+    position: sticky;
+    top: 40px;
+    max-width: 190px;
+    margin-left: auto;
   }
 
-  .cs-tab {
-    white-space: nowrap;
+  .toc-title {
+    margin: 0 0 12px;
+    color: var(--p-ink-2);
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  .toc ol {
+    margin: 0;
+    padding: 0;
+    border-left: 1px solid var(--p-line);
+    list-style: none;
+  }
+
+  .toc a {
+    display: block;
+    margin-left: -1px;
+    padding: 6px 0 6px 14px;
+    border-left: 2px solid transparent;
+    color: var(--p-ink-2);
+    font-size: 14px;
+    line-height: 1.35;
+    text-decoration: none;
+    transition:
+      color 0.2s,
+      border-color 0.2s,
+      translate 0.3s var(--ease-out);
+  }
+
+  .toc a:hover {
+    color: var(--p-ink);
+    translate: 2px 0;
+  }
+
+  .toc a[aria-current] {
+    border-left-color: var(--p-orange);
+    color: var(--p-ink);
+    font-weight: 600;
+  }
+
+  /* The wide pictures widen to the right only, leaving the left margin to the list. */
+  .sheet section > figure {
+    grid-column: 2 / -1;
+    justify-self: start;
+    width: min(1000px, 100% - 48px);
   }
 }
 
-@media (max-width: 599px) {
-  .cs-dots {
-    display: none;
-  }
-
-  .cs-steps {
-    gap: 3rem;
-  }
-
-  /* Room for the back arrow on the left and the hanging bulb on the right. */
-  .cs-nav {
-    padding-inline: 3.6rem 7.75rem;
+@media (min-width: 1240px) and (prefers-reduced-motion: reduce) {
+  .toc a:hover {
+    translate: none;
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .cs-stage {
-    animation: none;
+figcaption {
+  margin-top: 10px;
+  color: var(--p-ink-2);
+  font-size: 13.5px;
+  line-height: 1.5;
+}
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px 28px;
+  margin: 44px 0 0;
+  padding: 28px 0 0;
+  border-top: 1px solid var(--p-line);
+}
+
+.overview dt {
+  color: var(--p-ink-2);
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.overview dd {
+  margin: 4px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+section {
+  display: grid;
+  grid-template-columns: subgrid;
+  grid-column: 1 / -1;
+  margin-top: 56px;
+}
+
+section > * {
+  grid-column: 2;
+}
+
+section > figure {
+  grid-column: 1 / -1;
+  width: var(--wide);
+  justify-self: center;
+}
+
+h2 {
+  margin: 0;
+  padding-top: 32px;
+  border-top: 1px solid var(--p-line);
+  font-size: 28px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.q {
+  margin: 28px 0 0;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.45;
+}
+
+.a {
+  max-width: 64ch;
+  margin: 8px 0 0;
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+@media (max-width: 820px) {
+  .sheet {
+    --text: calc(100% - 40px);
+    --wide: calc(100% - 40px);
+    padding: 32px 0 56px;
+  }
+
+  h1 {
+    font-size: 30px;
+  }
+
+  .story {
+    font-size: 17px;
+  }
+
+  .overview {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  h2 {
+    font-size: 23px;
+  }
+
+  .q,
+  .a {
+    font-size: 16px;
   }
 }

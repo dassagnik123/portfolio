@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Case study — Sagnik Das</title>
+    <meta name="description" content="A case study by Sagnik Das, design engineer." />
+    <link rel="icon" href="data:," />
+    <link rel="preload" href="/fonts/inter-latin-var.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/src/tokens.css" />
+    <link rel="stylesheet" href="/src/page.css" />
+    <link rel="stylesheet" href="/src/case-study.css" />
+    <!--
+      Render-blocking, so the first paint (and the morph into it) already has the case study.
+      It must sit in the head: browsers ignore blocking="render" once the body has begun.
+      A module script waits for the page to be parsed, so #case-study is there when it runs.
+    -->
+    <script type="module" src="/src/case-study.js" blocking="render"></script>
+  </head>
+  <body>
+    <header class="top">
+      <a class="back" href="/" aria-label="Back to Sagnik Das's home page">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5" /><path d="m11 6-6 6 6 6" /></svg>
+      </a>
+    </header>
+
+    <main class="sheet" id="case-study" aria-live="polite"></main>
+  </body>
+</html>

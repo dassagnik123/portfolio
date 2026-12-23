@@ -1,0 +1,140 @@
+/* What the pages under the home page share: the card's paper, the header, the back button, the kicker and tags. */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* The paper on html too, so body paints its own and keeps it when the case study grows as one piece */
+html {
+  background: var(--p-card);
+}
+
+body {
+  margin: 0;
+  background: var(--p-card);
+  color: var(--p-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--p-ink);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+a {
+  color: inherit;
+}
+
+.top {
+  position: relative;
+  z-index: 1;
+  width: min(1100px, 100% - 48px);
+  margin: 0 auto;
+  padding: 28px 0 0;
+}
+
+/* Just the arrow, in a round button; its name (for screen readers) is on the link. */
+.back {
+  position: relative;
+  isolation: isolate; /* so the orange sits between the button's paper and its arrow */
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-pill);
+  box-shadow: var(--p-shadow);
+  text-decoration: none;
+  transition:
+    translate 0.3s var(--ease-out),
+    color 0.25s ease calc(var(--t-fill) * 0.4); /* the arrow turns white once the dot has grown over it */
+}
+
+/* On hover, an orange dot grows from the middle until it fills the button, as the pills on the home page do.
+   The arrow goes white on it. */
+.back::before {
+  content: "";
+  position: absolute;
+  inset: -1px; /* over the border too */
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--p-orange);
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path var(--t-fill) var(--ease-fill);
+  pointer-events: none;
+}
+
+.back:hover {
+  translate: -3px 0;
+  color: var(--p-on-orange);
+}
+
+.back:hover::before {
+  clip-path: circle(75% at 50% 50%);
+}
+
+.back:focus-visible {
+  border-radius: 999px; /* the focus ring follows the circle */
+}
+
+.back svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.kicker {
+  margin: 0 0 14px;
+  color: var(--p-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 22px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tags li {
+  padding: 6px 12px;
+  border: 1px solid var(--p-line);
+  border-radius: 999px;
+  background: var(--p-pill);
+  color: var(--p-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+@media (max-width: 820px) {
+  .top {
+    width: auto;
+    margin-inline: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .back:hover {
+    translate: none;
+  }
+
+  /* No growing dot: the orange is simply there */
+  .back::before {
+    transition: none;
+  }
+}
