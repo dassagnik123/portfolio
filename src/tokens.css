@@ -8,7 +8,17 @@
   src: url("/fonts/inter-latin-var.woff2") format("woff2");
 }
 
+/* The handwriting: the note on the 5 to 9 card and its button */
+@font-face {
+  font-family: "Caveat";
+  font-style: normal;
+  font-weight: 500 700;
+  font-display: swap;
+  src: url("/fonts/caveat-latin-var.woff2") format("woff2");
+}
+
 :root {
+  --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
   /* Loader */
   --page: #ffffff;
   --paper: #f2f2f1;

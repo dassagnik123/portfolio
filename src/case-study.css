@@ -56,7 +56,8 @@ h1 {
 
 .when {
   display: flex;
-  gap: 24px;
+  flex-wrap: wrap;
+  gap: 8px 24px;
   margin: 18px 0 0;
   font-size: 14px;
 }
@@ -312,6 +313,89 @@ h2 {
   font-size: 17px;
   line-height: 1.65;
   text-wrap: pretty;
+}
+
+/* After a heading or a picture, a paragraph keeps its distance; after another paragraph, the usual gap */
+h2 + .a,
+figure + .a,
+.quote + .a {
+  margin-top: 20px;
+}
+
+.a + .a {
+  margin-top: 14px;
+}
+
+.a strong {
+  font-weight: 650;
+}
+
+/* A real list: small orange marks, each point on its own line */
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.list li + li {
+  margin-top: 8px;
+}
+
+.list li::before {
+  content: "";
+  position: absolute;
+  top: 0.72em;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--p-orange);
+}
+
+/* Someone's own words: a line of orange beside them */
+.quote {
+  margin: 20px 0 0;
+  padding: 2px 0 2px 18px;
+  border-left: 2px solid var(--p-orange);
+  font-size: 19px;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.quote p {
+  margin: 0;
+}
+
+/* Links in the words (the prototype, the way on): ink and bold, underlined; the underline turns orange on hover */
+.when a,
+.onward a {
+  color: var(--p-ink);
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--p-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.when a:hover,
+.onward a:hover {
+  text-decoration-color: var(--p-orange);
+}
+
+/* The end of the read: one line of where to go next */
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 28px;
+  margin-top: 40px;
+  padding-top: 22px;
+  border-top: 1px solid var(--p-line);
+  font-size: 15px;
 }
 
 @media (max-width: 820px) {

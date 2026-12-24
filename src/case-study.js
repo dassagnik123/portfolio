@@ -1,5 +1,5 @@
 /* A case study page, built from the data in ./caseStudies by the ?slug= in the address. */
-import { projects } from "./data.js";
+import { contact, projects } from "./data.js";
 import { caseStudies } from "./caseStudies/index.js";
 
 const root = document.getElementById("case-study");
@@ -12,6 +12,11 @@ function el(tag, props = {}, children = []) {
   const node = Object.assign(document.createElement(tag), props);
   node.append(...[children].flat().filter(Boolean));
   return node;
+}
+
+/* Words with **bold** lead-ins: the bold parts become <strong>, everything still goes in as text. */
+function inline(text) {
+  return text.split(/\*\*(.+?)\*\*/g).map((part, i) => (i % 2 ? el("strong", { textContent: part }) : part));
 }
 
 /* A link out (the working product): opens in a new tab, and says so to a screen reader. Only web addresses become links. */
@@ -31,9 +36,18 @@ function figure({ src, alt, caption }) {
 
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+/* Arrived by the back or forward button (the reader's place is put back, see the morph below) */
+const traversed = () =>
+  window.navigation?.activation
+    ? navigation.activation.navigationType === "traverse"
+    : performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+
+/* From one case study to the other: a plain page change. The morph is for the row and its page. */
+const isStudy = (url) => Boolean(url) && new URL(url, location.href).pathname.endsWith("/case-study.html");
+
 /* The product's walkthrough, at the top: plays silently on a loop while it's on screen, and can be paused.
    With reduced motion it waits on its first frame until it's played. */
-function demo({ video, videoRatio, image, imageAlt }) {
+function demo({ video, videoRatio, image, imageAlt }, caption) {
   const clip = el("video", { src: video, poster: image, muted: true, loop: true, playsInline: true, preload: "auto" });
   clip.setAttribute("aria-label", `Walkthrough video: ${imageAlt}`);
   clip.style.aspectRatio = videoRatio;
@@ -60,7 +74,10 @@ function demo({ video, videoRatio, image, imageAlt }) {
   }).observe(clip);
   show();
 
-  return el("figure", { className: "demo" }, [el("div", { className: "demo-frame" }, [clip, toggle])]);
+  return el("figure", { className: "demo" }, [
+    el("div", { className: "demo-frame" }, [clip, toggle]),
+    caption && el("figcaption", { textContent: caption }),
+  ]);
 }
 
 /* A heading's address on the page: "Constraints & trade-offs" → #constraints-trade-offs */
@@ -69,6 +86,41 @@ const anchor = (text) =>
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "");
+
+/* Go to a section: from the list of sections, or a shared link with #section in it.
+   The pictures load as they near the screen, and each one that loads above a section pushes it down, which would
+   leave the scroll short of it. So the ones above load first (for half a second at most), then it scrolls,
+   and it settles exactly once the scroll ends. The address names the section without a new history entry,
+   so the browser's back button still goes back to the home page. */
+async function goTo(target, behavior) {
+  if (!target) return;
+  const above = [...root.querySelectorAll("img")].filter((img) => target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING);
+  above.forEach((img) => (img.loading = "eager"));
+  await Promise.race([Promise.allSettled(above.map((img) => img.decode())), new Promise((r) => setTimeout(r, 500))]);
+  target.scrollIntoView({ behavior });
+  if (behavior === "smooth") addEventListener("scrollend", () => target.scrollIntoView({ behavior: "instant" }), { once: true });
+  else {
+    // Pictures above that were still loading: once each arrives, line up again, unless the reader has moved on.
+    let at = scrollY;
+    above
+      .filter((img) => !img.complete)
+      .forEach((img) =>
+        img.addEventListener(
+          "load",
+          () => {
+            if (Math.abs(scrollY - at) > 2) return;
+            target.scrollIntoView({ behavior: "instant" });
+            at = scrollY;
+          },
+          { once: true },
+        ),
+      );
+  }
+  // Reading (and tabbing) carries on from the section's heading, as it would after an ordinary link.
+  const heading = target.querySelector("h2");
+  heading.tabIndex = -1;
+  heading.focus({ preventScroll: true });
+}
 
 /* The list of sections, down the left: each one jumps to its section, and the one being read is marked. */
 function contents(sections) {
@@ -80,25 +132,12 @@ function contents(sections) {
     ]),
   ]);
 
-  /* The pictures load as they near the screen, and each one that loads above a section pushes it down, which would
-     leave a smooth scroll short of it. So the ones above load first (for half a second at most), then it scrolls,
-     and it settles exactly once the scroll ends. The address names the section without a new history entry,
-     so the browser's back button still goes back to the home page. */
-  nav.addEventListener("click", async (e) => {
+  nav.addEventListener("click", (e) => {
     const link = e.target.closest("a");
     if (!link) return;
     e.preventDefault();
-    const target = document.getElementById(link.hash.slice(1));
-    const above = [...root.querySelectorAll("img")].filter((img) => target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING);
-    above.forEach((img) => (img.loading = "eager"));
-    await Promise.race([Promise.allSettled(above.map((img) => img.decode())), new Promise((r) => setTimeout(r, 500))]);
     history.replaceState(history.state, "", link.hash);
-    target.scrollIntoView({ behavior: calm ? "instant" : "smooth" });
-    addEventListener("scrollend", () => target.scrollIntoView({ behavior: "instant" }), { once: true });
-    // Reading (and tabbing) carries on from the section's heading, as it would after an ordinary link.
-    const heading = target.querySelector("h2");
-    heading.tabIndex = -1;
-    heading.focus({ preventScroll: true });
+    goTo(document.getElementById(link.hash.slice(1)), calm ? "instant" : "smooth");
   });
 
   const mark = (id) => links.forEach((a) => (a.hash === `#${id}` ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
@@ -116,10 +155,22 @@ function contents(sections) {
 }
 
 const BLOCKS = {
-  q: (b) => el("h3", { className: "q", textContent: b.text }),
-  a: (b) => el("p", { className: "a", textContent: b.text }),
+  q: (b) => el("h3", { className: "q" }, inline(b.text)),
+  a: (b) => el("p", { className: "a" }, inline(b.text)),
+  list: (b) => el("ul", { className: "a list" }, b.items.map((item) => el("li", {}, inline(item)))),
+  quote: (b) => el("blockquote", { className: "quote" }, [el("p", {}, inline(b.text))]),
   image: (b) => figure(b),
 };
+
+/* The end of the read: back to the Work card, on to the other project, or an email. */
+function onward() {
+  const next = projects.find((p) => p.slug !== slug && caseStudies[p.slug]);
+  return el("nav", { className: "onward", ariaLabel: "What next" }, [
+    el("a", { href: "/", textContent: "Back to work" }),
+    next && el("a", { href: `/case-study.html?slug=${next.slug}`, textContent: `Next project: ${next.title} →` }),
+    el("a", { href: `mailto:${contact.email}`, textContent: "Email Sagnik" }),
+  ]);
+}
 
 if (!study) {
   document.title = "Not found — Sagnik Das";
@@ -136,14 +187,18 @@ if (!study) {
 
   const meta = [study.created && ["Created", study.created], study.duration && ["Duration", study.duration]].filter(Boolean);
   const sections = (study.sections || []).map((s) => ({ ...s, id: anchor(s.heading) }));
-  const lead = project && (project.video ? demo(project) : figure({ src: project.image, alt: project.imageAlt }));
+  const lead =
+    project && (project.video ? demo(project, study.demoCaption) : figure({ src: project.image, alt: project.imageAlt }));
 
   root.append(
     el("p", { className: "kicker", textContent: "Case study" }),
     el("h1", { textContent: study.title }),
-    el("ul", { className: "tags", ariaLabel: "Tags" }, (study.tags || []).map((t) => el("li", { textContent: t }))),
-    meta.length > 0 &&
-      el("p", { className: "when" }, meta.map(([k, v]) => el("span", {}, [el("span", { className: "k", textContent: `${k} ` }), v]))),
+    el("ul", { className: "tags", ariaLabel: "Status and role" }, (study.tags || []).map((t) => el("li", { textContent: t }))),
+    (meta.length > 0 || study.live) &&
+      el("p", { className: "when" }, [
+        ...meta.map(([k, v]) => el("span", {}, [el("span", { className: "k", textContent: `${k} ` }), v])),
+        study.live && link(study.live.href, study.live.text),
+      ]),
     study.story && el("p", { className: "story", textContent: study.story }),
     lead,
     el(
@@ -153,15 +208,20 @@ if (!study) {
         el("div", {}, [el("dt", { textContent: label }), el("dd", {}, [href ? link(href, text) : text])]),
       ),
     ),
-    ...sections.map(({ heading, blocks, id }) =>
+    ...sections.map(({ heading, blocks, id }, i) =>
       el("section", { id }, [
         el("h2", { textContent: heading }),
         ...blocks.map((b) => BLOCKS[b.type]?.(b)).filter(Boolean),
+        i === sections.length - 1 && onward(),
       ]),
     ),
   );
   // First in the page, so the keyboard reaches the list of sections before the long read.
   if (sections.length > 1) root.prepend(contents(sections));
+
+  /* Opened from a shared link to a section (not back or forward, where the reader's own place is put back) */
+  const shared = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
+  if (shared?.matches("section") && !traversed()) goTo(shared, "instant");
 }
 
 /* ---------- The morph from and back to the home page ---------- */
@@ -170,21 +230,21 @@ const html = document.documentElement;
 
 /* Where the reader was is kept with the page's history entry (see pageswap), and put back here. */
 history.scrollRestoration = "manual";
-const traversed = () =>
-  window.navigation?.activation
-    ? navigation.activation.navigationType === "traverse"
-    : performance.getEntriesByType("navigation")[0]?.type === "back_forward";
+const skip = (transition) => {
+  if (!transition) return;
+  transition.ready.catch(() => {}); // skipping rejects it: expected, not an error
+  transition.skipTransition();
+};
 
 addEventListener("pagereveal", (e) => {
   /* Back or forward to a page already read: no growing out of the row, just the page, where it was left. */
   if (traversed()) {
-    if (e.viewTransition) {
-      e.viewTransition.ready.catch(() => {}); // skipping rejects it: expected, not an error
-      e.viewTransition.skipTransition();
-    }
+    skip(e.viewTransition);
     scrollTo({ top: history.state?.readAt ?? 0, behavior: "instant" });
     return;
   }
+  /* From the other case study: just the page */
+  if (isStudy(window.navigation?.activation?.from?.url)) return skip(e.viewTransition);
   if (!e.viewTransition) return;
   html.classList.add("morphing");
   e.viewTransition.finished.finally(() => html.classList.remove("morphing"));
@@ -209,6 +269,7 @@ const toHome = (url) => new URL(url, location.href).pathname === "/";
 addEventListener("pageswap", (e) => {
   const readAt = scrollY;
   history.replaceState({ ...history.state, readAt }, "");
+  if (e.activation && isStudy(e.activation.entry.url)) return skip(e.viewTransition); // to the other case study
   if (!e.activation || !toHome(e.activation.entry.url)) return;
   sessionStorage.setItem(RETURN_KEY, slug);
   if (!e.viewTransition) return;
@@ -221,5 +282,6 @@ addEventListener("pageswap", (e) => {
   scrollTo({ top: 0, behavior: "instant" });
 });
 
-/* Browsers without pageswap: the back button still says where it came from. */
+/* Browsers without pageswap: the back button, and Back to work at the end, still say where they came from. */
 document.querySelector(".back").addEventListener("click", () => sessionStorage.setItem(RETURN_KEY, slug));
+root.addEventListener("click", (e) => e.target.closest('.onward a[href="/"]') && sessionStorage.setItem(RETURN_KEY, slug));

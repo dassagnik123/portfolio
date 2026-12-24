@@ -1,416 +1,186 @@
-// Case study 02: Keross, a recruitment and onboarding product. Same shape and
-// slide order as caseStudy.js. Plain words on purpose. Blocks: p, ul, quote, image (**bold** is supported).
+// Case study 02: Keross, a recruitment and onboarding product, still a prototype. Same shape as customerSupport.js.
+// Blocks: q, a, list, quote, image. **bold** is supported in a, list and quote.
 export const recruitmentCaseStudy = {
-  title: "One place to run hiring, with AI that helps and people who decide",
+  title: "Designing a hiring workflow where people make the final call",
   duration: "2 months",
-  tags: [
-    "HR tech",
-    "AI workflow",
-    "UI/UX"
-  ],
-  story: "This case study follows the problem as it appeared in day-to-day work, the conversations that changed my understanding, and the decisions that shaped the final product. It focuses on what was learned and why the design evolved—not just on the screens that were produced.",
+  tags: ["Working prototype", "Design & frontend"],
+  // Beside the duration, under the title: the prototype, which runs on demo data
+  live: { text: "Try live prototype ↗", href: "https://recruitment-onboarding-alpha.vercel.app/hr" },
+  story:
+    "HR tracked candidates across spreadsheets, emails and documents. I designed and built a working prototype connecting HR, interviewers and candidates. AI can draft criteria and surface résumé evidence. People review that evidence and decide who moves forward.",
+  // Under the walkthrough: where to start in the prototype
+  demoCaption: "Open Applicants and review the evidence for one candidate.",
   overview: [
-    {
-      label: "Summary",
-      text: "One place to run hiring, with AI that helps and people who decide."
-    },
-    {
-      label: "Company",
-      text: "Keross R&D"
-    },
-    {
-      label: "Project type",
-      text: "HR Tech – Recruitment & Onboarding"
-    },
-    {
-      label: "Product",
-      text: "Runs hiring in one place, with AI to help."
-    },
-    {
-      label: "Role",
-      text: "UI/UX Designer & Front-end Developer"
-    },
-    {
-      label: "Timeline",
-      text: "About 2 Months — around 5 days designing and testing with AI"
-    },
-    {
-      label: "Platform",
-      text: "Web Application — portals for HR, interviewers and candidates"
-    },
-    {
-      label: "Status",
-      text: "Prototype, currently under development"
-    },
-    {
-      label: "Live demo",
-      text: "Try the working product ↗",
-      href: "https://recruitment-onboarding-alpha.vercel.app/hr"
-    }
+    { label: "Company", text: "Keross R&D" },
+    { label: "Product", text: "Recruitment and onboarding" },
+    { label: "Platform", text: "Three web portals: HR, interviewers and candidates" },
+    { label: "Role", text: "UI design and frontend development" },
+    { label: "Tools", text: "Figma and shadcn/ui" },
+    { label: "Status", text: "Prototype under development" },
   ],
   sections: [
     {
       heading: "The problem",
       blocks: [
         {
-          type: "q",
-          text: "What was wrong with hiring before?"
-        },
-        {
           type: "a",
-          text: "Hiring information was scattered across documents, spreadsheets and emails. HR struggled to track candidate progress, interviewers lacked a consistent evaluation process, and candidates had limited visibility into their application status."
+          text: "HR had to piece together each candidate’s progress. Interviewers lacked a shared way to assess applicants, and candidates had little visibility into what happened next. Introducing AI raised another question. How could a reviewer verify a recommendation?",
         },
-        {
-          type: "q",
-          text: "Beyond the scattered information, was anything else a concern?"
-        },
-        {
-          type: "a",
-          text: "As AI entered hiring, another challenge emerged: decisions needed to remain transparent and under human control."
-        }
-      ]
+      ],
     },
     {
       heading: "The goal",
       blocks: [
         {
-          type: "q",
-          text: "Given all that, what did you set out to build?"
-        },
-        {
           type: "a",
-          text: "I wanted to bring the entire hiring journey—from job creation to onboarding—into one platform. HR needed better visibility, interviewers needed structured evaluations, and candidates needed clear progress updates."
+          text: "Give HR a clear view of the pipeline, help interviewers evaluate candidates independently and let candidates follow their application from submission through onboarding.",
         },
-        {
-          type: "q",
-          text: "Was there a line you wanted to draw for AI?"
-        },
-        {
-          type: "a",
-          text: "AI would assist with repetitive tasks and evidence gathering, while all hiring decisions remained human-led."
-        }
-      ]
+      ],
     },
     {
       heading: "Research",
       blocks: [
         {
-          type: "q",
-          text: "How did you find out what the platform needed to do?"
-        },
-        {
           type: "a",
-          text: "Before thinking about screens, I wanted to understand how hiring actually happened in our organization. I spoke with HR and a recruiter about the way they worked before, where the process slowed down, and what a better experience would look like."
+          text: "I spoke with HR and a recruiter, reviewed what interviewers received and how they shared feedback, and looked at how other hiring products handled evaluation and AI assistance.",
         },
-        {
-          type: "q",
-          text: "Did you only hear from HR?"
-        },
-        {
-          type: "a",
-          text: "I also looked at the interviewers' side: what information they received, what they were expected to assess, and how they shared feedback. Alongside those conversations, I reviewed other hiring products to understand how they handled jobs, candidates, interviews and onboarding—and where AI was allowed to influence decisions."
-        },
-        {
-          type: "q",
-          text: "What did you do with everything you gathered?"
-        },
-        {
-          type: "a",
-          text: "I brought the findings together into a short set of product requirements. They became the foundation for the user flows and the PRD."
-        }
-      ]
+      ],
     },
     {
       heading: "Key insights",
       blocks: [
         {
-          type: "q",
-          text: "What came out of that research?"
+          type: "list",
+          items: [
+            "HR already handled recruiting in this team. I removed a separate recruiter portal and its extra hand-offs.",
+            "A résumé can leave a skill unmentioned. Reviewers needed a way to distinguish missing evidence from a failed requirement.",
+            "Interviewers needed to record their own assessment before seeing colleagues’ feedback.",
+          ],
         },
-        {
-          type: "a",
-          text: "The research made one principle especially important: AI should assist, but people should decide. It could help draft criteria and find evidence, but it could not shortlist, reject or hire."
-        },
-        {
-          type: "q",
-          text: "How should AI treat something it can't find?"
-        },
-        {
-          type: "a",
-          text: "A missing skill or qualification could not automatically count as a failure. It had to appear as “Unknown” so a human could ask about it. A match score needed to be presented as indicative and explain what it was based on."
-        },
-        {
-          type: "q",
-          text: "And what about the interviewers and candidates?"
-        },
-        {
-          type: "a",
-          text: "Interviewers needed to submit their own scorecards before seeing other people's feedback. Candidates should only see feedback after HR chose to release it. Each person also needed to see only the information relevant to their role across the three connected portals."
-        },
-        {
-          type: "q",
-          text: "Did anything in the research change your own plan?"
-        },
-        {
-          type: "a",
-          text: "An early assumption changed here too. I had planned a separate recruiter role, but in a team this size HR already did that work. Merging the responsibilities removed an unnecessary portal and extra hand-offs."
-        }
-      ]
+      ],
     },
     {
       heading: "Process",
       blocks: [
         {
-          type: "q",
-          text: "With those principles set, how did you start working?"
-        },
-        {
           type: "a",
-          text: "I started by mapping the hiring journey with HR and interviewers, from creating a job through to a new hire's first day. We walked through the steps together, discussed what information was needed at each point, and adjusted the flow based on their feedback."
+          text: "I mapped the hiring journey with HR and interviewers, refined the product requirements and used AI to speed up early design drafts. I reviewed the Figma screens with stakeholders, revised the flows and continued testing in the working prototype.",
         },
-        {
-          type: "q",
-          text: "How did that agreed flow turn into screens?"
-        },
-        {
-          type: "a",
-          text: "I translated the agreed flow into a PRD and refined it over several rounds until it reflected how HR needed to work. I then designed the screens in Figma, using AI to speed up early drafts without treating generated output as final."
-        },
-        {
-          type: "q",
-          text: "How did you check the screens before building?"
-        },
-        {
-          type: "a",
-          text: "I walked HR and other stakeholders through the Figma screens, gathered feedback, and iterated until the flow felt right. Only then did I move into development, continuing to test the experience in the running product."
-        }
-      ]
+      ],
     },
     {
       heading: "The design",
       blocks: [
         {
-          type: "q",
-          text: "After all that testing, what did the product end up covering?"
-        },
-        {
           type: "a",
-          text: "The product brought together job creation, candidate review, interview evaluation and onboarding. HR could see the candidate pipeline and what needed attention next. Interviewers could complete independent scorecards. Candidates could follow their application progress and see what had been communicated to them."
+          text: "HR can manage jobs, review applicants and track pending decisions. Interviewers submit scorecards for their rounds. Candidates see their application timeline, released feedback and onboarding tasks. Internal notes stay private.",
         },
         {
           type: "image",
           src: "/case-studies/rec-dashboard.png",
           alt: "The HR dashboard showing open jobs, applications, decisions pending and what needs action",
-          caption: "HR's dashboard: where every candidate is, and what needs action next."
-        },
-        {
-          type: "q",
-          text: "How did you keep the interface consistent?"
+          caption: "HR dashboard — where every candidate is, and what needs action next.",
         },
         {
           type: "a",
-          text: "I used shadcn/ui components to keep the interface consistent and designed each form before building it. After implementation, I brought 42 screens from the live application back into Figma so the design file reflected what had actually been built."
-        },
-        {
-          type: "q",
-          text: "How much of the two months went on design?"
-        },
-        {
-          type: "a",
-          text: "The design and AI-assisted testing phase took about five days within the overall two-month project."
-        }
-      ]
-    },
-    {
-      heading: "Key decisions",
-      blocks: [
-        {
-          type: "q",
-          text: "You said AI helps draft criteria. How does HR decide what to look for?"
-        },
-        {
-          type: "a",
-          text: "I wanted HR to define evaluation criteria once and reuse them throughout the journey. The system lets HR configure points for each role and level, marking each as required or nice to have and assigning it to resume review or interview assessment. Job descriptions, resume checks and scorecards then use the same criteria."
-        },
-        {
-          type: "image",
-          src: "/case-studies/rec-criteria.png",
-          alt: "The job setup screen for Senior Product Designer, listing eight points to look for and the interview rounds",
-          caption: "One setup per role and level. Each point says where it's checked."
-        },
-        {
-          type: "image",
-          src: "/case-studies/rec-criteria-empty.png",
-          alt: "The criteria step of a job configuration with no criteria yet, offering Add manually or Generate criteria with AI",
-          caption: "Starting empty: HR can add criteria manually or ask AI to draft them."
-        },
-        {
-          type: "image",
-          src: "/case-studies/rec-criteria-ai.png",
-          alt: "Nine criteria drafted by AI, each tagged AI draft, Required or Preferred and a stage, with a banner asking HR to review each one before saving",
-          caption: "AI only drafts. Nothing is saved until HR reviews, edits and approves each criterion."
-        },
-        {
-          type: "q",
-          text: "And how does the AI show it found them?"
-        },
-        {
-          type: "a",
-          text: "For each criterion, resume review shows a supporting quote and page reference, with a status of Found, Partial or Unknown. This gives HR and interviewers evidence they can verify. If the resume does not contain the information, it appears as Unknown rather than as a failed requirement."
-        },
-        {
-          type: "image",
-          src: "/case-studies/rec-evidence.png",
-          alt: "A candidate's resume check showing each point as Found, Partial or Unknown with quotes, and a match score of 92 out of 100",
-          caption: "Every point shows a quote from the resume. Missing information is \"Unknown\", never a fail."
-        },
-        {
-          type: "q",
-          text: "How do interviews and decisions stay accountable?"
-        },
-        {
-          type: "a",
-          text: "Interviewers score only their own round, and other feedback remains hidden until they submit. HR records a reason for shortlist, hold or rejection decisions. If an AI score is unavailable, the product asks for manual review rather than silently hiding the candidate."
-        },
-        {
-          type: "image",
-          src: "/case-studies/rec-decision.png",
-          alt: "A candidate record showing three interviewers' scores side by side, their written feedback and a final decision panel",
-          caption: "Independent scorecards, then one decision with a reason."
-        },
-        {
-          type: "q",
-          text: "Does the system complete any steps on its own?"
-        },
-        {
-          type: "a",
-          text: "Where the system already knows an action has happened, it can complete the related step. Sending and accepting an appointment letter complete their respective steps, jobs close when all openings are filled, and candidates can reuse their profile information for later applications."
-        },
-        {
-          type: "q",
-          text: "What does a candidate see through all this?"
-        },
-        {
-          type: "a",
-          text: "Each application has its own page showing completed steps, what comes next and a copy of what was sent. Internal notes remain private. After an offer is accepted, onboarding continues in the same place, with a status and due date for each step."
+          text: "I used shadcn/ui components across the portals. After implementation, I brought 42 screens back into Figma to keep the design file aligned with the working interface.",
         },
         {
           type: "image",
           src: "/case-studies/rec-application.png",
           alt: "A candidate's application page with the interview details, what they submitted and a progress timeline",
-          caption: "A clear timeline and what was sent. Internal notes stay private."
+          caption: "Candidate portal — the application timeline and what was sent. Internal notes stay private.",
         },
         {
           type: "image",
           src: "/case-studies/rec-onboarding.png",
           alt: "An onboarding page with a six-step progress bar, a task list with due dates and statuses, and the joining documents",
-          caption: "From offer to first day, in the same place. Every step has a due date and a status."
-        }
-      ]
+          caption: "Onboarding — from offer to first day in the same place, each step with a due date and a status.",
+        },
+      ],
+    },
+    {
+      heading: "Key decisions",
+      blocks: [
+        {
+          type: "a",
+          text: "**Define criteria once.** HR sets requirements for each role and experience level, then specifies whether to check them during résumé review or an interview. Job descriptions, résumé checks and scorecards reuse those criteria. HR reviews AI drafts before saving them.",
+        },
+        {
+          type: "image",
+          src: "/case-studies/rec-criteria.png",
+          alt: "The job setup screen for Senior Product Designer, listing eight points to look for and the interview rounds",
+          caption: "Criteria setup — one setup per role and level. Each point says where it’s checked.",
+        },
+        {
+          type: "image",
+          src: "/case-studies/rec-criteria-empty.png",
+          alt: "The criteria step of a job configuration with no criteria yet, offering Add manually or Generate criteria with AI",
+          caption: "Starting empty — HR can add criteria manually or ask AI to draft them.",
+        },
+        {
+          type: "image",
+          src: "/case-studies/rec-criteria-ai.png",
+          alt: "Nine criteria drafted by AI, each tagged AI draft, Required or Preferred and a stage, with a banner asking HR to review each one before saving",
+          caption: "AI drafts — nothing is saved until HR reviews, edits and approves each criterion.",
+        },
+        {
+          type: "a",
+          text: "**Make AI evidence easy to question.** Reviewers can inspect a supporting quote and page reference where evidence exists. Each criterion is marked Found, Partial or Unknown. Missing evidence prompts follow-up. If scoring is unavailable, the application stays visible for manual review.",
+        },
+        {
+          type: "image",
+          src: "/case-studies/rec-evidence.png",
+          alt: "A candidate's résumé check showing each point as Found, Partial or Unknown with quotes, and a match score of 92 out of 100",
+          caption: "Résumé evidence — each point shows a quote from the résumé. Missing information is Unknown, never a fail.",
+        },
+        {
+          type: "a",
+          text: "**Protect independent feedback.** Interviewers submit their own scorecards before seeing other assessments. HR records a reason for each decision. Candidates see feedback only after HR releases it.",
+        },
+        {
+          type: "image",
+          src: "/case-studies/rec-decision.png",
+          alt: "A candidate record showing three interviewers' scores side by side, their written feedback and a final decision panel",
+          caption: "Independent scorecards — then one decision, with a reason.",
+        },
+      ],
     },
     {
       heading: "Constraints & trade-offs",
       blocks: [
         {
-          type: "q",
-          text: "With all that built in two months, what did you have to choose between?"
+          type: "a",
+          text: "The project lasted about two months, with roughly five days for design and AI-assisted testing. I focused on the decisions that needed the most care.",
         },
         {
           type: "a",
-          text: "The project took about two months, with roughly five days for designing and testing with AI. That meant choosing what would create the most value without expanding the scope unnecessarily."
+          text: "HR can apply a shared reason to several screening decisions. Interviews and offers remain individual decisions. Once a job is published, its requirements are locked so candidates are assessed against the role they applied for.",
         },
-        {
-          type: "q",
-          text: "Why not let AI shortlist candidates to move faster?"
-        },
-        {
-          type: "a",
-          text: "Allowing AI to shortlist candidates might have made the process faster, but it would have weakened human accountability. I chose explainable evidence and recorded reasons instead."
-        },
-        {
-          type: "q",
-          text: "Did you add anything to cut down repetitive work?"
-        },
-        {
-          type: "a",
-          text: "Bulk actions reduce repetitive work, so HR can shortlist, hold or reject a group of candidates with one shared reason during screening. Interviews and offers remain individual decisions because they need more care."
-        },
-        {
-          type: "q",
-          text: "Was there anything you locked down to keep it fair for candidates?"
-        },
-        {
-          type: "a",
-          text: "Published jobs are locked so candidates are not assessed against a different version of the role from the one they applied to. If a job is paused, candidates see that it is on hold."
-        }
-      ]
+      ],
     },
     {
       heading: "Impact",
       blocks: [
         {
-          type: "q",
-          text: "Where does the product stand now?"
+          type: "a",
+          text: "The prototype supports a complete walkthrough from job setup to onboarding. Stakeholders reviewed the flows during development. The product is still in development, so there are no launch results yet.",
         },
         {
           type: "a",
-          text: "It is currently in the development phase, so this is a prototype rather than a launched product. I have tested the prototype with others, but there are no launch results or formal measurements yet, so I am not attaching percentages to the outcome."
+          text: "After launch, I’d measure time to publish a job, review a résumé, reach a decision after an interview and complete the steps between offer acceptance and joining.",
         },
-        {
-          type: "q",
-          text: "What does the prototype change for HR day to day?"
-        },
-        {
-          type: "a",
-          text: "In the prototype, HR no longer has to start every job from a blank page. Saved role-and-level configurations and AI-assisted drafts provide a starting point. Resume evidence is brought together against agreed criteria, candidate stages and next steps are visible in one place, and bulk screening actions reduce repeated updates."
-        },
-        {
-          type: "q",
-          text: "How would you measure it properly?"
-        },
-        {
-          type: "a",
-          text: "Once it launches, the next step is to measure the experience against the goals defined at the start: time from creating a job to publishing it, time spent reviewing each resume, time from interview to decision, and time from offer acceptance to the first day."
-        },
-        {
-          type: "q",
-          text: "What matters most about the outcome?"
-        },
-        {
-          type: "a",
-          text: "The most important change is not that AI answers whether someone is right for the organization. It does not. It brings the evidence together so the people responsible can make—and explain—the decision."
-        }
-      ]
+      ],
     },
     {
       heading: "What I learned",
       blocks: [
         {
-          type: "q",
-          text: "Looking back, what did you learn?"
-        },
-        {
           type: "a",
-          text: "The strongest product decisions came from understanding the work before designing the interface. Merging the recruiter responsibility into HR removed unnecessary hand-offs. Reusing role criteria made several parts of the product more consistent. Showing evidence made AI outputs easier to question and verify."
+          text: "Understanding who actually did the recruiting let me remove an entire portal. Testing the working interface also exposed navigation and spacing issues I’d missed in Figma.",
         },
-        {
-          type: "q",
-          text: "What did building it teach you that Figma couldn't?"
-        },
-        {
-          type: "a",
-          text: "I also learned that a working product reveals issues that static screens cannot. Testing the built experience helped me notice navigation and spacing problems that were not obvious in Figma."
-        },
-        {
-          type: "q",
-          text: "What would you do next?"
-        },
-        {
-          type: "a",
-          text: "If I were to continue the work, I would focus on collecting baseline and post-launch metrics, then use those findings to decide which parts of the hiring journey need further improvement."
-        }
-      ]
-    }
+      ],
+    },
   ],
-  format: "page"
+  format: "page",
 };

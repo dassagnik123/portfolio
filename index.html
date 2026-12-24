@@ -206,6 +206,17 @@
         transform: translate(-50%, -50%) scale(var(--k, 1));
       }
 
+      /* A short window (see fit): the stage keeps a readable size, hangs from the top and the page scrolls */
+      .profile.tall {
+        overflow-y: auto;
+      }
+
+      .profile.tall .stage {
+        top: 0;
+        transform: translate(-50%, 0) scale(var(--k, 1));
+        transform-origin: 50% 0;
+      }
+
       /* The one clock every motion reads. Never seen. */
       .clock {
         position: absolute;
@@ -245,12 +256,12 @@
         position: absolute;
         top: 157px; /* 46px above the spec's 203: the headline is one line */
         left: 321px;
-        width: 1043px; /* to the cards' right edge: three lines, so the pills and the cards keep their room */
+        width: 760px; /* about the headline's measure: three even lines, so the pills and the cards keep their room */
         margin: 0;
         color: var(--p-ink-2);
         font-size: 19px;
         line-height: 29px;
-        text-wrap: pretty;
+        text-wrap: balance;
       }
 
       /* The important words: bolder, and in ink against the grey. */
@@ -406,6 +417,21 @@
       .social.lit .reveal-in {
         opacity: 1;
         transition: opacity 0.35s ease calc(var(--t-fill) * 0.45);
+      }
+
+      /* The résumé keeps its name in view: icon and word, the pill's height and radius, nothing to open.
+         Its word goes white once the orange has spread under it, at a weight it already has, so nothing shifts. */
+      .social.labelled .label {
+        padding: 0 20px 0 1px;
+        color: var(--p-ink);
+        font-weight: 600;
+        transition: color 0.25s ease;
+      }
+
+      .social.labelled:focus-visible .label,
+      .social.labelled.lit .label {
+        color: var(--p-on-orange);
+        transition-delay: calc(var(--t-fill) * 0.4);
       }
 
       .reveal a {
@@ -570,10 +596,11 @@
         line-height: 20px;
       }
 
+      /* Employer and dates: second in line to the title, but readable at a glance */
       .exp-years {
         display: block;
         margin-top: 2px;
-        color: var(--p-muted);
+        color: var(--p-ink-2);
         font-size: 13.5px;
       }
 
@@ -630,44 +657,30 @@
         border-radius: 11px;
       }
 
-      .project-title {
+      /* The name and the problem it solved: they take the room the badges leave */
+      .project-text {
         flex: 1;
+        min-width: 0;
         transition: translate 0.35s var(--ease-out);
       }
 
-      .project:hover .project-title {
+      .project:hover .project-text {
         translate: 4px 0;
       }
 
-      .go {
-        display: grid;
-        place-items: center;
-        flex: none;
-        width: 34px;
-        height: 34px;
-        border-radius: 50%;
-        background: var(--p-dark);
-        opacity: 0;
-        scale: 0.7;
-        transition:
-          opacity 0.3s var(--ease-out),
-          scale 0.35s var(--ease-out);
+      .project-line {
+        display: block;
+        max-width: 400px;
+        margin-top: 4px;
+        color: var(--p-ink-2);
+        font-size: 15px;
+        line-height: 21px;
+        text-wrap: pretty;
       }
 
-      .go svg {
-        width: 15px;
-        height: 15px;
-        fill: none;
-        stroke: var(--p-pill);
-        stroke-width: 2.2;
-        stroke-linecap: round;
-        stroke-linejoin: round;
-      }
-
-      .project:hover .go,
-      .project:focus-visible .go {
-        opacity: 1;
-        scale: 1;
+      .tags .tag-status {
+        color: var(--p-ink);
+        font-weight: 600;
       }
 
       /* Case study preview: a card that emerges from the hovered row, playing the walkthrough. */
@@ -743,6 +756,35 @@
         opacity: 1;
       }
 
+
+      /* The arrow stays at rest, smaller; hovered or focused, it comes up to full size */
+      .go {
+        display: grid;
+        place-items: center;
+        flex: none;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--p-orange);
+        scale: 0.82;
+        transition: scale 0.35s var(--ease-out);
+      }
+
+      .go svg {
+        width: 15px;
+        height: 15px;
+        fill: none;
+        stroke: var(--p-on-orange);
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .project:hover .go,
+      .project:focus-visible .go {
+        scale: 1;
+      }
+
       .project-title {
         margin: 0;
         font-size: 24px;
@@ -769,23 +811,36 @@
         color: var(--p-ink-2);
         font-size: 13px;
         font-weight: 500;
+        white-space: nowrap;
       }
 
       /* 5 to 9: a line about life off the clock, and a dotted board of tilted photo prints */
+      /* The dotted board is the whole card's background; the prints sit on it where the board was */
+      .card.c-off {
+        background:
+          radial-gradient(var(--p-dot) 1px, transparent 1px) 0 0 / 14px 14px,
+          var(--p-chip);
+      }
+
+      /* The note, in handwriting */
       .off-text {
         position: absolute;
-        top: 60px;
-        left: 22px;
-        width: 222px;
+        top: 56px;
+        left: 24px;
+        width: 226px;
         margin: 0;
         color: var(--p-ink-2);
-        font-size: 15px;
-        line-height: 22px;
+        font-family: var(--font-hand);
+        font-size: 25px;
+        font-weight: 600;
+        line-height: 27px;
+        rotate: -1.5deg;
+        transform-origin: 0 0;
       }
 
       .off-text strong {
         color: var(--p-ink);
-        font-weight: 600;
+        font-weight: 700;
       }
 
       .board {
@@ -795,10 +850,6 @@
         bottom: 11px;
         left: 262px;
         overflow: hidden;
-        border-radius: 10px;
-        background:
-          radial-gradient(var(--p-dot) 1px, transparent 1px) 0 0 / 14px 14px,
-          var(--p-chip);
       }
 
       .print {
@@ -840,28 +891,30 @@
         }
       }
 
-      /* "See all images": a sticker stuck on the board's corner, as on the earlier site */
+      /* "See all images": a secondary button, written by hand and set down a little crooked in the corner */
       .sticker {
         position: absolute;
-        right: 12px;
-        bottom: 12px;
+        right: 14px;
+        bottom: 14px;
         z-index: 30;
         display: inline-flex;
         align-items: center;
-        gap: 5px;
-        height: 30px;
-        padding: 0 11px 0 13px;
+        gap: 6px;
+        height: 36px;
+        padding: 0 14px 0 16px;
+        border: 1px solid var(--p-line);
         border-radius: 999px;
-        border: 0;
-        background: var(--p-orange);
-        color: var(--p-on-orange); /* white on the orange, bold so it holds up: like the open pills */
+        background: var(--p-pill);
+        color: var(--p-ink);
         font: inherit;
-        font-size: 12.5px;
+        font-family: var(--font-hand);
+        font-size: 21px;
         font-weight: 700;
+        line-height: 1;
         cursor: pointer;
-        box-shadow: 0 6px 14px -6px rgb(0 0 0 / 60%);
-        rotate: -6deg;
+        rotate: -4deg;
         transition:
+          background 0.2s ease,
           rotate 0.45s var(--ease-out),
           scale 0.45s var(--ease-out);
       }
@@ -869,15 +922,19 @@
       .sticker:hover,
       .sticker:focus-visible {
         rotate: 0deg;
-        scale: 1.05;
+        scale: 1.04;
+      }
+
+      .sticker:hover {
+        background: #fff;
       }
 
       .sticker svg {
-        width: 13px;
-        height: 13px;
+        width: 15px;
+        height: 15px;
         fill: none;
         stroke: currentColor;
-        stroke-width: 2;
+        stroke-width: 2.2;
         stroke-linecap: round;
         stroke-linejoin: round;
       }
@@ -1032,7 +1089,7 @@
         scale: 1.03;
       }
 
-      /* AI Playground: project previews that roll by in a loop, like a row of logos */
+      /* Design Lab: project previews that roll by in a loop, like a row of logos */
       .play-strip {
         position: absolute;
         top: 58px;
@@ -1065,11 +1122,68 @@
         display: none;
       }
 
-      .see-all {
+      /* The chip's aside: how these were made, quieter than the name */
+      .chip-note {
+        margin-left: 2px;
+        padding-left: 8px;
+        border-left: 1px solid var(--p-line);
+        color: var(--p-ink-2);
+      }
+
+      /* Top right of the card: pause the roll, then see all */
+      .card-actions {
         position: absolute;
         top: 16px;
         right: 16px;
         z-index: 2;
+        display: flex;
+        gap: 6px;
+      }
+
+      .roll-toggle {
+        display: grid;
+        place-items: center;
+        width: 26px;
+        height: 26px;
+        padding: 0;
+        border: 1px solid var(--p-line);
+        border-radius: 50%;
+        background: var(--p-pill);
+        color: var(--p-ink);
+        cursor: pointer;
+        transition: background 0.2s ease;
+      }
+
+      .roll-toggle:hover {
+        background: #fff;
+      }
+
+      .roll-toggle svg {
+        width: 12px;
+        height: 12px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      .roll-toggle .i-play,
+      .roll-toggle[aria-pressed="true"] .i-pause {
+        display: none;
+      }
+
+      .roll-toggle[aria-pressed="true"] .i-play {
+        display: inline;
+        fill: currentColor;
+      }
+
+      /* Reduced motion: the strip stands still, so there's nothing to pause */
+      .c-play:has(.play-strip.scrolls) .roll-toggle {
+        display: none;
+      }
+
+      .see-all {
         display: inline-flex;
         align-items: center;
         gap: 5px;
@@ -1170,7 +1284,7 @@
         line-height: 16px;
       }
 
-      /* AI Playground, opened: every project, three to a row */
+      /* Design Lab, opened: every project, three to a row */
       .play-grid {
         display: grid;
         grid-template-columns: repeat(3, 1fr);
@@ -1252,11 +1366,15 @@
           height: 44px;
         }
 
+        .social.labelled .label {
+          padding-right: 17px;
+        }
+
         .grid {
           width: auto;
         }
 
-        /* One column, the rows dissolved into it, so the cards can go in their own order: Work, AI Playground,
+        /* One column, the rows dissolved into it, so the cards can go in their own order: Work, Design Lab,
            Experience, 5 to 9. (The rows still go inert as a whole while a card is open.) */
         .row {
           display: contents;
@@ -1386,7 +1504,7 @@
 
         .foot-note {
           margin: 8px 0 0;
-          color: var(--p-muted);
+          color: var(--p-ink-2);
           font-size: 13px;
         }
 
@@ -1446,10 +1564,11 @@
         .project {
           flex-direction: column;
           align-items: flex-start;
-          gap: 16px;
+          gap: 14px;
           padding: 16px 14px 18px;
         }
 
+        /* No hover here: the badges stay, the preview is left out */
         .preview {
           display: none;
         }
@@ -1461,22 +1580,22 @@
           right: 12px;
           width: 28px;
           height: 28px;
-          opacity: 1;
           scale: 1;
+        }
+
+        .project-text {
+          width: 100%;
         }
 
         .project-title {
           padding-right: 36px;
+          font-size: 22px;
+          line-height: 28px;
         }
 
         .tags {
           flex-wrap: wrap;
           flex-shrink: 1;
-        }
-
-        .project-title {
-          font-size: 22px;
-          line-height: 28px;
         }
       }
 
@@ -1502,7 +1621,7 @@
           transition: opacity 0.2s;
         }
 
-        .project:hover .project-title {
+        .project:hover .project-text {
           translate: none;
         }
 
@@ -1562,13 +1681,11 @@
         <header class="intro">
           <img class="avatar rise" src="/intro/portrait.jpg" alt="Sagnik Das" width="145" height="145" />
           <h1 class="headline rise">
-            Hi I’m Sagnik Das — a Design Engineer</strong>.
+            Hi, I’m Sagnik Das — a Design Engineer.
           </h1>
           <p class="bio rise">
-            I’m drawn to the systems behind the screen — the tools, workflows and decisions that keep businesses moving.
-            Over <strong>4+ years</strong>, I’ve worked across <strong>B2B products</strong>, from HRMS and digital signature
-            platforms to tender management workflows, customer support tools and complex dashboards — bringing
-            <strong>design and engineering</strong> together.
+            I’ve spent <strong>4+ years</strong> building <strong>B2B tools</strong>, from HRMS and digital signature platforms to
+            tender management workflows and customer support dashboards. I design the interfaces and write the code behind them.
           </p>
           <div class="pills">
             <!-- Each pill is an icon that opens sideways, on hover or keyboard focus, to show its name. A click opens it. -->
@@ -1593,9 +1710,10 @@
                 <a href="tel:+918617240715" aria-label="Call 86172 40715">86172 40715</a>
               </span></span></span>
             </div>
-            <a class="social rise" href="/Sagnik_das_Design_engineer.pdf" target="_blank" rel="noopener" aria-label="Resume (PDF, opens in a new tab)">
+            <!-- The résumé keeps its name in view: the one pill that's always open -->
+            <a class="social labelled rise" href="/Sagnik_das_Design_engineer.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">
               <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z" /><path d="M14 3v5h5M9 13h6M9 17h4" /></svg></span>
-              <span class="reveal" aria-hidden="true"><span><span class="reveal-in">Resume</span></span></span>
+              <span class="label" aria-hidden="true">Résumé</span>
             </a>
           </div>
         </header>
@@ -1608,21 +1726,29 @@
                 Work
               </span>
               <div class="work">
+                <!--
+                  A row: the project’s name and its two badges, status and role. Hovered (or reached with the keyboard),
+                  a card rises above it playing its walkthrough (see "Case study preview").
+                -->
                 <a class="project" href="/case-study.html?slug=customer-support" data-video="/projects/customer-support-walkthrough.mp4" data-poster="/projects/cs-dashboard.png" data-ratio="1440 / 1024">
-                  <h3 class="project-title">Agents couldn’t see which tickets were about to breach — so I made urgency impossible to miss</h3>
-                  <ul class="tags" aria-label="Tags">
-                    <li>UI/UX</li>
-                    <li>Dashboard</li>
-                    <li>Customer Support</li>
+                  <span class="project-text">
+                    <h3 class="project-title">Customer Support Portal</h3>
+                    <span class="project-line">Developers can see which tickets are closest to missing their deadlines.</span>
+                  </span>
+                  <ul class="tags" aria-label="Status and role">
+                    <li class="tag-status">Shipped</li>
+                    <li>Design &amp; development</li>
                   </ul>
                   <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
                 </a>
                 <a class="project" href="/case-study.html?slug=hiring" data-video="/projects/keross-walkthrough.mp4" data-poster="/projects/rec-dashboard.png" data-ratio="1920 / 1080">
-                  <h3 class="project-title">One place to run hiring, with AI that helps and people who decide</h3>
-                  <ul class="tags" aria-label="Tags">
-                    <li>HR Tech</li>
-                    <li>AI Workflow</li>
-                    <li>UI/UX</li>
+                  <span class="project-text">
+                    <h3 class="project-title">Recruitment &amp; Onboarding</h3>
+                    <span class="project-line">HR can check the evidence behind AI suggestions and make the final call.</span>
+                  </span>
+                  <ul class="tags" aria-label="Status and role">
+                    <li class="tag-status">Prototype</li>
+                    <li>Design &amp; frontend</li>
                   </ul>
                   <span class="go" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
                 </a>
@@ -1640,7 +1766,7 @@
             </section>
           </div>
 
-          <!-- Case study preview: filled with one video per row by the script -->
+          <!-- Case study preview: a card that rises from the hovered row, playing its walkthrough (see the script) -->
           <div class="preview" aria-hidden="true"><div class="preview-media"></div></div>
 
           <div class="row row-2">
@@ -1661,15 +1787,21 @@
               </button>
             </section>
 
-            <section class="card c-play rise" aria-label="AI Playground">
+            <section class="card c-play rise" aria-label="Design Lab">
               <span class="chip">
                 <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
-                AI Playground
+                Design Lab
               </span>
-              <button type="button" class="see-all" aria-expanded="false" aria-controls="play-all">
-                See all
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
-              </button>
+              <div class="card-actions">
+                <!-- The strip rolls on its own: this stops and restarts it (hidden with reduced motion, when it doesn't roll) -->
+                <button type="button" class="roll-toggle" aria-pressed="false" aria-label="Pause the moving projects">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-pause" d="M9 6.5v11M15 6.5v11" /><path class="i-play" d="M8.5 6v12l9.5-6z" /></svg>
+                </button>
+                <button type="button" class="see-all" aria-expanded="false" aria-controls="play-all">
+                  See all
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg>
+                </button>
+              </div>
               <div class="play-strip">
                 <ul class="play-track"></ul>
               </div>
@@ -1691,12 +1823,13 @@
             </div>
           </section>
 
-          <!-- AI Playground, opened: the same, with every project (see PLAYGROUND). -->
-          <section class="gallery play-all" id="play-all" aria-label="AI Playground: all projects" inert>
+          <!-- Design Lab, opened: the same, with every project (see PLAYGROUND). -->
+          <section class="gallery play-all" id="play-all" aria-label="Design Lab: all projects" inert>
             <div class="gallery-inner">
               <span class="chip">
                 <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
-                AI Playground
+                Design Lab
+                <span class="chip-note">Made with AI</span>
               </span>
               <button type="button" class="gallery-close" aria-label="Close all projects">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -1708,11 +1841,8 @@
 
         <!-- The footer (phones: the column that scrolls): the line for anyone hiring, from the earlier version, and a way back up -->
         <footer class="foot" aria-labelledby="foot-title">
-          <h2 class="foot-title" id="foot-title">Looking for a designer <span>who can also ship?</span></h2>
-          <p class="foot-text">
-            Thanks for stopping by. I’m looking for full-time Design Engineer or UX / Product Design roles, so if you’d like to chat,
-            say hi. I’d love to hear from you.
-          </p>
+          <h2 class="foot-title" id="foot-title">Looking for a designer <span>who can ship?</span></h2>
+          <p class="foot-text">I’m open to full-time Design Engineer and Product Design roles.</p>
           <div class="foot-end">
             <a class="foot-btn foot-hi" href="mailto:dassagnikdas1999@gmail.com">Say hi</a>
             <button class="foot-btn to-top" type="button" aria-label="Back to the top">
@@ -1738,12 +1868,15 @@
 
         /* ================= Screen 1: the loader ================= */
 
-        const OPENING = 2100; // hairline → slit → circle → pill
-        const HOLD = 400; // the finished pill rests this long
-        const GROW = 1000; // then fills the screen over this long
-        /* The wave in the pill: it starts as the circle becomes the pill, and the pill grows when one grow's
-           length of it is left, so it ends as it lands in the profile picture's place. */
-        const WAVE = { startAt: 0.58, cap: 4500, handoff: 160 }; // fraction of OPENING; ms; ms
+        /* About three seconds, start to finish: the pill opens, I wave in it, then it grows. */
+        const OPENING = 1000; // hairline → slit → circle → pill
+        const HOLD = 300; // the finished pill rests this long (only when the wave can't fly)
+        const GROW = 700; // then fills the screen over this long, as the wave glides to the profile picture
+        /* The wave in the pill: it starts as the circle opens, a little quicker than life, and plays out in the pill.
+           With its last moment left (overlap) it glides to the profile picture's place, settling there as it lands.
+           cap: the longest it's waited for. */
+        const WAVE = { startAt: 0.4, rate: 1.3, overlap: 400, cap: 3000, handoff: 160 }; // fraction of OPENING; ×; ms; ms; ms
+        const FONTS_CAP = 1500; // ms the opening waits for the font before going ahead without it
         const EASE = {
           hairToSlit: "cubic-bezier(.5,0,.3,1)",
           slitToCircle: "cubic-bezier(.45,0,.3,1)",
@@ -1885,16 +2018,17 @@
 
         function playWave() {
           drawWave();
+          waveSrc.playbackRate = WAVE.rate;
           return waveSrc.play().catch(() => (waveBlocked = true));
         }
 
-        /* Resolves when one grow's length of the wave is left (or it can't play, or it is taking too long). */
-        function waveLeftToLand() {
+        /* Resolves when only the wave's last moment is left to play (or it can't play, or is taking too long). */
+        function waveNearEnd() {
           const giveUp = performance.now() + WAVE.cap;
           return new Promise((done) => {
             const check = () => {
-              const left = (waveSrc.duration - waveSrc.currentTime) * 1000;
-              if (waveSrc.ended || waveSrc.error || waveBlocked || left <= GROW || performance.now() > giveUp) return done();
+              const left = ((waveSrc.duration - waveSrc.currentTime) * 1000) / WAVE.rate; // in real time
+              if (waveSrc.ended || waveSrc.error || waveBlocked || left <= WAVE.overlap || performance.now() > giveUp) return done();
               requestAnimationFrame(check);
             };
             check();
@@ -1931,7 +2065,10 @@
 
         /* Landed: once the wave has played out, the picture under it takes over. Its last frame is the picture. */
         async function landWave() {
-          if (!waveSrc.ended && !waveSrc.paused) await Promise.race([new Promise((done) => waveSrc.addEventListener("ended", done, { once: true })), wait(800)]);
+          /* It's fixed to the screen where the picture was: a scroll (or resize) hands over at once, so it never floats over the page */
+          const once = (target, type) => new Promise((done) => target.addEventListener(type, done, { once: true, passive: true }));
+          if (!waveSrc.ended && !waveSrc.paused)
+            await Promise.race([once(waveSrc, "ended"), once(profile, "scroll"), once(window, "resize"), wait(WAVE.cap)]);
           await avatar.decode().catch(() => {});
           await wave.animate([{ opacity: 1 }, { opacity: 0 }], { duration: WAVE.handoff, fill: "forwards" }).finished.catch(() => {});
           wave.remove();
@@ -1981,14 +2118,27 @@
         const avatar = $(".avatar", stage);
         const calm = still.matches;
 
-        /* Back from a case study: no loader and no entrance, so the page can shrink into its row. */
+        /* Back from a case study: no loader and no entrance, so the page can shrink into its row.
+           Storage can be refused (some private modes): then it's simply a first visit. */
         const RETURN_KEY = "case-study:return";
-        const takeReturn = () => {
-          const slug = sessionStorage.getItem(RETURN_KEY);
-          sessionStorage.removeItem(RETURN_KEY);
-          return slug;
+        const SEEN_KEY = "home:opened"; // the opening has played in this tab's session
+        const stored = (fn, fallback = null) => {
+          try {
+            return fn(sessionStorage);
+          } catch {
+            return fallback;
+          }
         };
+        const takeReturn = () =>
+          stored((s) => {
+            const slug = s.getItem(RETURN_KEY);
+            s.removeItem(RETURN_KEY);
+            return slug;
+          });
         let back = takeReturn();
+        /* A refresh plays the opening again; only arriving another way later in the session skips it */
+        const reloaded = performance.getEntriesByType("navigation")[0]?.type === "reload";
+        const seen = !reloaded && stored((s) => s.getItem(SEEN_KEY) === "1", false);
         const settled = calm || Boolean(back);
 
         const EXPERIENCE = [
@@ -1997,17 +2147,20 @@
           ["Software Engineer Intern", "Keross R&D · Mar 2022 – Nov 2022"],
         ];
 
-        /* AI Playground: side projects made with AI. [title, preview in public/playground, link, tags] */
+        /*
+          Design Lab: side projects made with AI. [title, preview in public/playground, link, tags]
+          The three strongest lead: the 3D library, the weather with sound, the scroll story.
+        */
         const artifact = (id) => `https://claude.ai/artifact/${id}`;
         const PLAYGROUND = [
-          ["Aurel", "aurel", artifact("9ockijuKJziKdz9VviHCTQ"), ["3D Library", "Three.js", "Editorial"]],
+          ["Aurel", "aurel", artifact("9ockijuKJziKdz9VviHCTQ"), ["3D library", "Three.js"]],
+          ["ATMOS", "atmos", artifact("AARWQh3fUPpsKvk1diDEue"), ["Weather", "Sound design"]],
+          ["ARES-01 — Mars Exploration Mission", "ares-01", "https://ares-01.vercel.app/", ["Scroll storytelling", "Motion"]],
           ["Trip Architect", "trip-architect", artifact("C6HvGEXeqY88yJ7G9acT8B"), ["AI Travel Agent", "Trip Planning"]],
           ["NOVA — Your portfolio, explained", "nova", artifact("CgvRsFLDahnLBdgHqQB1pM"), ["Dashboard", "AI Companion"]],
-          ["ATMOS", "atmos", artifact("AARWQh3fUPpsKvk1diDEue"), ["Weather", "Ambient Sound"]],
           ["Liquid Glass Player", "liquid-glass-player", artifact("YL77bRnj2mEcmfcCDbQGQ6"), ["Music Player", "Mobile UI"]],
           ["AI Presence — Chaos → Formation → Clarity", "ai-presence", `${artifact("BEViEm4wJivNwFQMt96q3T")}#play-15dd8cd198dd`, ["Motion", "Prototype"]],
           ["404 · The Little Companion", "little-companion", artifact("1qsoNENR3RCYznz3JJcY75"), ["404 Page", "Illustration"]],
-          ["ARES-01 — Mars Exploration Mission", "ares-01", "https://ares-01.vercel.app/", ["Scroll Story", "Space"]],
           ["CALC-ADE", "calc-ade", "https://calc-ade.vercel.app/", ["Game", "8-bit", "Maths"]],
         ];
 
@@ -2111,7 +2264,7 @@
         );
 
         /*
-          AI Playground roll. It eases to a stop under the mouse, and for a moment after a touch.
+          Design Lab roll. It eases to a stop under the mouse, and for a moment after a touch.
           It can be moved by hand too: dragged, swiped, or scrolled sideways on a trackpad, and
           flung, after which it slows back to its own pace. It loops both ways.
           Keyboard focus stops it, with the focused project brought into view.
@@ -2124,7 +2277,15 @@
           touchHold: 2500, // ms it waits after a touch or a sideways scroll
           dragFrom: 6, // px a press must move before it is a drag rather than a click
         };
-        const roll = { x: 0, v: ROLL.speed, last: null, loop: 0, hover: false, focus: false, drag: false, fling: false, until: 0 };
+        const roll = { x: 0, v: ROLL.speed, last: null, loop: 0, hover: false, focus: false, drag: false, fling: false, until: 0, paused: false };
+
+        /* Pause and play: the strip holds still until it's pressed again (it eases, as under the mouse) */
+        const rollToggle = $(".roll-toggle", profile);
+        rollToggle.addEventListener("click", () => {
+          roll.paused = !roll.paused;
+          rollToggle.setAttribute("aria-pressed", String(roll.paused));
+          rollToggle.setAttribute("aria-label", roll.paused ? "Play the moving projects" : "Pause the moving projects");
+        });
         const drag = { id: null, x: 0, from: 0, moved: false, lastX: 0, lastT: 0, v: 0 };
         const loopLength = () =>
           roll.loop || (roll.loop = playTrack.children[PLAYGROUND.length].offsetLeft - playTrack.firstElementChild.offsetLeft);
@@ -2208,10 +2369,11 @@
           const dt = roll.last === null ? 0 : Math.min(t - roll.last, 100);
           roll.last = t;
           if (!loopLength()) return; // not laid out yet
-          const held = roll.hover || roll.focus || roll.drag || t < roll.until;
+          const held = roll.paused || roll.hover || roll.focus || roll.drag || t < roll.until;
           const target = held ? 0 : ROLL.speed;
           roll.v += (target - roll.v) * Math.min(1, dt / (roll.fling ? ROLL.flingEase : ROLL.ease));
           if (roll.fling && Math.abs(roll.v - target) < 0.002) roll.fling = false;
+          if (held && !roll.fling && Math.abs(roll.v) < 0.001) roll.v = 0; // eased to a stop: stopped, not creeping
           roll.x = wrap(roll.x + roll.v * dt);
           playTrack.style.transform = `translateX(${(-roll.x).toFixed(2)}px)`;
         }
@@ -2290,11 +2452,13 @@
         });
         $(".work", profile).addEventListener("pointerleave", hidePreview);
         addEventListener("pageshow", () => (preview.style.visibility = ""));
+        addEventListener("keydown", (e) => e.key === "Escape" && hidePreview());
+        addEventListener("blur", hidePreview); // the window lost focus
 
         /*
           A card, opened: its "See all" grows the card over the whole card area, clipped from the card's
           own box, while the other cards fold away; closing shrinks it back into the card. 5 to 9 and the
-          AI Playground both open this way. One is open at a time.
+          Design Lab both open this way. One is open at a time.
         */
         const stacked = matchMedia("(max-width: 820px)"); // the phone layout: cards in a column
         let opened = null; // the open one
@@ -2420,7 +2584,7 @@
 
         expander({ panel: gallery, card: $(".c-off", profile), trigger: $(".sticker", profile), build: buildGallery });
 
-        /* AI Playground, opened: every project, in a grid. */
+        /* Design Lab, opened: every project, in a grid. */
         const playAll = $("#play-all", profile);
         const playGrid = $(".play-grid", playAll);
         expander({
@@ -2477,8 +2641,13 @@
           });
         });
 
+        /* The stage scales to the window. On a short window it stops shrinking at 90% (so the words stay readable)
+           and scrolls instead, from the top. A narrow window still scales by its width. */
+        const FIT = { width: 1440, height: 960, floor: 0.9 };
         function fit() {
-          stage.style.setProperty("--k", Math.min(innerWidth / 1440, innerHeight / 960));
+          const k = Math.min(innerWidth / FIT.width, Math.max(innerHeight / FIT.height, FIT.floor));
+          stage.style.setProperty("--k", k);
+          profile.classList.toggle("tall", FIT.height * k > innerHeight + 1);
         }
 
         function render(t) {
@@ -2489,7 +2658,7 @@
             el.style.translate = `0 ${(RISE.distance * (1 - p)).toFixed(2)}px`;
           });
 
-          /* AI Playground */
+          /* Design Lab */
           if (!calm) rollPlayground(t);
 
         }
@@ -2513,38 +2682,45 @@
 
         /* ================= Start ================= */
 
-        if (back) {
+        /* Whatever goes wrong in the opening, the page itself is shown. */
+        function reveal() {
+          clearOpening();
+          if (root.dataset.phase !== "done") covered();
+          if (profile.hidden) showProfile();
+        }
+
+        /* Back from a case study, a later visit in this session (not a refresh), or reduced motion: the profile, straight away. */
+        if (back || seen || calm) {
           covered();
           showProfile();
           return;
         }
 
-        if (calm) {
-          document.fonts.ready.then(() => wait(HOLD + 600)).then(() => {
-            covered();
-            cover.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 });
-            showProfile();
-          });
+        stored((s) => s.setItem(SEEN_KEY, "1"));
+        root.dataset.phase = "loading";
+        try {
+          loadWave();
+          buildOpening();
+        } catch {
+          reveal();
           return;
         }
-
-        root.dataset.phase = "loading";
-        loadWave();
-        /* Hold the opening frame until the font is in, so nothing flashes. */
-        buildOpening();
-        document.fonts.ready.then(async () => {
-          const waving = wait(OPENING * WAVE.startAt).then(() => void playWave()); // not held up by a slow start
-          await playOpening();
-          await waving;
-          await waveLeftToLand();
-          /* It glides only with a frame to show; otherwise the picture rises with the rest, as before. */
-          const flies = waveDrawn;
-          if (flies) rises = rises.filter((el) => el !== avatar);
-          else await wait(HOLD);
-          await grow({ flies });
-          showProfile();
-          if (flies) landWave();
-        });
+        /* Hold the opening frame until the font is in (or a moment at most), so nothing flashes. */
+        Promise.race([document.fonts.ready, wait(FONTS_CAP)])
+          .then(async () => {
+            const waving = wait(OPENING * WAVE.startAt).then(() => void playWave()); // not held up by a slow start
+            await playOpening();
+            await waving;
+            await waveNearEnd(); // the wave, in the pill, to its last moment
+            /* It glides only with a frame to show; otherwise the picture rises with the rest, as before. */
+            const flies = waveDrawn;
+            if (flies) rises = rises.filter((el) => el !== avatar);
+            else await wait(HOLD);
+            await grow({ flies });
+            showProfile();
+            if (flies) landWave().catch(() => wave.remove());
+          })
+          .catch(reveal);
       })();
     </script>
     <span id="booted" hidden></span>

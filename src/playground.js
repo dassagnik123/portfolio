@@ -1,4 +1,4 @@
-// My AI Playground: side projects I made with AI, all listed on playground.html. Previews are screenshots in
+// My Design Lab: side projects I made with AI, all listed on playground.html. Previews are screenshots in
 // public/playground/<image>.jpg. The home page's rolling row keeps its own copy (PLAYGROUND in index.html):
 // change both.
 const artifact = (id) => `https://claude.ai/artifact/${id}`;

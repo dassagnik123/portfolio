@@ -25,21 +25,21 @@ export const socials = [
 export const projects = [
   {
     slug: "customer-support",
-    title: "Agents couldn't see which tickets were about to breach — so I made urgency impossible to miss",
+    title: "Customer Support Portal",
     image: "/projects/cs-dashboard.png",
     video: "/projects/customer-support-walkthrough.mp4",
     videoRatio: "1440 / 1024",
     imageAlt: "Support dashboard with SLA-at-risk and unassigned ticket queues, workload tiles and status charts",
-    tags: ["UI/UX", "Dashboard", "Customer Support"],
+    tags: ["Shipped", "Design & development", "2 weeks"],
   },
   {
     slug: "hiring",
-    title: "One place to run hiring, with AI that helps and people who decide",
+    title: "Recruitment & Onboarding",
     image: "/projects/rec-dashboard.png",
     video: "/projects/keross-walkthrough.mp4",
     videoRatio: "16 / 9",
     imageAlt: "Keross recruitment dashboard showing open roles, candidates by stage and upcoming interviews",
-    tags: ["HR Tech", "AI Workflow", "UI/UX"],
+    tags: ["Prototype", "Design & frontend", "2 months"],
   },
 ];
 
