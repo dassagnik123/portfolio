@@ -3038,10 +3038,25 @@
         --from: -110px;
       }
 
+      /* Each scene's length (its keyframes are shares of it, so they keep their pace) */
+      .stack .big-pill:has(.scene.design) {
+        --t-scene: var(--t-scene-design);
+      }
+
+      .stack .big-pill:has(.scene.build) {
+        --t-scene: var(--t-scene-build);
+      }
+
+      .stack .big-pill:has(.scene.ship) {
+        --t-scene: var(--t-scene-ship);
+      }
+
+      /* the word moving aside, and back: a share of its scene too */
       .stack .pill-word {
+        --t-aside: calc(var(--t-scene) * 0.07);
         transition:
-          translate var(--t-quick) var(--ease-out),
-          opacity var(--t-quick) ease;
+          translate var(--t-aside) var(--ease-out),
+          opacity var(--t-aside) ease;
       }
 
       .stack .big-pill .scene {
@@ -4537,6 +4552,8 @@
              instead. The first time the pills open (see FOOT_PILLS), the three play by themselves, one after another,
              each through to its end ("auto"). Not with reduced motion. */
           const SCENES = { room: 0.75 }; // the room it needs each side of the word, in pill heights
+          const gap = getComputedStyle(root).getPropertyValue("--t-scene-gap").trim(); // between them, playing in turn
+          SCENES.gap = parseFloat(gap) * (gap.endsWith("ms") ? 1 : 1000);
           const scened = $$(".big-pill.scened", profile);
           const playScene = (pill) => {
             const word = $(".pill-word", pill);
@@ -4565,7 +4582,7 @@
               pill.classList.remove("play");
               if (pill.classList.contains("auto")) {
                 pill.classList.remove("auto");
-                introNext();
+                setTimeout(introNext, SCENES.gap);
               }
             });
           });

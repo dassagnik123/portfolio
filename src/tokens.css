@@ -67,7 +67,12 @@
   /* The footer's round pills, hovered: the star turns, the code shakes */
   --t-spin: 0.8s;
   --t-shake: 0.5s;
-  --t-scene: 3.2s; /* the footer's stick figure: one scene, in to out */
+  /* The footer's stick figure: each scene, in to out (its keyframes are shares of it), and the pause between them
+     when they play in turn */
+  --t-scene-design: 2.2s;
+  --t-scene-build: 2.2s;
+  --t-scene-ship: 2.6s;
+  --t-scene-gap: 150ms;
 
   /* 5 to 9's globe: the white frame round each photo */
   --p-frame: #e6ecf0;
