@@ -1746,8 +1746,9 @@
       }
 
       .stack .avatar {
-        width: 64px;
-        height: 64px;
+        width: 76px;
+        height: 76px;
+        border-radius: 50%; /* round, here */
       }
 
       .stack .headline {
@@ -1781,8 +1782,8 @@
         }
 
         .stack .avatar {
-          width: 88px;
-          height: 88px;
+          width: 112px;
+          height: 112px;
         }
 
         .stack .headline {
@@ -1894,7 +1895,7 @@
       .foot-arrow,
       .to-top-label,
       .foot-links,
-      .foot-name,
+      .foot-pills,
       .sec-title,
       .project-no,
       .project-shots,
@@ -2260,7 +2261,7 @@
           "title links"
           "text links"
           "end links"
-          "name name"
+          "pills pills"
           "note note";
         align-items: start;
         gap: 0 48px;
@@ -2269,10 +2270,12 @@
         border-top: 0;
       }
 
+      /* The footer fits in one window at the end of the scroll (its line at the top stayed out of sight on a short one):
+         the line, the gap and the pills grow with the window's height as well as its width */
       .stack .foot-title {
         grid-area: title;
         max-width: 11em;
-        font-size: clamp(2.5rem, 5.6vw, 80px);
+        font-size: clamp(2.5rem, min(5.6vw, 9svh), 80px);
         font-weight: 500;
         line-height: 1;
         letter-spacing: -0.04em;
@@ -2384,26 +2387,88 @@
         background-size: 100% 1px;
       }
 
-      /* My name, edge to edge: the headings' type and gradient (the script sets the size that fills the width) */
-      .stack .foot-name {
-        display: block;
-        grid-area: name;
-        margin: clamp(72px, 10vw, 160px) 0 0;
-        background: linear-gradient(180deg, var(--p-title-from) 0%, var(--p-title-to) 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
-        font-size: 18vw;
-        font-weight: 800;
-        line-height: 0.8;
-        letter-spacing: -0.045em;
-        text-transform: uppercase;
-        white-space: nowrap;
+      /* The big pills: two rows across the whole width, each pill taking its share (--grow); the round ones as wide as tall */
+      .stack .foot-pills {
+        --pill-h: clamp(56px, min(11vw, 16svh), 160px);
+        --pill-gap: clamp(8px, 1.1vw, 16px);
+        --pill-stagger: 90ms; /* between one pill opening and the next */
+        display: grid;
+        grid-area: pills;
+        gap: var(--pill-gap);
+        margin: clamp(40px, min(10vw, 8svh), 120px) 0 0;
       }
 
-      .stack .foot-name span {
-        display: inline-block;
-        padding-right: 0.045em; /* the last letter's spacing back, so the measure is the letters' own width */
+      .stack .foot-pill-row {
+        display: flex;
+        gap: var(--pill-gap);
+      }
+
+      .stack .big-pill {
+        display: flex;
+        flex: var(--grow, 1) 1 0;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        height: var(--pill-h);
+        overflow: hidden;
+        border-radius: 999px;
+        clip-path: inset(0 round 999px);
+        font-size: calc(var(--pill-h) * 0.42);
+        font-weight: 800;
+        line-height: 1;
+        letter-spacing: -0.04em;
+        text-transform: uppercase;
+        transition:
+          translate 0.4s var(--ease-out),
+          clip-path var(--t-morph) var(--ease-morph) calc(var(--i) * var(--pill-stagger));
+      }
+
+      /* Before they're in view: each closed to a line down its middle */
+      .stack .foot-pills.wait .big-pill {
+        clip-path: inset(0 50% round 999px);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .stack .big-pill:hover {
+          translate: 0 -6px;
+        }
+      }
+
+      .stack .big-pill.grey {
+        background: var(--p-pill-grey);
+        color: var(--p-ink);
+      }
+
+      .stack .big-pill.white {
+        background: var(--p-pill-white);
+        color: var(--p-night);
+      }
+
+      .stack .big-pill.orange {
+        background: var(--p-orange);
+        color: var(--p-on-orange);
+      }
+
+      .stack .big-pill.round {
+        flex: none;
+        width: var(--pill-h);
+      }
+
+      .stack .big-pill svg {
+        width: 42%;
+        height: 42%;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+
+      /* Me, on the pill's own orange (the photo's is the same), so only my head and shoulders show */
+      .stack .big-pill.me img {
+        display: block;
+        width: auto;
+        height: 100%;
       }
 
       .stack .foot-note {
@@ -2421,7 +2486,7 @@
             "text"
             "end"
             "links"
-            "name"
+            "pills"
             "note";
         }
 
@@ -2690,9 +2755,22 @@
             <li><a href="https://www.linkedin.com/in/sagnik-das-42b6261a3" target="_blank" rel="noopener">LinkedIn</a></li>
             <li><a href="https://x.com/dasSagnik1999" target="_blank" rel="noopener">X (Twitter)</a></li>
             <li><a href="mailto:dassagnikdas1999@gmail.com">Email</a></li>
+            <li><a href="tel:+917595895302" aria-label="Phone: 75958 95302">Phone</a></li>
           </ul>
-          <!-- my name across the whole width, in the headings' type; sized to fit by the script (see FOOT_NAME) -->
-          <p class="foot-name" aria-hidden="true"><span>Sagnik</span></p>
+          <!-- Big pills across the whole width, in the loader's colours: design, build, ship, and me (see FOOT_PILLS).
+               --grow: its share of the row's width; --i: its turn as they open. -->
+          <div class="foot-pills" aria-hidden="true">
+            <div class="foot-pill-row">
+              <span class="big-pill grey" style="--grow: 3; --i: 0">Design</span>
+              <span class="big-pill orange me" style="--grow: 2; --i: 1"><img src="/intro/portrait.jpg" alt="" width="480" height="480" loading="lazy" /></span>
+              <span class="big-pill white round" style="--i: 2"><svg viewBox="0 0 24 24"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></span>
+            </div>
+            <div class="foot-pill-row">
+              <span class="big-pill orange round" style="--i: 3"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" /></svg></span>
+              <span class="big-pill white" style="--grow: 2.6; --i: 4">Build</span>
+              <span class="big-pill grey" style="--grow: 2.4; --i: 5">Ship</span>
+            </div>
+          </div>
           <p class="foot-note">© <span class="foot-year">2026</span> Sagnik Das</p>
         </footer>
       </div>
@@ -2899,7 +2977,8 @@
           profile.hidden = false;
           fit();
           const box = avatar.getBoundingClientRect();
-          const radius = parseFloat(getComputedStyle(avatar).borderRadius) * (box.width / avatar.offsetWidth);
+          const corner = getComputedStyle(avatar).borderRadius; // px, or a % of its width (round, in the column)
+          const radius = corner.endsWith("%") ? (box.width * parseFloat(corner)) / 100 : parseFloat(corner) * (box.width / avatar.offsetWidth);
           profile.hidden = true;
           profile.style.visibility = "";
           return { box, radius };
@@ -3121,16 +3200,20 @@
           rowsBox.classList.toggle("still", calm);
           rowsBox.after($(".c-play .card-actions", profile)); // "See all" after the rows for Tab too, as they're seen
 
-          /* The footer: my name exactly as wide as the footer, measured at one size and scaled (again once the font is in) */
-          const FOOT_NAME = { probe: 100 }; // px it's measured at
-          const footName = $(".foot-name", profile);
-          const fitName = () => {
-            footName.style.fontSize = `${FOOT_NAME.probe}px`;
-            const k = footName.clientWidth / $("span", footName).getBoundingClientRect().width;
-            footName.style.fontSize = `${(FOOT_NAME.probe * k).toFixed(2)}px`;
-          };
-          new ResizeObserver(fitName).observe(footName);
-          document.fonts.ready.then(fitName);
+          /* The footer's pills open one after another from their middles, as the loader's pill does, once they're in view */
+          const FOOT_PILLS = { seen: 0.35 }; // how much of them is in view when they open
+          const footPills = $(".foot-pills", profile);
+          if (!calm) {
+            footPills.classList.add("wait");
+            new IntersectionObserver(
+              ([entry], watch) => {
+                if (!entry.isIntersecting) return;
+                footPills.classList.remove("wait");
+                watch.disconnect();
+              },
+              { root: profile, threshold: FOOT_PILLS.seen },
+            ).observe(footPills);
+          }
 
           const work = $(".work", profile);
           const cards = $$(".project", profile);

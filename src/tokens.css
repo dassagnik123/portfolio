@@ -69,13 +69,12 @@
 
 /*
   The dark pages: the home page's column layout and the case studies (class="dark").
-  A near-black page and pale steel ink. On the home page the loader is dark too: its paper a shade
-  above the page, so the pill can be seen growing into it.
+  A near-black page and pale steel ink. On the home page the loader is the same black throughout.
 */
 :root.stack,
 :root.dark {
   --page: var(--p-night);
-  --paper: #141618;
+  --paper: var(--p-night);
   --ink: #d7e2ea;
   --hair: #5b656c;
   --pill-fill: var(--p-night);
@@ -87,6 +86,8 @@
   --p-pill: #151719;
   --p-chip: #1d2023;
   --p-hover: #24282c; /* a hovered dark pill */
+  --p-pill-grey: #2c3136; /* the footer's big pills: grey, white and the orange */
+  --p-pill-white: #e6ecf0;
   --p-line: rgb(215 226 234 / 14%);
   --p-dot: rgb(215 226 234 / 12%);
   --p-shadow: none;
