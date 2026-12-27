@@ -66,6 +66,15 @@ h1 {
   color: var(--p-ink-2);
 }
 
+/* The running text is in Geist; headings, the questions and buttons stay in Inter */
+.story,
+.a,
+.quote,
+figcaption,
+.overview dd {
+  font-family: var(--font-body);
+}
+
 .story {
   margin: 34px 0 0;
   font-size: 19px;

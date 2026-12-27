@@ -8,6 +8,15 @@
   src: url("/fonts/inter-latin-var.woff2") format("woff2");
 }
 
+/* The body text (paragraphs, not headings or buttons): Geist, OFL (see /fonts/geist-OFL.txt) */
+@font-face {
+  font-family: "Geist";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/geist-var.woff2") format("woff2");
+}
+
 /* The handwriting: the note on the 5 to 9 card and its button */
 @font-face {
   font-family: "Caveat";
@@ -19,12 +28,14 @@
 
 :root {
   --font-hand: "Caveat", "Bradley Hand", "Segoe Print", cursive;
+  --font-body: "Geist", "Inter", system-ui, sans-serif;
   /* Loader */
   --page: #ffffff;
   --paper: #f2f2f1;
   --ink: #1d1d1d;
   --hair: #b9b9b9;
-  --pill-fill: #d8d3cf;
+  --pill-fill: #ffffff; /* the profile's page: the loader's pill grows into it */
+  --p-pattern: #9a9a9a; /* the lines drawn over the page (see the loader's drawLines), drawn faint */
 
   /* Profile */
   --p-ink: #1e1c1a;
@@ -35,7 +46,9 @@
   --p-chip: #e9e6e1;
   --p-line: rgb(0 0 0 / 7%);
   --p-dot: rgb(0 0 0 / 11%); /* the 5 to 9 board's dots */
+  --p-rail: rgb(0 0 0 / 24%); /* the Design Lab ring's dotted rail */
   --p-orange: #ee6a1f;
+  --p-night: #0c0c0c; /* the dark pages' near-black */
   --p-dark: #2a2624;
   --p-shadow: 0 1px 2px rgb(30 28 26 / 4%), 0 8px 22px rgb(30 28 26 / 5%);
   --p-shadow-up: 0 2px 4px rgb(30 28 26 / 5%), 0 16px 34px rgb(30 28 26 / 10%);
@@ -45,9 +58,44 @@
   --ease-fill: cubic-bezier(0.45, 0, 0.25, 1);
   --p-on-orange: #ffffff;
 
+  /* The big section headings of the dark column (the home page): grey into pale steel, top to bottom */
+  --p-title-from: #646973;
+  --p-title-to: #bbccd7;
+
   /* Page to page */
   --t-morph: 0.7s;
   --ease-morph: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/*
+  The dark pages: the home page's column layout and the case studies (class="dark").
+  A near-black page and pale steel ink. On the home page the loader is dark too: its paper a shade
+  above the page, so the pill can be seen growing into it.
+*/
+:root.stack,
+:root.dark {
+  --page: var(--p-night);
+  --paper: #141618;
+  --ink: #d7e2ea;
+  --hair: #5b656c;
+  --pill-fill: var(--p-night);
+  --p-pattern: #d7e2ea;
+  --p-ink: #d7e2ea;
+  --p-ink-2: #9ba8b1;
+  --p-muted: #75818a;
+  --p-card: #151719;
+  --p-pill: #151719;
+  --p-chip: #1d2023;
+  --p-hover: #24282c; /* a hovered dark pill */
+  --p-line: rgb(215 226 234 / 14%);
+  --p-dot: rgb(215 226 234 / 12%);
+  --p-shadow: none;
+  --p-shadow-up: 0 16px 40px rgb(0 0 0 / 50%);
+}
+
+/* A case study's paper is the dark page itself */
+:root.dark {
+  --p-card: var(--p-night);
 }
 
 /*
