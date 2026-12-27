@@ -2883,6 +2883,35 @@
         height: 100%;
       }
 
+      /* The wave, over the portrait while the mouse is on it (see WAVE_HOVER): faded in over the still, and out at its end */
+      .wave-hover {
+        position: absolute;
+        opacity: 0;
+        transition: opacity var(--t-quick) ease;
+        pointer-events: none;
+      }
+
+      .wave-hover.on {
+        opacity: 1;
+      }
+
+      .stack .intro .wave-hover {
+        border-radius: 50%; /* the hero's round picture (placed over it by the script) */
+      }
+
+      /* the footer's orange pill: over its square portrait, the pill's height, in its middle */
+      .stack .big-pill.me {
+        position: relative;
+      }
+
+      .stack .big-pill.me .wave-hover {
+        top: 0;
+        left: 50%;
+        height: 100%;
+        aspect-ratio: 1;
+        translate: -50% 0;
+      }
+
       .stack .foot-note {
         grid-area: note;
         margin-top: 24px;
@@ -3695,6 +3724,57 @@
               { root: profile, threshold: FOOT_PILLS.seen },
             ).observe(footPills);
           }
+
+          /* The portrait waves, as in the opening, when the pointer comes onto it: the hero's picture, the footer's
+             orange pill. Once through (3 s), then the still again. Drawn on a canvas, as the opening's wave is: a scaled
+             <video> comes out a shade lighter than the orange. Not with reduced motion. */
+          const WAVE_HOVER = { src: waveSrc.dataset.src, most: 720 }; // the opening's clip; its size, the most a canvas needs
+          function waveOnHover(target, host, place) {
+            const canvas = document.createElement("canvas");
+            canvas.className = "wave-hover";
+            canvas.setAttribute("aria-hidden", "true");
+            host.append(canvas);
+            const ink = canvas.getContext("2d");
+            let clip = null;
+            let playing = false;
+            const draw = () => {
+              if (!playing) return;
+              if (clip.readyState >= 2) {
+                ink.drawImage(clip, 0, 0, canvas.width, canvas.height);
+                canvas.classList.add("on");
+              }
+              requestAnimationFrame(draw);
+            };
+            target.addEventListener("pointerenter", () => {
+              if (calm || playing || root.dataset.phase !== "done") return;
+              place?.(canvas);
+              canvas.width = canvas.height = Math.min(WAVE_HOVER.most, Math.round(canvas.clientWidth * devicePixelRatio));
+              if (!clip) {
+                clip = document.createElement("video");
+                clip.muted = true;
+                clip.playsInline = true;
+                clip.src = WAVE_HOVER.src;
+                clip.addEventListener("ended", () => {
+                  playing = false;
+                  canvas.classList.remove("on");
+                });
+              }
+              clip.currentTime = 0;
+              playing = true;
+              clip.play().then(draw, () => (playing = false)); // refused (no autoplay): the still stays
+            });
+          }
+          const heroPicture = $(".intro .avatar", profile);
+          waveOnHover(heroPicture, $(".intro", profile), (canvas) =>
+            Object.assign(canvas.style, {
+              left: `${heroPicture.offsetLeft}px`,
+              top: `${heroPicture.offsetTop}px`,
+              width: `${heroPicture.offsetWidth}px`,
+              height: `${heroPicture.offsetHeight}px`,
+            }),
+          );
+          const footPortrait = $(".big-pill.me", profile);
+          waveOnHover(footPortrait, footPortrait);
 
           const work = $(".work", profile);
           const cards = $$(".project", profile);
