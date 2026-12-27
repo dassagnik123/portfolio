@@ -2102,6 +2102,8 @@
       .foot-pills,
       .topnav,
       .status,
+      .sphere,
+      .sphere-hint,
       .exp-no,
       .sec-title,
       .project-no,
@@ -2256,6 +2258,73 @@
         flex-direction: column;
         gap: 40px;
         order: 4;
+      }
+
+      /* 5 to 9: the photo board; or, with class="globe" on the section, the globe in its place (each kept, hidden) */
+      .stack .row-2:not(.globe) > :is(.sphere, .sphere-hint),
+      .stack .row-2.globe > .c-off {
+        display: none;
+      }
+
+      .stack .sphere {
+        --r: clamp(110px, 12vw, 160px); /* its radius: small */
+        --card: calc(var(--r) * 0.3); /* a photo's width */
+        display: grid;
+        place-items: center;
+        height: calc(var(--r) * 2.35);
+        perspective: 1000px;
+        cursor: grab;
+        touch-action: pan-y; /* a phone still scrolls the page past it; a sideways swipe turns it */
+        user-select: none;
+      }
+
+      .stack .sphere.dragging {
+        cursor: grabbing;
+      }
+
+      .stack .sphere-orb {
+        position: relative;
+        width: 0;
+        height: 0;
+        transform-style: preserve-3d;
+      }
+
+      /* Each photo faces out from the middle (the script turns it into place); the far side is hidden */
+      .stack .sphere-orb img {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: var(--card);
+        aspect-ratio: 3 / 4;
+        margin: calc(var(--card) * -2 / 3) 0 0 calc(var(--card) / -2); /* centred on its point */
+        padding: 2px;
+        border-radius: 6px;
+        background: var(--p-frame);
+        object-fit: cover;
+        backface-visibility: hidden;
+        pointer-events: none;
+      }
+
+      .stack .sphere-hint {
+        display: block;
+        margin: -24px 0 0;
+        color: var(--p-muted);
+        font-size: 14px;
+        text-align: center;
+      }
+
+      .stack .sphere-hint .hint-touch {
+        display: none;
+      }
+
+      @media (pointer: coarse) {
+        .stack .sphere-hint .hint-mouse {
+          display: none;
+        }
+
+        .stack .sphere-hint .hint-touch {
+          display: inline;
+        }
       }
 
       .stack .c-off > .chip {
@@ -2844,6 +2913,48 @@
         .stack .big-pill:hover {
           translate: 0 -6px;
         }
+
+        /* Hovered, the star turns half round (eight arms: it lands as it was) and turns back when let go */
+        .stack .big-pill.star svg {
+          transition: rotate var(--t-spin) var(--ease-out);
+        }
+
+        .stack .big-pill.star:hover svg {
+          rotate: 180deg;
+        }
+
+        /* and the code shakes, once */
+        .stack .big-pill.code:hover svg {
+          animation: shake var(--t-shake) var(--ease-out);
+        }
+
+        @keyframes shake {
+          0%,
+          100% {
+            translate: 0;
+            rotate: 0deg;
+          }
+
+          20% {
+            translate: -8% 0;
+            rotate: -8deg;
+          }
+
+          40% {
+            translate: 7% 0;
+            rotate: 6deg;
+          }
+
+          60% {
+            translate: -5% 0;
+            rotate: -4deg;
+          }
+
+          80% {
+            translate: 3% 0;
+            rotate: 2deg;
+          }
+        }
       }
 
       .stack .big-pill.grey {
@@ -2910,6 +3021,552 @@
         height: 100%;
         aspect-ratio: 1;
         translate: -50% 0;
+      }
+
+      /* Design, Build and Ship's stick figure (see SCENES). Its scene sits just right of the word, clipped at the word's
+         edge, so the figure steps out from behind it; the word moves left by half the scene to keep the pair centred.
+         Too little room beside the word ("tight", on phones): the word lifts out of the pill, the scene plays in the
+         middle, and the figure walks in from the pill's own edge. Unplayed, and with reduced motion, it isn't there. */
+      .stack .big-pill.scened {
+        --scene-w: calc(var(--pill-h) * 1.12);
+        --shift: calc(var(--scene-w) / -2);
+        --from: -60px; /* where the figure starts, in the scene's units: off its left edge */
+        position: relative;
+      }
+
+      .stack .big-pill.scened.tight {
+        --from: -110px;
+      }
+
+      .stack .pill-word {
+        transition:
+          translate var(--t-quick) var(--ease-out),
+          opacity var(--t-quick) ease;
+      }
+
+      .stack .big-pill .scene {
+        display: none;
+        position: absolute;
+        top: 0;
+        left: calc(50% + var(--word, 0px) / 2 + var(--shift));
+        width: var(--scene-w);
+        height: 100%;
+        overflow: visible;
+        clip-path: inset(-50% -400% -50% 0); /* only its left edge: the word's */
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 3;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+        pointer-events: none;
+      }
+
+      .stack .big-pill.tight .scene {
+        left: calc(50% - var(--scene-w) / 2);
+        clip-path: none; /* the pill's own clip is the edge */
+      }
+
+      .stack .scene .head {
+        fill: currentColor;
+        stroke: none;
+      }
+
+      .stack .scene .accent {
+        stroke: var(--p-orange);
+      }
+
+      @media (prefers-reduced-motion: no-preference) {
+        .stack .big-pill.play .pill-word {
+          translate: var(--shift) 0;
+        }
+
+        .stack .big-pill.play.tight .pill-word {
+          translate: 0 -110%;
+          opacity: 0;
+        }
+
+        .stack .big-pill.play .scene {
+          display: block;
+          animation: scene-life var(--t-scene) linear both;
+        }
+
+        /* Every moving part runs over the scene's whole length; its keyframes say when it moves */
+        .stack .big-pill.play .scene :is(.walk, .leg-a, .leg-b, .arm-a, .arm-b, .prop, .sketch, .spark, .code, .brackets, .button, .glow, .puff, .rocket, .flame) {
+          animation-duration: var(--t-scene);
+          animation-fill-mode: both;
+          animation-timing-function: ease-in-out;
+        }
+
+        .stack .scene :is(.prop, .spark, .code, .brackets, .button, .puff, .rocket, .flame) {
+          transform-box: fill-box;
+        }
+
+        .stack .scene .prop {
+          transform-origin: 50% 100%;
+        }
+
+        .stack .scene :is(.spark, .brackets, .puff, .rocket) {
+          transform-origin: center;
+        }
+
+        .stack .scene .flame {
+          transform-origin: 50% 0;
+        }
+
+        .stack .scene .button {
+          transform-origin: 50% 100%;
+          fill: var(--p-orange);
+        }
+
+        .stack .scene .glow {
+          fill: var(--p-orange);
+          stroke: none;
+          opacity: 0;
+        }
+
+        /* the rocket solid, in its pill's grey, so the screen it rises past doesn't show through it */
+        .stack .scene .hull {
+          fill: var(--p-pill-grey);
+        }
+
+        .stack .scene .puff {
+          fill: currentColor;
+          stroke: none;
+        }
+
+        .stack .scene .code {
+          transform-origin: 0 50%;
+        }
+
+        .stack .scene .sketch {
+          stroke-dasharray: 1;
+        }
+
+        /* Shared: in, out; the walk in from behind the word; the other arm hanging */
+        .stack .big-pill.play .scene .walk {
+          animation-name: scene-walk;
+        }
+
+        .stack .big-pill.play .scene .leg-a {
+          animation-name: scene-step;
+        }
+
+        .stack .big-pill.play .scene .leg-b {
+          animation-name: scene-step;
+          animation-direction: reverse;
+        }
+
+        .stack .big-pill.play .scene .arm-b {
+          animation-name: scene-hang;
+        }
+
+        .stack .big-pill.play .scene .prop {
+          animation-name: scene-pop;
+        }
+
+        @keyframes scene-life {
+          0% {
+            opacity: 0;
+          }
+          4%,
+          90% {
+            opacity: 1;
+          }
+          100% {
+            opacity: 0;
+          }
+        }
+
+        @keyframes scene-walk {
+          0%,
+          6% {
+            translate: var(--from) 0;
+          }
+          22%,
+          100% {
+            translate: 0 0;
+          }
+        }
+
+        @keyframes scene-step {
+          0%,
+          6%,
+          22%,
+          100% {
+            rotate: 0deg;
+          }
+          10%,
+          18% {
+            rotate: 22deg;
+          }
+          14% {
+            rotate: -22deg;
+          }
+        }
+
+        @keyframes scene-hang {
+          0%,
+          100% {
+            rotate: 72deg;
+          }
+        }
+
+        @keyframes scene-pop {
+          0%,
+          18% {
+            scale: 1 0;
+          }
+          24% {
+            scale: 1 1.08;
+          }
+          28%,
+          100% {
+            scale: 1;
+          }
+        }
+
+        /* Design: sketches at the table, the line drawn in orange; a spark, and an arm up */
+        .stack .big-pill.play .scene.design .arm-a {
+          animation-name: design-arm;
+        }
+
+        .stack .big-pill.play .scene.design .sketch {
+          animation-name: design-sketch;
+        }
+
+        .stack .big-pill.play .scene.design .spark {
+          animation-name: design-spark;
+        }
+
+        @keyframes design-arm {
+          0%,
+          22% {
+            rotate: 72deg;
+          }
+          28%,
+          70% {
+            rotate: 0deg;
+          }
+          34%,
+          46%,
+          58% {
+            rotate: -9deg;
+          }
+          40%,
+          52%,
+          64% {
+            rotate: 7deg;
+          }
+          76%,
+          100% {
+            rotate: -60deg;
+          }
+        }
+
+        @keyframes design-sketch {
+          0%,
+          30% {
+            stroke-dashoffset: 1;
+          }
+          68%,
+          100% {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        @keyframes design-spark {
+          0%,
+          70% {
+            scale: 0;
+            rotate: -90deg;
+          }
+          78% {
+            scale: 1.2;
+          }
+          84%,
+          100% {
+            scale: 1;
+            rotate: 0deg;
+          }
+        }
+
+        /* Build: types at the desk while code fills the screen, then the screen shows </> */
+        .stack .big-pill.play .scene.build .arm-a {
+          animation-name: build-type-a;
+        }
+
+        .stack .big-pill.play .scene.build .arm-b {
+          animation-name: build-type-b;
+        }
+
+        .stack .big-pill.play .scene.build .code-1 {
+          animation-name: build-line-1;
+        }
+
+        .stack .big-pill.play .scene.build .code-2 {
+          animation-name: build-line-2;
+        }
+
+        .stack .big-pill.play .scene.build .code-3 {
+          animation-name: build-line-3;
+        }
+
+        .stack .big-pill.play .scene.build .brackets {
+          animation-name: build-brackets;
+        }
+
+        @keyframes build-type-a {
+          0%,
+          22% {
+            rotate: 72deg;
+          }
+          28%,
+          66% {
+            rotate: 8deg;
+          }
+          32%,
+          40%,
+          48%,
+          56%,
+          64% {
+            rotate: 16deg;
+          }
+          74%,
+          100% {
+            rotate: -60deg;
+          }
+        }
+
+        @keyframes build-type-b {
+          0%,
+          22% {
+            rotate: 72deg;
+          }
+          28%,
+          66%,
+          100% {
+            rotate: 10deg;
+          }
+          36%,
+          44%,
+          52%,
+          60% {
+            rotate: 18deg;
+          }
+        }
+
+        @keyframes build-line-1 {
+          0%,
+          30% {
+            scale: 0 1;
+            opacity: 1;
+          }
+          38%,
+          60% {
+            scale: 1;
+            opacity: 1;
+          }
+          64%,
+          100% {
+            scale: 1;
+            opacity: 0;
+          }
+        }
+
+        @keyframes build-line-2 {
+          0%,
+          38% {
+            scale: 0 1;
+            opacity: 1;
+          }
+          46%,
+          60% {
+            scale: 1;
+            opacity: 1;
+          }
+          64%,
+          100% {
+            scale: 1;
+            opacity: 0;
+          }
+        }
+
+        @keyframes build-line-3 {
+          0%,
+          46% {
+            scale: 0 1;
+            opacity: 1;
+          }
+          56%,
+          60% {
+            scale: 1;
+            opacity: 1;
+          }
+          64%,
+          100% {
+            scale: 1;
+            opacity: 0;
+          }
+        }
+
+        @keyframes build-brackets {
+          0%,
+          64% {
+            scale: 0;
+          }
+          72% {
+            scale: 1.25;
+          }
+          78%,
+          100% {
+            scale: 1;
+          }
+        }
+
+        /* Ship: presses the launch button; the screen flashes, a rocket lifts out of the computer and off the pill's
+           top, and the figure waves it off */
+        .stack .big-pill.play .scene.ship .arm-a {
+          animation-name: ship-arm;
+        }
+
+        .stack .big-pill.play .scene.ship .button {
+          animation-name: ship-button;
+        }
+
+        .stack .big-pill.play .scene.ship .glow {
+          animation-name: ship-glow;
+        }
+
+        .stack .big-pill.play .scene.ship .puff {
+          animation-name: ship-puff;
+        }
+
+        .stack .big-pill.play .scene.ship .rocket {
+          animation-name: ship-rocket;
+          animation-timing-function: ease-in;
+        }
+
+        .stack .big-pill.play .scene.ship .flame {
+          animation-name: ship-flame;
+        }
+
+        @keyframes ship-arm {
+          0%,
+          22% {
+            rotate: 72deg;
+          }
+          28% {
+            rotate: 18deg;
+          }
+          34% {
+            rotate: 18deg;
+          }
+          38% {
+            rotate: 30deg;
+          }
+          44% {
+            rotate: 16deg;
+          }
+          56% {
+            rotate: -60deg;
+          }
+          62%,
+          74% {
+            rotate: -110deg;
+          }
+          68%,
+          80%,
+          100% {
+            rotate: -80deg;
+          }
+        }
+
+        @keyframes ship-button {
+          0%,
+          36%,
+          42%,
+          100% {
+            scale: 1;
+          }
+          38% {
+            scale: 1 0.45;
+          }
+        }
+
+        @keyframes ship-glow {
+          0%,
+          38% {
+            opacity: 0;
+          }
+          42% {
+            opacity: 0.55;
+          }
+          54%,
+          100% {
+            opacity: 0;
+          }
+        }
+
+        @keyframes ship-puff {
+          0%,
+          44% {
+            scale: 0;
+            opacity: 0;
+          }
+          48% {
+            scale: 1;
+            opacity: 1;
+          }
+          62%,
+          100% {
+            scale: 1.6;
+            opacity: 0;
+          }
+        }
+
+        @keyframes ship-rocket {
+          0%,
+          40% {
+            scale: 0;
+            translate: 0 0;
+            rotate: 0deg;
+          }
+          46% {
+            scale: 1;
+            translate: 0 -6px;
+            rotate: 0deg;
+          }
+          56% {
+            scale: 1;
+            translate: 2px -22px;
+            rotate: 8deg;
+          }
+          72%,
+          100% {
+            scale: 1;
+            translate: 22px -90px;
+            rotate: 20deg;
+          }
+        }
+
+        @keyframes ship-flame {
+          0%,
+          100% {
+            scale: 1;
+          }
+          44%,
+          52%,
+          60%,
+          68% {
+            scale: 1 1.6;
+          }
+          48%,
+          56%,
+          64% {
+            scale: 1 0.8;
+          }
+        }
+        }
       }
 
       .stack .foot-note {
@@ -3145,6 +3802,12 @@
 
           <div class="row row-2" id="five-to-nine">
             <h2 class="sec-title">5 to 9</h2>
+            <!-- 5 to 9's globe: every photo on a small globe that turns (see SPHERE). Hidden for now: add class="globe" to the section
+                 above to show it in place of the board. -->
+            <div class="sphere rise" role="img" aria-label="My photos from travel, cooking, painting, anime, and sports and gaming, on a slowly turning globe">
+              <div class="sphere-orb"></div>
+            </div>
+            <p class="sphere-hint rise" aria-hidden="true"><span class="hint-mouse">Drag to turn it</span><span class="hint-touch">Swipe to turn it</span></p>
             <!-- 5 to 9: the photo board from the earlier site (PRINTS in the script places the photos). -->
             <section class="card c-off rise" aria-label="5 to 9">
               <span class="chip">
@@ -3214,17 +3877,91 @@
             <li><a href="tel:+917595895302" aria-label="Phone: 75958 95302">Phone</a></li>
           </ul>
           <!-- Big pills across the whole width, in the loader's colours: design, build, ship, and me (see FOOT_PILLS).
-               --grow: its share of the row's width; --i: its turn as they open. -->
+               --grow: its share of the row's width; --i: its turn as they open. Design, Build and Ship each hold a stick
+               figure's scene, played when hovered or tapped (see SCENES): it sketches at a table, codes at a desk, and
+               presses a button and a rocket launches from the computer. -->
           <div class="foot-pills" aria-hidden="true">
             <div class="foot-pill-row">
-              <span class="big-pill grey" style="--grow: 3; --i: 0">Design</span>
+              <span class="big-pill grey scened" style="--grow: 3; --i: 0"
+                ><span class="pill-word">Design</span>
+                <svg class="scene design" viewBox="0 0 112 100" aria-hidden="true">
+                  <g transform="translate(-8 0)">
+                  <g class="prop">
+                    <path d="M54 44h36l-6-14H60z" />
+                    <path d="M58 44v22M86 44v22" />
+                    <path class="sketch accent" pathLength="1" d="M62 40c3-6 6 2 9-3s5 1 8-2 3 0 5-1" />
+                  </g>
+                  <path class="spark accent" d="M74 12v12M68 18h12M69.8 13.8l8.4 8.4M78.2 13.8l-8.4 8.4" />
+                  <g transform="translate(42 66)">
+                    <g class="walk">
+                      <circle class="head" cx="0" cy="-38" r="5.5" />
+                      <path d="M0 -32V-14" />
+                      <g transform="translate(0 -14)"><path class="leg-a" d="M0 0l5 14" /><path class="leg-b" d="M0 0l-5 14" /></g>
+                      <g transform="translate(0 -28)"><path class="arm-b" d="M0 0l7 6 8 0" /><path class="arm-a" d="M0 0l8 5 8-1" /></g>
+                    </g>
+                  </g>
+                  </g>
+                </svg></span
+              >
               <span class="big-pill orange me" style="--grow: 2; --i: 1"><img src="/intro/portrait.jpg" alt="" width="480" height="480" loading="lazy" /></span>
-              <span class="big-pill white round" style="--i: 2"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m13.5 4-3 16" /></svg></span>
+              <span class="big-pill white round code" style="--i: 2"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m13.5 4-3 16" /></svg></span>
             </div>
             <div class="foot-pill-row">
-              <span class="big-pill orange round" style="--i: 3"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" /></svg></span>
-              <span class="big-pill white" style="--grow: 2.6; --i: 4">Build</span>
-              <span class="big-pill grey" style="--grow: 2.4; --i: 5">Ship</span>
+              <span class="big-pill orange round star" style="--i: 3"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" /></svg></span>
+              <span class="big-pill white scened" style="--grow: 2.6; --i: 4"
+                ><span class="pill-word">Build</span>
+                <svg class="scene build" viewBox="0 0 112 100" aria-hidden="true">
+                  <g transform="translate(-8 0)">
+                  <g class="prop">
+                    <path d="M56 48h40M60 48v18M92 48v18" />
+                    <rect x="66" y="23" width="26" height="18" rx="2" />
+                    <path d="M79 41v7M59 46h12" />
+                    <path class="code code-1 accent" d="M70 28h12" />
+                    <path class="code code-2" d="M73 32h9" />
+                    <path class="code code-3" d="M70 36h15" />
+                    <path class="brackets accent" d="M74 28l-4 4 4 4M84 28l4 4-4 4M80.5 27l-3 10" />
+                  </g>
+                  <g transform="translate(42 66)">
+                    <g class="walk">
+                      <circle class="head" cx="0" cy="-38" r="5.5" />
+                      <path d="M0 -32V-14" />
+                      <g transform="translate(0 -14)"><path class="leg-a" d="M0 0l5 14" /><path class="leg-b" d="M0 0l-5 14" /></g>
+                      <g transform="translate(0 -28)"><path class="arm-b" d="M0 0l7 6 8 0" /><path class="arm-a" d="M0 0l8 5 8-1" /></g>
+                    </g>
+                  </g>
+                  </g>
+                </svg></span
+              >
+              <span class="big-pill grey scened" style="--grow: 2.4; --i: 5"
+                ><span class="pill-word">Ship</span>
+                <svg class="scene ship" viewBox="0 0 112 100" aria-hidden="true">
+                  <g transform="translate(-8 0)">
+                  <g class="prop">
+                    <path d="M54 50h38M58 50v16M88 50v16" />
+                    <rect class="glow" x="70" y="30" width="20" height="14" rx="2" />
+                    <rect x="70" y="30" width="20" height="14" rx="2" />
+                    <path d="M80 44v6" />
+                    <path class="button accent" d="M57 49.5a3 3 0 0 1 6 0z" />
+                  </g>
+                  <g class="puff"><circle cx="75" cy="29" r="2.5" /><circle cx="85" cy="29" r="2.5" /></g>
+                  <g transform="translate(80 36)">
+                    <g class="rocket">
+                      <path class="hull" d="M0-8c3 3 3.5 8 2.5 11h-5c-1-3-.5-8 2.5-11z" />
+                      <path d="M-2.5 1-5 4.5M2.5 1 5 4.5" />
+                      <path class="flame accent" d="M-1.5 5 0 9l1.5-4" />
+                    </g>
+                  </g>
+                  <g transform="translate(42 66)">
+                    <g class="walk">
+                      <circle class="head" cx="0" cy="-38" r="5.5" />
+                      <path d="M0 -32V-14" />
+                      <g transform="translate(0 -14)"><path class="leg-a" d="M0 0l5 14" /><path class="leg-b" d="M0 0l-5 14" /></g>
+                      <g transform="translate(0 -28)"><path class="arm-b" d="M0 0l7 6 8 0" /><path class="arm-a" d="M0 0l8 5 8-1" /></g>
+                    </g>
+                  </g>
+                  </g>
+                </svg></span
+              >
             </div>
           </div>
           <p class="foot-note">© <span class="foot-year">2026</span> Sagnik Das</p>
@@ -3621,6 +4358,18 @@
         ];
         const GALLERY = { grow: 650, shrink: 520, fade: 260 }; // ms
 
+        /* Every photo (its hobby and small copy), one of each hobby in turn so they mix: the opened card and 5 to 9's globe */
+        function mixedPhotos() {
+          const lists = ALBUMS.map(([label, folder, count, skip = []]) =>
+            Array.from({ length: count }, (_, i) => i + 1)
+              .filter((n) => !skip.includes(n))
+              .map((n) => ({ label, src: `/personal/${folder}/thumbs/${n}.jpg` })),
+          );
+          const mixed = [];
+          for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && mixed.push(l[i]));
+          return mixed;
+        }
+
         const PRINT_ALT = {
           travel: "From my travels",
           anime: "An anime I love",
@@ -3775,6 +4524,91 @@
           );
           const footPortrait = $(".big-pill.me", profile);
           waveOnHover(footPortrait, footPortrait);
+
+          /* Design, Build and Ship: while the pointer is on one, its stick figure plays its scene, once; the pointer
+             leaving stops it there and the word comes back. A tap, on a phone, plays it through (a finger "leaves" as
+             soon as it lifts). With too little room each side of the word, it's "tight": the word steps out of the way
+             instead. Not with reduced motion. */
+          const SCENES = { room: 0.75 }; // the room it needs each side of the word, in pill heights
+          $$(".big-pill.scened", profile).forEach((pill) => {
+            const word = $(".pill-word", pill);
+            const scene = $(".scene", pill);
+            pill.addEventListener("pointerenter", () => {
+              if (calm || pill.classList.contains("play") || footPills.classList.contains("wait")) return;
+              pill.style.setProperty("--word", `${word.offsetWidth}px`);
+              pill.classList.toggle("tight", (pill.clientWidth - word.offsetWidth) / 2 < pill.offsetHeight * SCENES.room);
+              pill.classList.add("play");
+            });
+            pill.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && pill.classList.remove("play"));
+            scene.addEventListener("animationend", (e) => e.target === scene && pill.classList.remove("play"));
+          });
+
+          /* 5 to 9's globe (shown with class="globe" on its section): every photo on a small globe (spread evenly: a Fibonacci spiral, half a step off the poles).
+             It turns slowly by itself, a drag turns it by hand and it glides on a little after. It runs only while in view.
+             Reduced motion: it turns only by hand. */
+          const SPHERE = { spin: 5, drag: 0.35, glide: 0.9, tilt: -14, tiltMax: 60 }; // deg/s; deg per px dragged; speed kept per frame; resting tilt and its limit
+          const sphere = $(".sphere", profile);
+          const orb = $(".sphere-orb", sphere);
+          const photos = mixedPhotos();
+          const golden = Math.PI * (3 - Math.sqrt(5));
+          orb.innerHTML = photos
+            .map(({ src }, i) => {
+              const y = 1 - (2 * i + 1) / photos.length;
+              const across = Math.sqrt(1 - y * y);
+              const lat = (Math.asin(y) * 180) / Math.PI;
+              const lon = (Math.atan2(Math.cos(i * golden) * across, Math.sin(i * golden) * across) * 180) / Math.PI;
+              return `<img src="${src}" alt="" loading="lazy" decoding="async" draggable="false" style="transform: rotateY(${lon.toFixed(2)}deg) rotateX(${lat.toFixed(2)}deg) translateZ(var(--r))" />`;
+            })
+            .join("");
+          let turnX = SPHERE.tilt;
+          let turnY = 0;
+          let speedX = 0;
+          let speedY = 0;
+          let grip = null; // the pointer turning it
+          let seen = false;
+          let last = 0;
+          const turn = (time) => {
+            if (!seen) return void (last = 0);
+            const dt = last ? Math.min(64, time - last) : 16;
+            last = time;
+            if (!grip) {
+              turnY += speedY + (calm ? 0 : (SPHERE.spin * dt) / 1000);
+              turnX = clamp(turnX + speedX, -SPHERE.tiltMax, SPHERE.tiltMax);
+              speedX *= SPHERE.glide;
+              speedY *= SPHERE.glide;
+            }
+            orb.style.transform = `rotateX(${turnX.toFixed(2)}deg) rotateY(${turnY.toFixed(2)}deg)`;
+            requestAnimationFrame(turn);
+          };
+          new IntersectionObserver(([entry]) => {
+            const was = seen;
+            seen = entry.isIntersecting;
+            if (seen && !was) requestAnimationFrame(turn);
+          }, { root: profile }).observe(sphere);
+          sphere.addEventListener("pointerdown", (e) => {
+            grip = { id: e.pointerId, x: e.clientX, y: e.clientY, touch: e.pointerType === "touch" };
+            speedX = speedY = 0;
+            sphere.setPointerCapture(e.pointerId);
+            sphere.classList.add("dragging");
+          });
+          sphere.addEventListener("pointermove", (e) => {
+            if (grip?.id !== e.pointerId) return;
+            const dx = e.clientX - grip.x;
+            const dy = grip.touch ? 0 : e.clientY - grip.y; // a finger turns it sideways only: up and down scroll the page
+            grip.x = e.clientX;
+            grip.y = e.clientY;
+            turnY += dx * SPHERE.drag;
+            turnX = clamp(turnX - dy * SPHERE.drag, -SPHERE.tiltMax, SPHERE.tiltMax);
+            speedY = calm ? 0 : dx * SPHERE.drag;
+            speedX = calm ? 0 : -dy * SPHERE.drag;
+          });
+          const letGo = (e) => {
+            if (grip?.id !== e.pointerId) return;
+            grip = null;
+            sphere.classList.remove("dragging");
+          };
+          sphere.addEventListener("pointerup", letGo);
+          sphere.addEventListener("pointercancel", letGo);
 
           const work = $(".work", profile);
           const cards = $$(".project", profile);
@@ -4295,14 +5129,7 @@
 
         function buildGallery() {
           if (galleryGrid.childElementCount) return;
-          const lists = ALBUMS.map(([label, folder, count, skip = []]) =>
-            Array.from({ length: count }, (_, i) => i + 1)
-              .filter((n) => !skip.includes(n))
-              .map((n) => ({ label, src: `/personal/${folder}/thumbs/${n}.jpg` })),
-          );
-          const mixed = []; // one of each hobby in turn, so they mix
-          for (let i = 0; lists.some((l) => i < l.length); i++) lists.forEach((l) => l[i] && mixed.push(l[i]));
-          galleryGrid.innerHTML = mixed
+          galleryGrid.innerHTML = mixedPhotos()
             .map(
               ({ label, src }, i) =>
                 `<li${CUTS[i % CUTS.length] ? ` class="tile-${CUTS[i % CUTS.length]}"` : ""} data-label="${label}"><img src="${src}" alt="${label}" decoding="async" /></li>`,

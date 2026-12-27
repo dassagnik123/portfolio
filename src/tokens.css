@@ -64,6 +64,14 @@
   --p-live: #5ccf8a;
   --t-breathe: 2.8s;
 
+  /* The footer's round pills, hovered: the star turns, the code shakes */
+  --t-spin: 0.8s;
+  --t-shake: 0.5s;
+  --t-scene: 3.2s; /* the footer's stick figure: one scene, in to out */
+
+  /* 5 to 9's globe: the white frame round each photo */
+  --p-frame: #e6ecf0;
+
   /* The big section headings of the dark column (the home page): grey into pale steel, top to bottom */
   --p-title-from: #646973;
   --p-title-to: #bbccd7;
