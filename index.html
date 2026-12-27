@@ -4474,8 +4474,9 @@
           }
 
           /* The portrait waves, as in the opening, when the pointer comes onto it: the hero's picture, the footer's
-             orange pill. Once through (3 s), then the still again. Drawn on a canvas, as the opening's wave is: a scaled
-             <video> comes out a shade lighter than the orange. Not with reduced motion. */
+             orange pill. Once through (3 s), then the still again; the pointer leaving stops it there, and the still fades
+             back (a tap, on a phone, plays it through: a finger "leaves" as soon as it lifts). Drawn on a canvas, as the
+             opening's wave is: a scaled <video> comes out a shade lighter than the orange. Not with reduced motion. */
           const WAVE_HOVER = { src: waveSrc.dataset.src, most: 720 }; // the opening's clip; its size, the most a canvas needs
           function waveOnHover(target, host, place) {
             const canvas = document.createElement("canvas");
@@ -4510,6 +4511,12 @@
               clip.currentTime = 0;
               playing = true;
               clip.play().then(draw, () => (playing = false)); // refused (no autoplay): the still stays
+            });
+            target.addEventListener("pointerleave", (e) => {
+              if (e.pointerType === "touch" || !playing) return;
+              playing = false;
+              clip.pause();
+              canvas.classList.remove("on");
             });
           }
           const heroPicture = $(".intro .avatar", profile);
