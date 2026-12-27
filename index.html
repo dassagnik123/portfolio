@@ -4534,19 +4534,46 @@
           /* Design, Build and Ship: while the pointer is on one, its stick figure plays its scene, once; the pointer
              leaving stops it there and the word comes back. A tap, on a phone, plays it through (a finger "leaves" as
              soon as it lifts). With too little room each side of the word, it's "tight": the word steps out of the way
-             instead. Not with reduced motion. */
+             instead. The first time the pills open (see FOOT_PILLS), the three play by themselves, one after another,
+             each through to its end ("auto"). Not with reduced motion. */
           const SCENES = { room: 0.75 }; // the room it needs each side of the word, in pill heights
-          $$(".big-pill.scened", profile).forEach((pill) => {
+          const scened = $$(".big-pill.scened", profile);
+          const playScene = (pill) => {
             const word = $(".pill-word", pill);
+            pill.style.setProperty("--word", `${word.offsetWidth}px`);
+            pill.classList.toggle("tight", (pill.clientWidth - word.offsetWidth) / 2 < pill.offsetHeight * SCENES.room);
+            pill.classList.add("play");
+          };
+          const introNext = () => {
+            const pill = scened.find((p) => !("introduced" in p.dataset));
+            if (!pill) return;
+            pill.dataset.introduced = "";
+            pill.classList.add("auto");
+            if (!pill.classList.contains("play")) playScene(pill); // already playing from a hover: it carries on from there
+          };
+          scened.forEach((pill) => {
             const scene = $(".scene", pill);
             pill.addEventListener("pointerenter", () => {
               if (calm || pill.classList.contains("play") || footPills.classList.contains("wait")) return;
-              pill.style.setProperty("--word", `${word.offsetWidth}px`);
-              pill.classList.toggle("tight", (pill.clientWidth - word.offsetWidth) / 2 < pill.offsetHeight * SCENES.room);
-              pill.classList.add("play");
+              playScene(pill);
             });
-            pill.addEventListener("pointerleave", (e) => e.pointerType !== "touch" && pill.classList.remove("play"));
-            scene.addEventListener("animationend", (e) => e.target === scene && pill.classList.remove("play"));
+            pill.addEventListener("pointerleave", (e) => {
+              if (e.pointerType !== "touch" && !pill.classList.contains("auto")) pill.classList.remove("play");
+            });
+            scene.addEventListener("animationend", (e) => {
+              if (e.target !== scene) return;
+              pill.classList.remove("play");
+              if (pill.classList.contains("auto")) {
+                pill.classList.remove("auto");
+                introNext();
+              }
+            });
+          });
+          // once Design has finished opening (the first of them to)
+          scened[0].addEventListener("transitionend", function opened(e) {
+            if (e.target !== this || e.propertyName !== "clip-path" || calm) return;
+            this.removeEventListener("transitionend", opened);
+            introNext();
           });
 
           /* 5 to 9's globe (shown with class="globe" on its section): every photo on a small globe (spread evenly: a Fibonacci spiral, half a step off the poles).
