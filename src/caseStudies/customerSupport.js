@@ -2,7 +2,7 @@
 // list (items), quote, image. **bold** is supported in a, list and quote.
 export const ticketDashboardCaseStudy = {
   title: "Helping developers spot tickets approaching their SLA deadlines",
-  created: "February 16, 2026",
+  created: "16 February 2026",
   duration: "2 weeks",
   tags: ["Shipped", "Design & development"],
   story:
@@ -49,8 +49,8 @@ export const ticketDashboardCaseStudy = {
         {
           type: "list",
           items: [
-            "Priority alone couldn’t tell developers how much time was left.",
-            "Filters disappeared on refresh, so finding urgent tickets became a recurring task.",
+            "**Priority alone** couldn’t tell developers how much time was left.",
+            "Filters **disappeared on refresh**, so finding urgent tickets became a recurring task.",
             "Routine status and assignment changes took repeated trips into individual tickets.",
           ],
         },
@@ -68,7 +68,7 @@ export const ticketDashboardCaseStudy = {
           type: "image",
           src: "/case-studies/cs-ticket-list.png",
           alt: "Redesigned ticket list with an SLA Status column as the leftmost field",
-          caption: "First iteration — Developers could read urgency once they found the ticket.",
+          caption: "First iteration: developers could read urgency once they found the ticket.",
         },
         {
           type: "a",
@@ -78,7 +78,7 @@ export const ticketDashboardCaseStudy = {
           type: "image",
           src: "/case-studies/cs-bulk-actions.png",
           alt: "Ticket list with a Take Action menu open, showing Change Status and Assign as bulk actions applied to several selected rows",
-          caption: "Bulk actions — select several tickets, then change their status or assignment together.",
+          caption: "Bulk actions: select several tickets, then change their status or assignment together.",
         },
       ],
     },
@@ -93,7 +93,7 @@ export const ticketDashboardCaseStudy = {
           type: "image",
           src: "/case-studies/cs-dashboard.png",
           alt: "Dashboard showing SLA-at-risk and unassigned ticket tables, workload stat tiles, and a ticket status breakdown, all visible at login",
-          caption: "Shipped dashboard — The most urgent tickets appear at login.",
+          caption: "Shipped dashboard: the most urgent tickets appear at login.",
         },
         {
           type: "list",
@@ -106,13 +106,13 @@ export const ticketDashboardCaseStudy = {
           type: "image",
           src: "/case-studies/cs-sla-at-risk.png",
           alt: "SLA At Risk queue listing five tickets ordered by SLA status, from About to breach to Warning",
-          caption: "SLA at risk — the signed-in developer’s five most urgent tickets, ordered by SLA status.",
+          caption: "SLA at risk: the signed-in developer’s five most urgent tickets, ordered by SLA status.",
         },
         {
           type: "image",
           src: "/case-studies/cs-unassigned.png",
           alt: "Unassigned Ticket queue listing five unassigned tickets with SLA status and priority",
-          caption: "Unassigned tickets — tickets across projects that still need an owner, with their SLA status and priority.",
+          caption: "Unassigned tickets: tickets across projects that still need an owner, with their SLA status and priority.",
         },
         {
           type: "a",
@@ -138,7 +138,7 @@ export const ticketDashboardCaseStudy = {
       blocks: [
         {
           type: "a",
-          text: "There was no dedicated SLA API. I used the ticket creation time, configured SLA duration and current time to calculate status in the application. The queues update when dashboard data refreshes.",
+          text: "There was **no dedicated SLA API**. I used the ticket creation time, configured SLA duration and current time to calculate status in the application. The queues update when dashboard data refreshes.",
         },
         {
           type: "a",

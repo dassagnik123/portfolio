@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Sagnik Das</title>
-    <meta name="description" content="Sagnik Das, design engineer. 4+ years designing and building B2B products." />
+    <meta name="description" content="Sagnik Das, Design Engineer. 4+ years designing and building B2B products." />
     <!-- The tab icon: me, from the first frame of the waving video -->
     <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
@@ -1383,12 +1383,14 @@
       }
 
       .play-grid .play-title {
-        font-size: 15px;
-        line-height: 20px;
+        font-size: 17px;
+        line-height: 22px;
       }
 
       .play-grid .play-tags {
-        font-size: 12.5px;
+        margin-top: 4px;
+        font-size: 14px;
+        line-height: 20px;
       }
 
     </style>
@@ -1716,54 +1718,242 @@
 
       /* The column: room between the sections (the intro, then each card) */
       .stack .grid {
-        gap: 40px;
+        gap: 34px;
       }
 
       .stack .intro {
-        margin-bottom: 40px;
+        margin-bottom: 34px;
       }
 
       @media (min-width: 821px) {
         .stack .grid {
-          gap: 72px;
+          gap: 60px;
         }
 
         .stack .intro {
-          margin-bottom: 72px;
+          margin-bottom: 60px;
         }
 
         .stack .foot {
-          margin-top: 86px; /* 72px clear of the last card, as between the others */
+          margin-top: 74px; /* 60px clear of the last card, as between the others */
         }
       }
 
       /*
-        The column: the intro is one block, as wide as its contents and centred on the page; inside it everything
-        lines up on the left: the picture beside the headline, the bio and pills under both.
+        The column's hero: as wide as the picture and the headline beside it, centred on the page; inside it everything
+        lines up on the left: the picture beside the availability line and the headline, the bio and the buttons under both.
       */
       .stack .intro {
+        position: relative;
+        isolation: isolate;
         display: grid;
         grid-template-columns: auto minmax(0, 1fr);
+        grid-template-areas:
+          "avatar status"
+          "avatar headline"
+          "bio bio"
+          "pills pills";
         align-items: center;
-        gap: 16px 20px;
+        column-gap: 24px;
         width: fit-content;
         max-width: 100%;
         margin-inline: auto;
       }
 
+      /* The lines behind fade a little where the words are */
+      .stack .intro::before {
+        content: "";
+        position: absolute;
+        inset: -56px 0; /* no wider than the hero: past the window's edge it would scroll sideways */
+        z-index: -1;
+        background: radial-gradient(farthest-side, color-mix(in srgb, var(--p-night) 72%, transparent) 55%, transparent);
+        pointer-events: none;
+      }
+
+      /* Round, with a fine ring of its own orange around it, as the footer's orange pill */
       .stack .avatar {
+        grid-area: avatar;
         width: 76px;
         height: 76px;
-        border-radius: 50%; /* round, here */
+        border-radius: 50%;
+        outline: 1.5px solid color-mix(in srgb, var(--p-orange) 55%, transparent);
+        outline-offset: 4px;
+      }
+
+      /* Available for full-time roles · Kolkata, India: small, over the headline, a green dot that breathes */
+      .stack .status {
+        grid-area: status;
+        align-self: end;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0 10px;
+        margin: 0 0 12px;
+        color: var(--p-ink-2);
+        font-family: var(--font-body);
+        font-size: 14px;
+        line-height: 20px;
+      }
+
+      .stack .status-dot {
+        position: relative;
+        flex: none;
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--p-live);
+      }
+
+      .stack .status-dot::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        background: var(--p-live);
+        animation: breathe var(--t-breathe) var(--ease-out) infinite;
+      }
+
+      @keyframes breathe {
+        0% {
+          opacity: 0.5;
+          scale: 1;
+        }
+
+        70%,
+        100% {
+          opacity: 0;
+          scale: 2.6;
+        }
+      }
+
+      .stack .status-what {
+        color: var(--p-ink);
+        font-weight: 500;
+      }
+
+      .stack .status-sep {
+        color: var(--p-muted);
       }
 
       .stack .headline {
+        grid-area: headline;
+        align-self: start;
+        font-size: clamp(28px, 1.6vw + 23px, 48px);
+        font-weight: 560;
+        line-height: 1.12;
+        letter-spacing: -0.025em;
         text-wrap: balance;
       }
 
-      .stack .bio,
+      .stack .nobreak {
+        white-space: nowrap;
+      }
+
+      /* The role: in the big headings' steel, lit from above */
+      .stack .role {
+        background: linear-gradient(180deg, var(--p-pill-white) 15%, var(--p-title-to) 60%, var(--p-title-from) 125%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      /* The bio runs the hero's whole width, to the end of "Design Engineer." (the picture and headline set it; it adds none) */
+      .stack .bio {
+        grid-area: bio;
+        max-width: none;
+        margin-top: 24px;
+        line-height: 1.6;
+        text-wrap: pretty; /* its lines fill the width (balanced, they stopped well short of the headline's end) */
+        contain: inline-size;
+      }
+
       .stack .pills {
-        grid-column: 1 / -1;
+        grid-area: pills;
+        margin-top: 28px;
+      }
+
+      /* The buttons answer quicker here: the orange, the opening, the lift */
+      .stack .pills {
+        --t-fill: var(--t-quick);
+      }
+
+      .stack .social {
+        transition:
+          transform var(--t-quick) var(--ease-out),
+          color var(--t-quick) ease,
+          border-color var(--t-quick) ease;
+      }
+
+      .stack .pills .reveal {
+        transition-duration: var(--t-quick);
+      }
+
+      /* The résumé, a step forward: a pale pill and dark words, the orange over it as on the others */
+      .stack .social.labelled {
+        border-color: transparent;
+        background: var(--p-pill-white);
+        color: var(--p-night);
+      }
+
+      .stack .social.labelled .label {
+        color: inherit;
+        transition: none;
+      }
+
+      .stack .social.labelled:is(:focus-visible, .lit) {
+        color: var(--p-on-orange);
+      }
+
+      /* A phone: the picture beside the availability line (on two lines), the headline across the whole width under them */
+      @media (width <= 600px) {
+        .stack .intro {
+          grid-template-areas:
+            "avatar status"
+            "headline headline"
+            "bio bio"
+            "pills pills";
+          column-gap: 20px;
+        }
+
+        .stack .status {
+          align-self: center;
+          margin: 0;
+        }
+
+        .stack .status-sep {
+          display: none;
+        }
+
+        .stack .status-where {
+          flex-basis: 100%;
+          padding-left: 18px; /* under the words, past the dot */
+        }
+
+        .stack .headline {
+          margin-top: 20px;
+        }
+
+        .stack .bio {
+          margin-top: 16px;
+        }
+
+        .stack .pills {
+          margin-top: 24px;
+        }
+      }
+
+      @media (601px <= width <= 820px) {
+        .stack .avatar {
+          width: 96px;
+          height: 96px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .stack .status-dot::after {
+          animation: none;
+          opacity: 0;
+        }
       }
 
       /* The column, Work: on a wide enough window the walkthrough sits beside its words again, as on the desktop layout */
@@ -1788,38 +1978,46 @@
         }
 
         .stack .avatar {
-          width: 112px;
-          height: 112px;
+          width: 128px;
+          height: 128px;
         }
 
-        .stack .headline {
-          font-size: 40px;
-          line-height: 48px;
+        .stack .intro {
+          column-gap: 28px;
         }
 
         .stack .bio {
-          max-width: 680px;
           font-size: 18px;
-          line-height: 28px;
+        }
+
+        /* the buttons: 48px */
+        .stack .social {
+          --dot: 24px;
+          height: 48px;
+        }
+
+        .stack .ico {
+          width: 46px;
+          height: 46px;
         }
 
         /* an opened gallery is the whole screen: more columns, as on the desktop layout */
         /* 5 to 9: the earlier desktop card again (717 wide, the note on the left, the prints scattered beside it), not the phone's tall one */
         .stack .row .c-off {
-          width: min(717px, 100%);
+          width: min(812px, 100%); /* the earlier 717 x 265, an eighth bigger */
           align-self: center;
-          height: 265px;
+          height: 300px;
         }
 
         .stack .off-text {
           position: absolute;
-          width: 226px;
+          width: 256px;
           padding: 0;
         }
 
         .stack .board {
           position: absolute;
-          inset: 11px 11px 11px 262px;
+          inset: 11px 11px 11px 294px;
           margin: 0;
           aspect-ratio: auto;
         }
@@ -1903,6 +2101,7 @@
       .foot-links,
       .foot-pills,
       .topnav,
+      .status,
       .exp-no,
       .sec-title,
       .project-no,
@@ -1913,7 +2112,7 @@
 
       /* ----- Experience: a numbered row per position, a line under each (as a list of services) ----- */
       .stack .exp-view {
-        padding: 48px 0 0;
+        padding: 40px 0 0;
       }
 
       .stack .exp-list {
@@ -1923,15 +2122,15 @@
 
       .stack .exp-list li {
         display: grid;
-        grid-template-columns: clamp(84px, 15vw, 220px) minmax(0, 1fr);
+        grid-template-columns: clamp(72px, 12vw, 168px) minmax(0, 1fr);
         column-gap: clamp(20px, 4vw, 56px);
         align-items: start;
-        padding: clamp(32px, 4.5vw, 64px) 0;
+        padding: clamp(26px, 3.6vw, 52px) 0;
         border-bottom: 1px solid var(--p-line);
       }
 
       .stack .exp-list li:first-child {
-        padding-top: clamp(8px, 2vw, 24px);
+        padding-top: clamp(6px, 1.6vw, 20px);
       }
 
       .stack .exp-list li::before,
@@ -1942,7 +2141,7 @@
       .stack .exp-no {
         display: block;
         color: var(--p-ink);
-        font-size: clamp(3.25rem, 9vw, 128px);
+        font-size: clamp(3rem, 3.6vw + 26px, 78px);
         font-weight: 800;
         line-height: 0.8;
         letter-spacing: -0.05em;
@@ -1950,7 +2149,7 @@
       }
 
       .stack .exp-title {
-        font-size: clamp(1.25rem, 2.4vw, 32px);
+        font-size: clamp(1.25rem, 1.2vw + 12px, 30px);
         font-weight: 700;
         line-height: 1.1;
         letter-spacing: -0.01em;
@@ -1958,16 +2157,17 @@
       }
 
       .stack .exp-years {
-        margin-top: 10px;
+        margin-top: 8px;
         font-size: 15px;
       }
 
       .stack .exp-did {
         max-width: 60ch;
-        margin-top: 16px;
+        margin-top: 14px;
         font-family: var(--font-body);
         font-size: clamp(16px, 1.3vw, 18px);
-        line-height: 1.65;
+        line-height: 1.6;
+        text-wrap: pretty;
       }
 
       /* ----- The sticky bar: the sections across the middle, the one being read marked ----- */
@@ -2054,7 +2254,7 @@
       .stack .row-2 {
         display: flex;
         flex-direction: column;
-        gap: 48px;
+        gap: 40px;
         order: 4;
       }
 
@@ -2063,7 +2263,10 @@
       }
 
       .stack .off-text {
-        top: 32px;
+        top: 30px;
+        font-size: 26px;
+        line-height: 29px;
+        word-spacing: 0.06em;
       }
 
       /* (a range, not max-width: see the Work cards' narrow rules) */
@@ -2106,10 +2309,10 @@
         -webkit-background-clip: text;
         background-clip: text;
         color: transparent;
-        font-size: clamp(2.75rem, 10vw, 140px);
+        font-size: clamp(2.75rem, 5vw + 24px, 96px);
         font-weight: 800;
         line-height: 0.92;
-        letter-spacing: -0.035em;
+        letter-spacing: -0.04em;
         text-align: center;
         text-transform: uppercase;
       }
@@ -2124,7 +2327,7 @@
       .stack .work {
         display: grid;
         gap: 24px;
-        padding: 48px 0 0;
+        padding: 40px 0 0;
       }
 
       .stack .project + .project::before {
@@ -2164,7 +2367,7 @@
         grid-area: no;
         align-self: center;
         color: var(--p-ink);
-        font-size: clamp(3rem, 8vw, 112px);
+        font-size: clamp(3rem, 3.6vw + 26px, 78px);
         font-weight: 800;
         line-height: 0.85;
         letter-spacing: -0.05em;
@@ -2173,16 +2376,29 @@
 
       .stack .project-title {
         grid-area: title;
+        font-size: clamp(24px, 1.25vw + 12px, 30px);
+        line-height: 1.2;
+        letter-spacing: -0.02em;
+        text-wrap: balance;
       }
 
       .stack .project-line {
         grid-area: line;
-        margin-top: 6px;
+        margin-top: 8px;
+        font-size: 16px;
+        line-height: 1.55;
+        text-wrap: pretty;
       }
 
       .stack .tags {
         grid-area: tags;
-        margin-top: 14px;
+        margin-top: 16px;
+      }
+
+      @media (min-width: 1000px) {
+        .stack .project-line {
+          font-size: 17px;
+        }
       }
 
       /* No walkthrough link here: the card plays it already */
@@ -2226,16 +2442,30 @@
         border-radius: 28px;
       }
 
-      /* Room enough: each card sticks under the one before, a little lower, and the next slides up over it */
-      @media (min-width: 821px) and (min-height: 760px) {
-        .stack .project {
-          position: sticky;
-          top: calc(112px + var(--i, 0) * 28px);
-        }
+      /* Room enough (the script checks every card fits on the screen below where it sticks: see STACK_CARDS):
+         each card sticks under the one before, a little lower, and the next slides up over it */
+      .stack .work {
+        --stack-top: 112px; /* where the first card sticks */
+        --stack-step: 28px; /* each card after it, this much lower */
+        --stack-run: 36vh; /* the scroll a card stays put for before the next covers it */
+      }
 
-        .stack .project:not(:last-child) {
-          margin-bottom: 36vh;
+      /* a phone: just under the bar, closer together, a shorter run */
+      @media (width <= 820px) {
+        .stack .work {
+          --stack-top: calc(var(--nav-h) + 12px);
+          --stack-step: 12px;
+          --stack-run: 20vh;
         }
+      }
+
+      .stack .work.stacking .project {
+        position: sticky;
+        top: calc(var(--stack-top) + var(--i, 0) * var(--stack-step));
+      }
+
+      .stack .work.stacking .project:not(:last-child) {
+        margin-bottom: var(--stack-run);
       }
 
       /* Narrow: one column, the walkthrough under the words, the extra screens left out.
@@ -2336,7 +2566,7 @@
       .stack .lab-rows {
         display: grid;
         gap: 12px;
-        margin: 48px calc(50% - 50vw) 0;
+        margin: 40px calc(50% - 50vw) 0;
         overflow-x: clip; /* window-wide, and nothing past it: the column can't be scrolled sideways */
       }
 
@@ -2390,7 +2620,7 @@
         overflow: hidden;
         border-radius: 999px;
         background: rgb(12 12 12 / 78%);
-        font-size: 13px;
+        font-size: 16px;
         font-weight: 600;
         white-space: nowrap;
         text-overflow: ellipsis;
@@ -2448,7 +2678,7 @@
         align-items: start;
         gap: 0 48px;
         margin-inline: calc(50% - 50vw);
-        padding: clamp(72px, 10vw, 140px) var(--foot-edge) var(--foot-floor);
+        padding: clamp(56px, 8vw, 112px) var(--foot-edge) var(--foot-floor);
         border-top: 0;
       }
 
@@ -2457,9 +2687,9 @@
       .stack .foot-title {
         grid-area: title;
         max-width: 11em;
-        font-size: clamp(2.5rem, min(5.6vw, 9svh), 80px);
+        font-size: clamp(2.5rem, min(5vw, 8.4svh), 72px);
         font-weight: 500;
-        line-height: 1;
+        line-height: 1.02;
         letter-spacing: -0.04em;
       }
 
@@ -2557,7 +2787,7 @@
       .stack .foot-links a {
         background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
         color: var(--p-ink);
-        font-size: clamp(1.25rem, 1.8vw, 26px);
+        font-size: clamp(1.25rem, 1.6vw, 24px);
         font-weight: 500;
         letter-spacing: -0.02em;
         text-decoration: none;
@@ -2727,8 +2957,13 @@
 
         <header class="intro">
           <img class="avatar rise" src="/intro/portrait.jpg" alt="Sagnik Das" width="145" height="145" />
+          <!-- Available for work, and where (the column only) -->
+          <p class="status rise">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-what">Available for full-time roles</span><span class="status-sep" aria-hidden="true">·</span><span class="status-where">Kolkata, India</span>
+          </p>
           <h1 class="headline rise">
-            Hi, I’m Sagnik Das — a Design Engineer.
+            Hi, I’m <span class="nobreak">Sagnik Das</span> — a <span class="role nobreak">Design Engineer</span>.
           </h1>
           <p class="bio rise">
             I’ve spent <strong>4+ years</strong> building <strong>B2B tools</strong>, from HRMS and digital signature platforms to
@@ -2788,7 +3023,7 @@
                   <div class="project-body">
                     <span class="project-no" aria-hidden="true">01</span>
                     <h3 class="project-title">Customer Support Portal</h3>
-                    <p class="project-line">Developers can see which tickets are closest to missing their deadlines.</p>
+                    <p class="project-line">Helping developers identify at-risk tickets and prioritise them before SLA deadlines.</p>
                     <ul class="tags" aria-label="Status and role">
                       <li>Shipped</li>
                       <li>Design &amp; development</li>
@@ -2811,7 +3046,7 @@
                   <div class="project-body">
                     <span class="project-no" aria-hidden="true">02</span>
                     <h3 class="project-title">Recruitment &amp; Onboarding</h3>
-                    <p class="project-line">HR can check the evidence behind AI suggestions and make the final call.</p>
+                    <p class="project-line">Bringing hiring and onboarding into one workflow, with AI-assisted screening and human-led decisions.</p>
                     <ul class="tags" aria-label="Status and role">
                       <li>Prototype</li>
                       <li>Design &amp; frontend</li>
@@ -2888,8 +3123,8 @@
                 5 to 9
               </span>
               <p class="off-text">
-                When I’m not designing or coding, I’m probably <strong>trying a new recipe</strong>, getting lost in a
-                <strong>painting</strong>, watching <strong>cricket</strong>, or going down an <strong>anime</strong> rabbit hole.
+                Outside design and code, you’ll find me <strong>experimenting in the kitchen</strong>, <strong>sketching</strong>
+                something, following <strong>cricket</strong> or getting lost in another <strong>anime</strong> series.
               </p>
               <div class="board"></div>
               <button type="button" class="sticker" aria-expanded="false" aria-controls="gallery">
@@ -2921,7 +3156,7 @@
               <span class="chip">
                 <svg viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z" /><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z" /></svg>
                 Design Lab
-                <span class="chip-note">Made with AI</span>
+                <span class="chip-note">AI-assisted experiments</span>
               </span>
               <button type="button" class="gallery-close" aria-label="Close all projects">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" /></svg>
@@ -2934,7 +3169,7 @@
         <!-- The footer (phones: the column that scrolls): the line for anyone hiring, from the earlier version, and a way back up -->
         <footer class="foot" id="contact" aria-labelledby="foot-title">
           <h2 class="foot-title" id="foot-title">Looking for a designer <span>who can ship?</span></h2>
-          <p class="foot-text">I’m open to full-time Design Engineer and Product Design roles.</p>
+          <p class="foot-text">I’m open to full-time Design Engineer and Product Design roles. Let’s talk.</p>
           <div class="foot-end">
             <a class="foot-btn foot-hi" href="mailto:dassagnikdas1999@gmail.com">Say hi <svg class="foot-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" /><path d="m13 6 6 6-6 6" /></svg></a>
             <a class="foot-btn foot-hi foot-cv" href="/Sagnik_das_Design_engineer.pdf" target="_blank" rel="noopener" aria-label="Résumé (PDF, opens in a new tab)">Résumé <svg class="foot-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7" /><path d="M8 7h9v9" /></svg></a>
@@ -3263,7 +3498,8 @@
 
         /* ================= Screen 2: the profile ================= */
 
-        const RISE = { distance: 14, duration: 700, stagger: 80 };
+        const RISE = { distance: 14, duration: 700, stagger: 80, hero: { distance: 10, duration: 600, stagger: 70 } };
+        const HERO_STEPS = [".status", ".headline", ".bio", ".pills"]; // the column's hero rises in this order, each part at once
 
         const profile = $(".profile");
         const stage = $(".stage", profile);
@@ -3298,22 +3534,22 @@
           [
             "Software Engineer, Level 2",
             "Keross R&D · Apr 2025 – Oct 2026",
-            "Digital signature flows, tender management and HRMS portals in Next.js, React and TypeScript, with UI decisions made in code.",
+            "Designed and developed digital signature flows, tender management workflows and HRMS portals using Next.js, React and TypeScript.",
           ],
           [
             "Software Engineer, Level 1",
             "Keross R&D · Nov 2022 – Apr 2025",
-            "Reusable UI components for customer support tools and dashboards, built with teammates for production.",
+            "Built reusable UI components, customer support tools and enterprise dashboards in collaboration with the engineering team.",
           ],
           [
             "Software Engineer Intern",
             "Keross R&D · Mar 2022 – Nov 2022",
-            "Internal tools in HTML, CSS and JavaScript, under senior engineer guidance.",
+            "Developed internal tools using HTML, CSS and JavaScript under the guidance of senior engineers.",
           ],
         ];
 
         /*
-          Design Lab: side projects made with AI. [title, preview in public/playground, link, tags]
+          Design Lab: AI-assisted experiments. [title, preview in public/playground, link, tags]
           The three strongest lead: the 3D library, the weather with sound, the scroll story.
         */
         const artifact = (id) => `https://claude.ai/artifact/${id}`;
@@ -3321,13 +3557,13 @@
           ["Aurel", "aurel", artifact("9ockijuKJziKdz9VviHCTQ"), ["3D library", "Three.js"]],
           ["ATMOS", "atmos", artifact("AARWQh3fUPpsKvk1diDEue"), ["Weather", "Sound design"]],
           ["ARES-01 — Mars Exploration Mission", "ares-01", "https://ares-01.vercel.app/", ["Scroll storytelling", "Motion"]],
-          ["Trip Architect", "trip-architect", artifact("C6HvGEXeqY88yJ7G9acT8B"), ["AI Travel Agent", "Trip Planning"]],
-          ["NOVA — Your portfolio, explained", "nova", artifact("CgvRsFLDahnLBdgHqQB1pM"), ["Dashboard", "AI Companion"]],
-          ["Liquid Glass Player", "liquid-glass-player", artifact("YL77bRnj2mEcmfcCDbQGQ6"), ["Music Player", "Mobile UI"]],
+          ["Trip Architect", "trip-architect", artifact("C6HvGEXeqY88yJ7G9acT8B"), ["AI travel agent", "Trip planning"]],
+          ["NOVA — Your portfolio, explained", "nova", artifact("CgvRsFLDahnLBdgHqQB1pM"), ["Dashboard", "AI companion"]],
+          ["Liquid Glass Player", "liquid-glass-player", artifact("YL77bRnj2mEcmfcCDbQGQ6"), ["Music player", "Mobile UI"]],
           ["AI Presence — Chaos → Formation → Clarity", "ai-presence", `${artifact("BEViEm4wJivNwFQMt96q3T")}#play-15dd8cd198dd`, ["Motion", "Prototype"]],
-          ["404 · The Little Companion", "little-companion", artifact("1qsoNENR3RCYznz3JJcY75"), ["404 Page", "Illustration"]],
+          ["404 · The Little Companion", "little-companion", artifact("1qsoNENR3RCYznz3JJcY75"), ["404 page", "Illustration"]],
           ["CALC-ADE", "calc-ade", "https://calc-ade.vercel.app/", ["Game", "8-bit", "Maths"]],
-          ["Into the unknown", "into-the-unknown", artifact("43Y3bWBSnbAn2aF9iPNBWb"), ["Cinematic intro", "Scroll-driven"]],
+          ["Into the Unknown", "into-the-unknown", artifact("43Y3bWBSnbAn2aF9iPNBWb"), ["Cinematic intro", "Scroll-driven"]],
           ["The Awakening", "the-awakening", "https://nightline-mu.vercel.app/", ["Interactive 3D", "Scroll story"]],
         ];
 
@@ -3397,7 +3633,7 @@
           back a touch as the next slides up over it. All of it follows the scroll; reduced motion holds it still.
         */
         const LAB_ROWS = { rate: 0.3, lead: 200, edge: 24 }; // px moved per px scrolled; px they start off; px a focused tile keeps from the edge
-        const STACK_CARDS = { shrink: 0.03 }; // the scale a card gives up for each card stacked over it
+        const STACK_CARDS = { shrink: 0.03, room: 12 }; // the scale a card gives up for each card stacked over it; px kept clear under a stuck card
         if (stack) {
           const rowsBox = $(".lab-rows", profile);
           const rows = $$(".lab-row", rowsBox);
@@ -3462,7 +3698,20 @@
 
           const work = $(".work", profile);
           const cards = $$(".project", profile);
-          const sticky = matchMedia("(min-width: 821px) and (min-height: 760px)"); // as the CSS: where the cards stick
+          /* The cards stack only where each one fits whole on the screen below where it sticks (a taller one would hide
+             its own walkthrough). Measured against the small viewport, so a phone's address bar coming and going changes nothing. */
+          const screenBox = document.createElement("div");
+          screenBox.style.cssText = "position: fixed; top: 0; height: 100svh; width: 0; visibility: hidden; pointer-events: none";
+          profile.append(screenBox);
+          let stackingFor = "";
+          const checkStacking = () => {
+            const size = `${innerWidth}x${screenBox.offsetHeight}x${cards.map((c) => c.offsetHeight).join()}`;
+            if (size === stackingFor) return;
+            stackingFor = size;
+            work.classList.add("stacking"); // on, to read where each card sticks
+            const fits = cards.every((card) => parseFloat(getComputedStyle(card).top) + card.offsetHeight + STACK_CARDS.room <= screenBox.offsetHeight);
+            work.classList.toggle("stacking", fits);
+          };
           const mod = (a, n) => ((a % n) + n) % n;
           const nudge = rows.map(() => 0); // px a row stands off from where the scroll alone would put it
           const held = rows.map(() => null); // while a row holds focus it stays put, here
@@ -3470,6 +3719,7 @@
 
           function follow() {
             queued = false;
+            checkStacking(); // with or without motion: sticking is no animation
             const vh = innerHeight;
             if (!calm) {
               const offset = (vh - rowsBox.getBoundingClientRect().top) * LAB_ROWS.rate - LAB_ROWS.lead;
@@ -3485,10 +3735,11 @@
                 row.style.transform = `translate3d(${x.toFixed(1)}px, 0, 0)`;
               });
 
+              const stacking = work.classList.contains("stacking");
               const box = work.getBoundingClientRect();
               const p = clamp(-box.top / Math.max(1, box.height - vh));
               cards.forEach((card, i) => {
-                const k = sticky.matches ? clamp((p - i / cards.length) / (1 - i / cards.length)) : 0;
+                const k = stacking ? clamp((p - i / cards.length) / (1 - i / cards.length)) : 0;
                 card.style.scale = (1 - (cards.length - 1 - i) * STACK_CARDS.shrink * k).toFixed(4);
               });
             }
@@ -3501,6 +3752,7 @@
           };
           profile.addEventListener("scroll", queue, { passive: true });
           new ResizeObserver(queue).observe($(".grid", profile)); // also when the page first shows, and as it settles
+          addEventListener("resize", queue); // a window only made taller or shorter: the cards may now fit, or not
 
           /* Keyboard: the rows clip at the window's edges, so a tile that takes focus moves its row until it's in full view */
           if (!calm)
@@ -4067,12 +4319,16 @@
         }
         new ResizeObserver(fit).observe(grid); // the Work rows settle as the fonts and words do
 
+        const riseStep = new WeakMap(); // each rising block's place in the hero's order (-1: not the hero's)
         function render(t) {
-          /* Entrance: each block rises 14px and fades in, 80ms apart. */
+          /* Entrance: each block rises 14px and fades in, 80ms apart; in the column, the hero's parts 10px, 70ms apart */
           rises.forEach((el, i) => {
-            const p = settled ? 1 : easeOut(clamp((t - i * RISE.stagger) / RISE.duration));
+            if (!riseStep.has(el)) riseStep.set(el, stack ? HERO_STEPS.findIndex((part) => el.closest(part)) : -1);
+            const step = riseStep.get(el);
+            const { distance, duration, stagger } = step < 0 ? RISE : RISE.hero;
+            const p = settled ? 1 : easeOut(clamp((t - (step < 0 ? i : step) * stagger) / duration));
             el.style.opacity = p;
-            el.style.translate = `0 ${(RISE.distance * (1 - p)).toFixed(2)}px`;
+            el.style.translate = `0 ${(distance * (1 - p)).toFixed(2)}px`;
           });
 
           /* Design Lab */

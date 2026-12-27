@@ -18,7 +18,7 @@ export const socials = [
     label: "Phone",
     numbers: contact.phones.map((number) => ({ text: `${number.slice(0, 5)} ${number.slice(5)}`, href: `tel:+91${number}` })),
   },
-  { icon: "resume", label: "Resume", note: "PDF", href: contact.resume, external: true },
+  { icon: "resume", label: "Résumé", note: "PDF", href: contact.resume, external: true },
 ];
 
 // The projects shown in the Work section. `slug` is the case study address (#/case-study/<slug>).
@@ -73,7 +73,7 @@ export const experience = [
 // public/personal/<hobby>/thumbs/<n>.jpg. x and y are the position of a photo's top-left corner in %
 // of the board, w its width in %, rot its tilt in degrees; `round` makes it a circle.
 export const personal = {
- lead: "When I’m not designing or coding, I’m probably trying a new recipe, getting lost in a painting, watching cricket, or going down an anime rabbit hole.",
+ lead: "Outside design and code, you’ll find me experimenting in the kitchen, sketching something, following cricket or getting lost in another anime series.",
 sub: "There’s usually music playing somewhere, a half-finished travel plan in my notes, and a new idea I’m probably overthinking.",
   photos: [
     { hobby: "Travel", n: 1, x: 2, y: 5, w: 17, rot: -5 },

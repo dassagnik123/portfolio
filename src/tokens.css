@@ -57,6 +57,12 @@
   --t-fill: 0.9s;
   --ease-fill: cubic-bezier(0.45, 0, 0.25, 1);
   --p-on-orange: #ffffff;
+  /* The hero's buttons answer quicker: their fill, colour and lift */
+  --t-quick: 0.22s;
+
+  /* Available for work: a calm green, and the slow breath of its dot */
+  --p-live: #5ccf8a;
+  --t-breathe: 2.8s;
 
   /* The big section headings of the dark column (the home page): grey into pale steel, top to bottom */
   --p-title-from: #646973;

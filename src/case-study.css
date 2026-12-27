@@ -242,9 +242,9 @@ section {
 }
 
 figcaption {
-  margin-top: 10px;
+  margin-top: 12px;
   color: var(--p-ink-2);
-  font-size: 13.5px;
+  font-size: 14px;
   line-height: 1.5;
 }
 
@@ -259,7 +259,7 @@ figcaption {
 
 .overview dt {
   color: var(--p-ink-2);
-  font-size: 12.5px;
+  font-size: 14px;
   font-weight: 500;
 }
 
@@ -310,15 +310,16 @@ h2 {
 }
 
 .q {
-  margin: 28px 0 0;
-  font-size: 17px;
+  margin: 32px 0 0;
+  font-size: 19px;
   font-weight: 600;
-  line-height: 1.45;
+  line-height: 1.4;
+  letter-spacing: -0.01em;
 }
 
 .a {
   max-width: 64ch;
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   font-size: 17px;
   line-height: 1.65;
   text-wrap: pretty;
@@ -332,7 +333,7 @@ figure + .a,
 }
 
 .a + .a {
-  margin-top: 14px;
+  margin-top: 16px;
 }
 
 .a strong {
@@ -430,7 +431,10 @@ figure + .a,
     font-size: 23px;
   }
 
-  .q,
+  .q {
+    font-size: 17px;
+  }
+
   .a {
     font-size: 16px;
   }

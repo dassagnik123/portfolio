@@ -60,7 +60,7 @@ export const recruitmentCaseStudy = {
       ],
     },
     {
-      heading: "Process",
+      heading: "The process",
       blocks: [
         {
           type: "a",
@@ -79,7 +79,7 @@ export const recruitmentCaseStudy = {
           type: "image",
           src: "/case-studies/rec-dashboard.png",
           alt: "The HR dashboard showing open jobs, applications, decisions pending and what needs action",
-          caption: "HR dashboard — where every candidate is, and what needs action next.",
+          caption: "HR dashboard: where every candidate is, and what needs action next.",
         },
         {
           type: "a",
@@ -89,13 +89,13 @@ export const recruitmentCaseStudy = {
           type: "image",
           src: "/case-studies/rec-application.png",
           alt: "A candidate's application page with the interview details, what they submitted and a progress timeline",
-          caption: "Candidate portal — the application timeline and what was sent. Internal notes stay private.",
+          caption: "Candidate portal: the application timeline and what was sent. Internal notes stay private.",
         },
         {
           type: "image",
           src: "/case-studies/rec-onboarding.png",
           alt: "An onboarding page with a six-step progress bar, a task list with due dates and statuses, and the joining documents",
-          caption: "Onboarding — from offer to first day in the same place, each step with a due date and a status.",
+          caption: "Onboarding: from offer to first day in the same place, each step with a due date and a status.",
         },
       ],
     },
@@ -110,19 +110,19 @@ export const recruitmentCaseStudy = {
           type: "image",
           src: "/case-studies/rec-criteria.png",
           alt: "The job setup screen for Senior Product Designer, listing eight points to look for and the interview rounds",
-          caption: "Criteria setup — one setup per role and level. Each point says where it’s checked.",
+          caption: "Criteria setup: one setup per role and level. Each point says where it’s checked.",
         },
         {
           type: "image",
           src: "/case-studies/rec-criteria-empty.png",
           alt: "The criteria step of a job configuration with no criteria yet, offering Add manually or Generate criteria with AI",
-          caption: "Starting empty — HR can add criteria manually or ask AI to draft them.",
+          caption: "Starting empty: HR can add criteria manually or ask AI to draft them.",
         },
         {
           type: "image",
           src: "/case-studies/rec-criteria-ai.png",
           alt: "Nine criteria drafted by AI, each tagged AI draft, Required or Preferred and a stage, with a banner asking HR to review each one before saving",
-          caption: "AI drafts — nothing is saved until HR reviews, edits and approves each criterion.",
+          caption: "AI drafts: nothing is saved until HR reviews, edits and approves each criterion.",
         },
         {
           type: "a",
@@ -132,7 +132,7 @@ export const recruitmentCaseStudy = {
           type: "image",
           src: "/case-studies/rec-evidence.png",
           alt: "A candidate's résumé check showing each point as Found, Partial or Unknown with quotes, and a match score of 92 out of 100",
-          caption: "Résumé evidence — each point shows a quote from the résumé. Missing information is Unknown, never a fail.",
+          caption: "Résumé evidence: each point shows a quote from the résumé. Missing information is Unknown, never a fail.",
         },
         {
           type: "a",
@@ -142,7 +142,7 @@ export const recruitmentCaseStudy = {
           type: "image",
           src: "/case-studies/rec-decision.png",
           alt: "A candidate record showing three interviewers' scores side by side, their written feedback and a final decision panel",
-          caption: "Independent scorecards — then one decision, with a reason.",
+          caption: "Independent scorecards, then one decision, with a reason.",
         },
       ],
     },
@@ -151,11 +151,11 @@ export const recruitmentCaseStudy = {
       blocks: [
         {
           type: "a",
-          text: "The project lasted about two months, with roughly five days for design and AI-assisted testing. I focused on the decisions that needed the most care.",
+          text: "The project lasted about two months, with **roughly five days** for design and AI-assisted testing. I focused on the decisions that needed the most care.",
         },
         {
           type: "a",
-          text: "HR can apply a shared reason to several screening decisions. Interviews and offers remain individual decisions. Once a job is published, its requirements are locked so candidates are assessed against the role they applied for.",
+          text: "HR can apply a shared reason to several screening decisions. Interviews and offers remain individual decisions. Once a job is published, its requirements are **locked** so candidates are assessed against the role they applied for.",
         },
       ],
     },
