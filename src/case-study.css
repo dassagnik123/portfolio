@@ -228,7 +228,8 @@ section {
   }
 
   /* The wide pictures widen to the right only, leaving the left margin to the list. */
-  .sheet section > figure {
+  .sheet section > figure,
+  .sheet > figure:not(.demo) {
     grid-column: 2 / -1;
     justify-self: start;
     width: min(1000px, 100% - 48px);

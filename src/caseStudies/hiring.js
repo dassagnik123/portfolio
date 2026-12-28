@@ -10,6 +10,12 @@ export const recruitmentCaseStudy = {
     "HR tracked candidates across spreadsheets, emails and documents. I designed and built a working prototype connecting HR, interviewers and candidates. AI can draft criteria and surface résumé evidence. People review that evidence and decide who moves forward.",
   // Under the walkthrough: where to start in the prototype
   demoCaption: "Open Applicants and review the evidence for one candidate.",
+  // The story in six panels, under the overview. The alt text reads out each panel's caption.
+  comic: {
+    src: "/case-studies/rec-story.webp",
+    alt: "A six-panel comic of the recruitment and onboarding story. 1: Applications got lost in email and spreadsheets. 2: Three portals now share one candidate record. 3: AI highlights evidence and flags missing details. 4: A gap in the résumé becomes an interview question. 5: HR makes the decision and records why. 6: The new hire sees each step up to day one.",
+    caption: "The story in six panels.",
+  },
   overview: [
     { label: "Company", text: "Keross R&D" },
     { label: "Product", text: "Recruitment and onboarding" },

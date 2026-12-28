@@ -7,6 +7,12 @@ export const ticketDashboardCaseStudy = {
   tags: ["Shipped", "Design & development"],
   story:
     "Developers handled customer tickets alongside their regular work. I first added a column showing how close each ticket was to its service-level agreement (SLA) deadline. They still had to hunt for urgent tickets. In two weeks, I designed and built a dashboard that put those tickets in front of them at login.",
+  // The story in six panels, under the overview. The alt text reads out each panel's caption.
+  comic: {
+    src: "/case-studies/cs-story.webp",
+    alt: "A six-panel comic of a developer using the support portal. 1: I opened tickets one by one to check deadlines. 2: SLA flags made urgent tickets easier to spot. 3: But every shift, I had to reset the filters. 4: Now I see my five most urgent tickets at login. 5: Unclaimed tickets have their own list. 6: I can update several tickets in one go.",
+    caption: "The story in six panels.",
+  },
   overview: [
     { label: "Company", text: "Keross R&D" },
     { label: "Platform", text: "Internal B2B web application" },

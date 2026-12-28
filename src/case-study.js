@@ -208,6 +208,7 @@ if (!study) {
         el("div", {}, [el("dt", { textContent: label }), el("dd", {}, [href ? link(href, text) : text])]),
       ),
     ),
+    study.comic && figure(study.comic),
     ...sections.map(({ heading, blocks, id }, i) =>
       el("section", { id }, [
         el("h2", { textContent: heading }),
