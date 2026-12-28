@@ -1,5 +1,6 @@
 /* The AI Playground page: every project from ./playground.js, each opening in a new tab. */
 import { playground } from "./playground.js";
+import "./analytics.js";
 
 /* Build an element. Text always goes in as text, never as HTML. */
 function el(tag, props = {}, children = []) {
