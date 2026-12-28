@@ -1,6 +1,7 @@
 /* A case study page, built from the data in ./caseStudies by the ?slug= in the address. */
 import { contact, projects } from "./data.js";
 import { caseStudies } from "./caseStudies/index.js";
+import "./analytics.js";
 
 const root = document.getElementById("case-study");
 const slug = new URLSearchParams(location.search).get("slug");
