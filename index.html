@@ -5115,9 +5115,9 @@
 
           function open() {
             if (expandBusy || opened) return;
+            build();
             expandBusy = true;
             opened = api;
-            build();
             panel.inert = false;
             panel.classList.add("open");
             trigger.setAttribute("aria-expanded", "true");
@@ -5181,7 +5181,8 @@
 
         function buildGallery() {
           if (galleryGrid.childElementCount) return;
-          galleryGrid.innerHTML = mixedPhotos()
+          const mixed = mixedPhotos();
+          galleryGrid.innerHTML = mixed
             .map(
               ({ label, src }, i) =>
                 `<li${CUTS[i % CUTS.length] ? ` class="tile-${CUTS[i % CUTS.length]}"` : ""} data-label="${label}"><img src="${src}" alt="${label}" decoding="async" /></li>`,
