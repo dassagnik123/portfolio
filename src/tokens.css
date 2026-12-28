@@ -111,6 +111,14 @@
   --p-dot: rgb(215 226 234 / 12%);
   --p-shadow: none;
   --p-shadow-up: 0 16px 40px rgb(0 0 0 / 50%);
+  --p-scroll-track: var(--p-night); /* scroll bars: on the page's black, an orange bar */
+  --p-scroll-thumb: var(--p-orange);
+}
+
+/* Every scroll bar on the dark pages (it's inherited, so the home page's inner scroller has it too) */
+:root.stack,
+:root.dark {
+  scrollbar-color: var(--p-scroll-thumb) var(--p-scroll-track);
 }
 
 /* A case study's paper is the dark page itself */
