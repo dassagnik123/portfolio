@@ -101,21 +101,15 @@ async function goTo(target, behavior) {
   target.scrollIntoView({ behavior });
   if (behavior === "smooth") addEventListener("scrollend", () => target.scrollIntoView({ behavior: "instant" }), { once: true });
   else {
-    // Pictures above that were still loading: once each arrives, line up again, unless the reader has moved on.
-    let at = scrollY;
-    above
-      .filter((img) => !img.complete)
-      .forEach((img) =>
-        img.addEventListener(
-          "load",
-          () => {
-            if (Math.abs(scrollY - at) > 2) return;
-            target.scrollIntoView({ behavior: "instant" });
-            at = scrollY;
-          },
-          { once: true },
-        ),
-      );
+    // Pictures above that were still loading: once each arrives (and once the page has loaded), line up again,
+    // until the reader scrolls, clicks or presses a key themselves.
+    let moved = false;
+    const own = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const stop = () => (moved = true);
+    own.forEach((type) => addEventListener(type, stop, { once: true, passive: true }));
+    const again = () => moved || target.scrollIntoView({ behavior: "instant" });
+    above.filter((img) => !img.complete).forEach((img) => img.addEventListener("load", again, { once: true }));
+    if (document.readyState !== "complete") addEventListener("load", again, { once: true });
   }
   // Reading (and tabbing) carries on from the section's heading, as it would after an ordinary link.
   const heading = target.querySelector("h2");
@@ -168,6 +162,8 @@ const BLOCKS = {
   },
   list: (b) => el("ul", { className: "list" }, b.items.map((item) => el("li", {}, inline(item)))),
   quote: (b) => el("blockquote", { className: "quote" }, [el("p", {}, inline(b.text))]),
+  // The problem in one sentence, on a card of its own
+  problem: (b) => el("p", { className: "problem" }, inline(b.text)),
   // Steps, along an orange line
   flow: (b) =>
     el(
@@ -207,7 +203,7 @@ function layout(blocks) {
   for (let i = 0; i < blocks.length; ) {
     const b = blocks[i];
     if (b.type !== "image") {
-      if (b.type === "list" || b.type === "flow") {
+      if (b.type === "list" || b.type === "flow" || b.type === "problem") {
         flush();
         out.push(BLOCKS[b.type](b));
       } else words.push(b);
@@ -286,6 +282,9 @@ if (!study) {
   );
 } else {
   document.title = `${study.title} — Sagnik Das`;
+  // Opened from a link to a section: the browser jumps there itself as the page fills in. Smooth scrolling would
+  // have it glide on past the jump made below, so it is off until the page has loaded.
+  if (location.hash && !traversed()) document.documentElement.style.scrollBehavior = "auto";
 
   const meta = [study.created && ["Created", study.created]].filter(Boolean);
   const number = projects.findIndex((p) => p.slug === slug) + 1; // its place in the Work list: 01, 02
@@ -339,6 +338,11 @@ if (!study) {
   /* Opened from a shared link to a section (not back or forward, where the reader's own place is put back) */
   const shared = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
   if (shared?.matches("section") && !traversed()) goTo(shared, "instant");
+  // The browser's own jump to the section ran without smooth scrolling (see above), so it couldn't
+  // glide on past the one above. Smooth scrolling comes back once the page has loaded.
+  const smooth = () => (document.documentElement.style.scrollBehavior = "");
+  if (document.readyState === "complete") smooth();
+  else addEventListener("load", smooth, { once: true });
 }
 
 /* ---------- The morph from and back to the home page ---------- */
