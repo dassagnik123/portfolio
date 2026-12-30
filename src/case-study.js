@@ -291,7 +291,8 @@ if (!study) {
   const number = projects.findIndex((p) => p.slug === slug) + 1; // its place in the Work list: 01, 02
   const pills = [...(study.tags || []), study.duration].filter(Boolean);
   const shades = ["orange", "white", "grey"];
-  const sections = (study.sections || []).map((s) => ({ ...s, id: anchor(s.heading) }));
+  // A section renamed after its address was shared keeps that address: anchor overrides the one made from its heading.
+  const sections = (study.sections || []).map((s) => ({ ...s, id: s.anchor || anchor(s.heading) }));
   const lead =
     project && (project.video ? demo(project, study.demoCaption) : figure({ src: project.image, alt: project.imageAlt }));
 

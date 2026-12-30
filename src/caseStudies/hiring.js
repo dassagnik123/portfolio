@@ -1,210 +1,229 @@
 // Case study 02: Keross, a recruitment and onboarding product, still a prototype. Same shape as customerSupport.js.
-// Blocks: q, a, list, quote, image, flow. **bold** is supported in a, list and quote. heading: the slide's label; title: its headline.
+// Blocks: q, a, list, quote, image, flow. **bold** is supported in a, list and quote. heading: the slide's label;
+// title: its headline; anchor: the section's address, when it must stay as it was after a rename.
 export const recruitmentCaseStudy = {
-  title: "Designing a hiring workflow where people make the final call",
+  title: "Helping hiring teams check the evidence behind an AI score",
   duration: "2 months",
   tags: ["Working prototype", "Design & frontend"],
   // Beside the duration, under the title: the prototype, which runs on demo data
   live: { text: "Try live prototype ↗", href: "https://recruitment-onboarding-alpha.vercel.app/hr" },
   story:
-    "HR tracked candidates across spreadsheets, emails and documents. I designed and built a working prototype connecting HR, interviewers and candidates. AI can draft criteria and surface résumé evidence. People review that evidence and decide who moves forward.",
+    "HR tracked applications across spreadsheets, email and documents. I designed and built a prototype that connects HR, interviewers and candidates through one shared record. AI helps reviewers find evidence in a résumé. People decide who moves forward and record why.",
   // Under the walkthrough: where to start in the prototype
-  demoCaption: "Open Applicants and review the evidence for one candidate.",
+  demoCaption:
+    "In the prototype, open Applicants and select a candidate. Compare the match score with the evidence behind it.",
   overview: [
     { label: "Company", text: "Keross R&D" },
     { label: "Product", text: "Recruitment and onboarding" },
-    { label: "Platform", text: "Three web portals: HR, interviewers and candidates" },
+    { label: "Platform", text: "Three web portals for HR, interviewers and candidates" },
     { label: "Role", text: "UI design and frontend development" },
     { label: "Tools", text: "Figma and shadcn/ui" },
-    { label: "Status", text: "Prototype under development" },
+    { label: "Status", text: "Working prototype under development" },
   ],
   sections: [
     {
       heading: "The problem",
-      title: "Every candidate’s progress had to be pieced together",
+      title: "Where does this application stand?",
       blocks: [
         {
           type: "a",
-          text: "HR had to piece together each candidate’s progress. Interviewers lacked a shared way to assess applicants, and candidates had little visibility into what happened next. Introducing AI raised another question. How could a reviewer verify a recommendation?",
+          text: "HR had to piece together a candidate’s progress from a spreadsheet, an email thread and interview notes. Interviewers lacked a shared set of criteria. Candidates were left waiting for updates about the next step.",
+        },
+        {
+          type: "a",
+          text: "An AI match score alone couldn’t show HR what the system had found in a résumé. If a résumé left out a skill, how would a reviewer know whether to ask about it?",
         },
         // The story in six panels. The alt text reads out each panel's caption.
         {
           type: "image",
           src: "/case-studies/rec-story.webp",
           alt: "A six-panel comic of the recruitment and onboarding story. 1: Applications got lost in email and spreadsheets. 2: Three portals now share one candidate record. 3: AI highlights evidence and flags missing details. 4: A gap in the résumé becomes an interview question. 5: HR makes the decision and records why. 6: The new hire sees each step up to day one.",
-          caption: "The story in six panels.",
+          caption: "Follow one application from scattered records to an interview question, a decision and the first day.",
           wide: true, // the full width of the slide, so the panels' words can be read
         },
       ],
     },
     {
       heading: "The goal",
-      title: "One clear view for HR, interviewers and candidates",
+      title: "One record, a different view for each person",
       blocks: [
         {
           type: "a",
-          text: "Give HR a clear view of the pipeline, help interviewers evaluate candidates independently and let candidates follow their application from submission through onboarding.",
+          text: "HR needed to see who was waiting for a decision. Interviewers needed to assess candidates independently. Candidates needed a clear next step, from application to onboarding, while internal notes stayed private.",
         },
       ],
     },
     {
       heading: "Research",
-      title: "Learning from HR, interviewers and other hiring products",
+      title: "Who actually did the recruiting?",
       blocks: [
         {
           type: "a",
-          text: "I spoke with HR and a recruiter, reviewed what interviewers received and how they shared feedback, and looked at how other hiring products handled evaluation and AI assistance.",
+          text: "I spoke with HR and a recruiter about how the team hired people. I reviewed what interviewers received before a round and how they shared feedback afterwards. I also compared how other hiring products presented AI recommendations.",
         },
       ],
     },
     {
       heading: "Key insights",
-      title: "Three findings that shaped the product",
+      title: "Three findings shaped the workflow",
       blocks: [
         {
           type: "list",
           items: [
-            "HR already handled recruiting in this team. I removed a separate recruiter portal and its extra hand-offs.",
-            "A résumé can leave a skill unmentioned. Reviewers needed a way to distinguish missing evidence from a failed requirement.",
-            "Interviewers needed to record their own assessment before seeing colleagues’ feedback.",
+            "HR already handled recruiting. A separate recruiter portal would add a hand-off between tasks the same person performed.",
+            "A missing detail on a résumé could mean the candidate simply hadn’t mentioned it. Reviewers needed to see where the evidence ended.",
+            "Seeing a colleague’s assessment too early could influence an interviewer’s judgement. Each person needed space to score their own round first.",
           ],
         },
       ],
     },
     {
       heading: "The process",
-      title: "From the hiring journey to a working prototype",
+      title: "How four planned portals became three",
       blocks: [
         {
           type: "a",
-          text: "I mapped the hiring journey with HR and interviewers, refined the product requirements and used AI to speed up early design drafts. I reviewed the Figma screens with stakeholders, revised the flows and continued testing in the working prototype.",
+          text: "I initially gave recruiters a separate workspace. Mapping the hiring journey with HR and interviewers showed me that HR already owned those tasks. I moved them into the HR portal, removing a hand-off and an entire set of screens.",
         },
         {
           type: "flow",
           steps: [
-            { title: "Map the journey", text: "With HR and interviewers." },
-            { title: "Refine requirements", text: "AI sped up the early drafts." },
-            { title: "Review in Figma", text: "With stakeholders, then revise the flows." },
-            { title: "Test the prototype", text: "In the working interface." },
+            { title: "Map the journey", text: "Trace the steps from creating a job to the new hire’s first day." },
+            { title: "Refine requirements", text: "Agree on who owns each step and what they need to see." },
+            { title: "Review in Figma", text: "Walk through the screens with stakeholders and revise the flow." },
+            { title: "Test the prototype", text: "Check navigation and spacing in the working interface." },
           ],
         },
       ],
     },
     {
       heading: "The design",
-      title: "Three portals, one candidate record",
+      title: "Three portals share one candidate record",
       blocks: [
         {
           type: "a",
-          text: "HR can manage jobs, review applicants and track pending decisions. Interviewers submit scorecards for their rounds. Candidates see their application timeline, released feedback and onboarding tasks. Internal notes stay private.",
+          text: "HR manages jobs, reviews applications and tracks pending decisions. Interviewers see their assigned rounds and submit scorecards. Candidates can follow their application, read feedback HR has released and complete onboarding tasks.",
         },
         {
           type: "image",
           src: "/case-studies/rec-dashboard.png",
           alt: "The HR dashboard showing open jobs, applications, decisions pending and what needs action",
-          caption: "HR dashboard: where every candidate is, and what needs action next.",
+          caption: "Open roles, applications and pending decisions help HR see what needs attention next.",
         },
         {
           type: "a",
-          text: "I used shadcn/ui components across the portals. After implementation, I brought 42 screens back into Figma to keep the design file aligned with the working interface.",
+          text: "I used shadcn/ui components across all three portals. After building the interface, I brought 42 screens back into Figma so the design file reflected the working prototype.",
         },
         {
           type: "image",
           src: "/case-studies/rec-application.png",
           alt: "A candidate's application page with the interview details, what they submitted and a progress timeline",
-          caption: "Candidate portal: the application timeline and what was sent. Internal notes stay private.",
+          caption: "The timeline shows what the candidate submitted and what happens next. Internal notes stay private.",
         },
         {
           type: "image",
           src: "/case-studies/rec-onboarding.png",
           alt: "An onboarding page with a six-step progress bar, a task list with due dates and statuses, and the joining documents",
-          caption: "Onboarding: from offer to first day in the same place, each step with a due date and a status.",
+          caption: "After accepting an offer, the new hire can check due dates, task status and joining documents in one place.",
         },
       ],
     },
     {
       heading: "Key decisions",
-      title: "AI drafts and finds evidence. People decide.",
+      title: "How much should a reviewer trust a score?",
       blocks: [
         {
           type: "a",
-          text: "**Define criteria once.** HR sets requirements for each role and experience level, then specifies whether to check them during résumé review or an interview. Job descriptions, résumé checks and scorecards reuse those criteria. HR reviews AI drafts before saving them.",
+          text: "**Use the same criteria throughout hiring** HR defines the requirements for each role and experience level, then decides which ones to check on the résumé and which to discuss in an interview. The job description, résumé review and interview scorecards all use that same set of criteria.",
         },
         {
           type: "image",
           src: "/case-studies/rec-criteria.png",
           alt: "The job setup screen for Senior Product Designer, listing eight points to look for and the interview rounds",
-          caption: "Criteria setup: one setup per role and level. Each point says where it’s checked.",
+          caption: "Each requirement has a review stage, so interviewers know what to ask about.",
         },
         {
           type: "image",
           src: "/case-studies/rec-criteria-empty.png",
           alt: "The criteria step of a job configuration with no criteria yet, offering Add manually or Generate criteria with AI",
-          caption: "Starting empty: HR can add criteria manually or ask AI to draft them.",
+          caption: "HR can write criteria manually or ask AI for a first draft.",
         },
         {
           type: "image",
           src: "/case-studies/rec-criteria-ai.png",
           alt: "Nine criteria drafted by AI, each tagged AI draft, Required or Preferred and a stage, with a banner asking HR to review each one before saving",
-          caption: "AI drafts: nothing is saved until HR reviews, edits and approves each criterion.",
+          caption: "HR can edit each suggestion before approving and saving it.",
         },
         {
           type: "a",
-          text: "**Make AI evidence easy to question.** Reviewers can inspect a supporting quote and page reference where evidence exists. Each criterion is marked Found, Partial or Unknown. Missing evidence prompts follow-up. If scoring is unavailable, the application stays visible for manual review.",
+          text: "**Show what the score leaves out** In the demo, one applicant scores 92 out of 100. That score covers five of six criteria. The résumé doesn’t mention HR technology experience, so the sixth criterion is marked Unknown and left out of the calculation. The interviewer can ask about it directly.",
+        },
+        {
+          type: "a",
+          text: "For each criterion, reviewers can inspect the status — Found, Partial or Unknown — and check the supporting quote and page number where available. If the system can’t calculate a score, the application stays visible for manual review.",
         },
         {
           type: "image",
           src: "/case-studies/rec-evidence.png",
           alt: "A candidate's résumé check showing each point as Found, Partial or Unknown with quotes, and a match score of 92 out of 100",
-          caption: "Résumé evidence: each point shows a quote from the résumé. Missing information is Unknown, never a fail.",
+          caption: "A reviewer can trace the score back to the résumé and see which question still needs an answer.",
         },
         {
           type: "a",
-          text: "**Protect independent feedback.** Interviewers submit their own scorecards before seeing other assessments. HR records a reason for each decision. Candidates see feedback only after HR releases it.",
+          text: "**Keep the final decision with people** Interviewers submit their own scorecards before seeing colleagues’ feedback. HR reviews the assessments and records a reason for each decision. Candidates see only the feedback HR releases.",
         },
         {
           type: "image",
           src: "/case-studies/rec-decision.png",
           alt: "A candidate record showing three interviewers' scores side by side, their written feedback and a final decision panel",
-          caption: "Independent scorecards, then one decision, with a reason.",
+          caption: "HR can compare submitted assessments side by side and document the reason for the final decision.",
         },
       ],
     },
     {
       heading: "Constraints & trade-offs",
-      title: "About five days for design, in a two-month project",
+      title: "Which decisions could HR make in bulk?",
       blocks: [
         {
           type: "a",
-          text: "The project lasted about two months, with **roughly five days** for design and AI-assisted testing. I focused on the decisions that needed the most care.",
+          text: "The project spanned two months, with roughly five days for design and AI-assisted testing. I used AI to speed up early drafts, reviewed the flows with stakeholders in Figma and continued checking the interactions as I built the prototype.",
         },
         {
           type: "a",
-          text: "HR can apply a shared reason to several screening decisions. Interviews and offers remain individual decisions. Once a job is published, its requirements are **locked** so candidates are assessed against the role they applied for.",
+          text: "During screening, HR can apply one written reason to several applicants who share the same outcome. Interviews and offers stay individual so each candidate gets a separate review at those stages.",
+        },
+        {
+          type: "a",
+          text: "I locked job requirements after publication. HR loses the flexibility to edit criteria mid-process, but applicants are assessed against the requirements they saw when they applied.",
         },
       ],
     },
     {
-      heading: "Impact",
-      title: "A complete walkthrough, not yet launched",
+      heading: "Validation & next steps",
+      anchor: "impact", // the section was called Impact; links to #impact still land here
+      title: "What the prototype let us check",
       blocks: [
         {
           type: "a",
-          text: "The prototype supports a complete walkthrough from job setup to onboarding. Stakeholders reviewed the flows during development. The product is still in development, so there are no launch results yet.",
+          text: "Stakeholders reviewed the hiring flows during development. The prototype now supports a walkthrough from job setup to onboarding. Testing the working interface exposed navigation and spacing issues I’d missed in Figma.",
         },
         {
           type: "a",
-          text: "After launch, I’d measure time to publish a job, review a résumé, reach a decision after an interview and complete the steps between offer acceptance and joining.",
+          text: "The product hasn’t launched. My next test would be to give a reviewer a high match score with one unknown criterion and ask them to explain what the score covers and what they’d ask in the interview.",
+        },
+        {
+          type: "a",
+          text: "After launch, I’d track time to publish a job, review a résumé, reach a decision after an interview and complete onboarding after offer acceptance.",
         },
       ],
     },
     {
       heading: "What I learned",
-      title: "Knowing who did the recruiting removed a whole portal",
+      title: "A job title doesn’t always need its own portal",
       blocks: [
         {
           type: "a",
-          text: "Understanding who actually did the recruiting let me remove an entire portal. Testing the working interface also exposed navigation and spacing issues I’d missed in Figma.",
+          text: "I initially mapped each role to a separate workspace. Once I followed the work, I could see where one person would have to switch portals just to finish the same task. I’d start the next project by mapping those hand-offs before drawing screens.",
         },
       ],
     },
