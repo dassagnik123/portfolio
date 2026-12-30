@@ -1,23 +1,18 @@
-/* The case study page: a sheet of the card's paper, the full width of the screen. Base styles: page.css. */
+/* The case study page, laid out as a deck: a title slide, then one slide a section, on the dark page.
+   Base styles: page.css. Its colours, corners and timings: tokens.css. */
 
-/* Full width; the words keep to a reading column, the pictures go a little wider. */
+/* One column of slides, the full width it can take; the words in them keep to a reading measure. */
 .sheet {
-  --text: min(760px, 100% - 48px);
-  --wide: min(1100px, 100% - 48px);
+  --deck: min(1060px, 100% - 48px);
+  --pad: 56px; /* a slide's inner margin */
   display: grid;
-  grid-template-columns: 1fr var(--text) 1fr;
-  padding: 56px 0 96px;
+  grid-template-columns: 1fr var(--deck) 1fr;
+  padding: 40px 0 96px;
   background: var(--p-card);
 }
 
 .sheet > * {
   grid-column: 2;
-}
-
-.sheet > figure {
-  grid-column: 1 / -1;
-  width: var(--wide);
-  justify-self: center;
 }
 
 /* The whole page and its title are the row and its title, grown: see the morph in tokens.css.
@@ -30,7 +25,9 @@ body {
   view-transition-name: case-sheet;
 }
 
-.sheet h1 {
+/* The title that grows out of the home page's row: the tagline under the product's name (or the h1 alone) */
+.sheet .tagline,
+.sheet h1:not(:has(+ .tagline)) {
   view-transition-name: case-title;
 }
 
@@ -45,20 +42,176 @@ body {
   translate: 0 var(--read, 0px);
 }
 
-h1 {
+/* ---------- Slides ---------- */
+
+/* The cover and each section: a panel of the dark pill's paper, with round corners */
+.cover,
+.slide {
+  position: relative;
+  padding: 52px var(--pad) 60px;
+  border: 1px solid var(--p-line);
+  border-radius: var(--r-slide);
+  background: var(--p-pill);
+}
+
+.slide {
+  margin-top: 20px;
+  scroll-margin-top: 24px;
+}
+
+/* The label over a headline, "03 · Research": a small outlined tag in orange */
+.label {
+  display: inline-block; /* not flex, which would drop the space after the number */
   margin: 0;
-  font-size: 42px;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
+  padding: 6px 12px;
+  border: 1px solid var(--p-orange);
+  border-radius: 8px;
+  color: var(--p-orange);
+  font-size: 12.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* The headline: large and light, a claim the slide then backs up */
+h2 {
+  max-width: 20em;
+  margin: 18px 0 0;
+  font-size: 48px;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
   text-wrap: balance;
 }
 
+/* What follows the headline keeps its distance; one part to the next, a little less */
+.slide > :is(.words, .row, .cards, .list, .flow, figure) {
+  margin-top: 40px;
+}
+
+.slide > :is(.words, .row, .cards, .list, .flow, figure) + :is(.words, .row, .cards, .list, .flow, figure) {
+  margin-top: 36px;
+}
+
+/* ---------- The cover: the title slide ---------- */
+
+.cover {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: min(640px, 78vh);
+}
+
+.cover .label {
+  align-self: flex-start;
+}
+
+h1 {
+  max-width: 14em;
+  margin: 22px 0 0;
+  font-size: 76px;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+/* The product in a line, in orange, as the deck says it under its name */
+.tagline {
+  max-width: 34em;
+  margin: 22px 0 0;
+  color: var(--p-orange);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+/* In the corner: the code and the star, round pills as at the foot of the home page */
+.cover-marks {
+  position: absolute;
+  top: 40px;
+  right: 44px;
+  display: flex;
+  gap: 8px;
+}
+
+.mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 999px;
+}
+
+.mark svg {
+  width: 42%;
+  height: 42%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- Pills: the home page footer's, in three shades ---------- */
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: var(--pill-size);
+  padding: 0 calc(var(--pill-size) * 0.5);
+  border-radius: 999px;
+  font-size: calc(var(--pill-size) * 0.34);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pill.grey,
+.mark.grey {
+  background: var(--p-pill-grey);
+  color: var(--p-ink);
+}
+
+.pill.white,
+.mark.white {
+  background: var(--p-pill-white);
+  color: var(--p-night);
+}
+
+.pill.orange,
+.mark.orange {
+  background: var(--p-orange);
+  color: var(--p-on-orange);
+}
+
+/* Status, role and duration, under the title (over page.css's small tags) */
+.cover .pills {
+  gap: 8px;
+  margin: 34px 0 0;
+}
+
+.cover .pills li {
+  padding: 0 calc(var(--pill-size) * 0.5);
+  border: 0;
+  font-size: calc(var(--pill-size) * 0.34);
+  font-weight: 800;
+}
+
+/* The date, and the working prototype: an orange pill to press */
 .when {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px 24px;
-  margin: 18px 0 0;
+  align-items: center;
+  gap: 12px 24px;
+  margin: 26px 0 0;
   font-size: 14px;
 }
 
@@ -66,24 +219,91 @@ h1 {
   color: var(--p-ink-2);
 }
 
+.when a {
+  display: inline-flex;
+  align-items: center;
+  height: 40px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--p-orange);
+  color: var(--p-on-orange);
+  font-size: 14px;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.when a:focus-visible,
+.onward a:focus-visible {
+  border-radius: 999px; /* the focus ring follows the pill */
+}
+
 /* The running text is in Geist; headings, the questions and buttons stay in Inter */
 .story,
 .a,
 .quote,
 figcaption,
-.overview dd {
+.overview dd,
+.list {
   font-family: var(--font-body);
 }
 
 .story {
+  max-width: 40em;
   margin: 34px 0 0;
-  font-size: 19px;
+  color: var(--p-ink-2);
+  font-size: 20px;
   line-height: 1.6;
   text-wrap: pretty;
 }
 
+/* ---------- At a glance: the overview, a row of tiles ---------- */
+
+.overview {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 20px 0 0;
+}
+
+.overview > div {
+  padding: 20px 22px 22px;
+  border: 1px solid var(--p-line);
+  border-radius: 20px;
+  background: var(--p-pill);
+}
+
+.overview dt {
+  color: var(--p-ink-2);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.overview dd {
+  margin: 8px 0 0;
+  font-size: 16px;
+  line-height: 1.45;
+}
+
+/* The working product: ink and bold, underlined; the underline turns orange on hover */
+.overview dd a {
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--p-line);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.2s;
+}
+
+.overview dd a:hover {
+  text-decoration-color: var(--p-orange);
+}
+
+/* ---------- Pictures and the walkthrough ---------- */
+
 figure {
-  margin: 36px 0 0;
+  margin: 32px 0 0;
 }
 
 figure img {
@@ -91,14 +311,13 @@ figure img {
   width: 100%;
   height: auto;
   border: 1px solid var(--p-line);
-  border-radius: 12px;
+  border-radius: 16px;
   background: var(--p-chip);
 }
 
-/* The walkthrough at the top: the width of the words, not the wide pictures, so it opens the read without taking the screen. */
+/* The walkthrough, under the cover: as wide as the slides */
 .sheet > .demo {
-  grid-column: 2;
-  width: auto;
+  margin-top: 20px;
 }
 
 .demo-frame {
@@ -110,15 +329,19 @@ figure img {
   width: 100%;
   height: auto;
   border: 1px solid var(--p-line);
-  border-radius: 12px;
+  border-radius: var(--r-slide);
   background: var(--p-chip);
   object-fit: cover;
 }
 
+.demo figcaption {
+  padding-inline: 8px;
+}
+
 .demo-toggle {
   position: absolute;
-  right: 12px;
-  bottom: 12px;
+  right: 16px;
+  bottom: 16px;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -149,24 +372,390 @@ figure img {
   clip-path: polygon(0 0, 100% 50%, 0 100%);
 }
 
-/* The sections, down the left margin, when there's room for them beside the words. */
-.toc {
-  display: none;
+figcaption {
+  margin-top: 12px;
+  color: var(--p-ink-2);
+  font-size: 14px;
+  line-height: 1.5;
 }
 
-section {
-  scroll-margin-top: 24px;
+/* ---------- The words on a slide ---------- */
+
+.words {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
 }
+
+.words > * {
+  margin: 0;
+}
+
+.q {
+  max-width: 34em;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.a {
+  max-width: 64ch;
+  color: var(--p-ink-2);
+  font-size: 17px;
+  line-height: 1.65;
+  text-wrap: pretty;
+}
+
+.a strong {
+  color: var(--p-ink);
+  font-weight: 650;
+}
+
+/* A point and its line: a small heading over the words */
+.point h3 {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.015em;
+}
+
+.point .a {
+  margin: 8px 0 0;
+}
+
+/* Points on their own: side by side */
+.points {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 28px 48px;
+}
+
+/* One short paragraph alone on its slide: the label and headline on the left, the words on the right */
+.statement {
+  display: grid;
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: 56px;
+  align-content: center;
+  min-height: 380px;
+}
+
+.statement > .label,
+.statement > h2 {
+  grid-column: 1;
+}
+
+.statement > .label {
+  justify-self: start;
+}
+
+.statement > .words {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: end;
+  margin: 0;
+}
+
+.statement .a {
+  color: var(--p-ink);
+  font-size: 21px;
+  line-height: 1.55;
+}
+
+.statement > .onward {
+  grid-column: 1 / -1;
+}
+
+/* Words beside a picture, the picture the larger; every other row turns round */
+.row {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+  align-items: center;
+}
+
+.row > figure {
+  margin: 0;
+}
+
+.row.flip {
+  grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+}
+
+.row.flip > figure {
+  order: -1; /* only the picture moves, so reading and tabbing still go words first */
+}
+
+/* Two or three pictures in a row, each a card: the picture, a title, a line */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(var(--n, 2), minmax(0, 1fr));
+  gap: 0 28px;
+}
+
+.cards.n3 {
+  --n: 3;
+}
+
+/* The pictures keep their shapes, and the titles under them still line up: each card shares the row's two lines */
+.card {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  row-gap: 0; /* the gap between cards, not between a picture and its words */
+  align-items: start;
+  margin: 0;
+}
+
+.card figcaption {
+  margin-top: 16px;
+  font-size: 15px;
+}
+
+.card-title {
+  display: block;
+  margin-bottom: 6px;
+  color: var(--p-ink);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+/* A list: cards side by side, each numbered in a white pill */
+.list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 10px;
+  padding: 0;
+  counter-reset: card;
+  list-style: none;
+  font-size: 16px;
+  line-height: 1.55;
+}
+
+.list li {
+  padding: 22px 22px 26px;
+  border-radius: 20px;
+  background: var(--p-chip);
+  color: var(--p-ink-2);
+  counter-increment: card;
+  text-wrap: pretty;
+}
+
+.list li::before {
+  content: counter(card, decimal-leading-zero);
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 28px;
+  margin-bottom: 18px;
+  border-radius: 999px;
+  background: var(--p-pill-white);
+  color: var(--p-night);
+  font-family: "Inter", system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.list strong {
+  color: var(--p-ink);
+  font-weight: 650;
+}
+
+/* Steps along an orange line: a dot for each, an arrow between them */
+.flow {
+  display: grid;
+  grid-auto-columns: minmax(0, 1fr); /* as many equal columns as steps */
+  grid-auto-flow: column;
+  gap: 24px;
+  padding: 0;
+  list-style: none;
+}
+
+.flow li {
+  position: relative;
+  padding-top: 40px;
+}
+
+/* the dot */
+.flow li::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--p-orange);
+}
+
+/* the line on to the next step, ending in an arrowhead */
+.flow li:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 7px;
+  left: 26px;
+  right: -14px;
+  height: 2px;
+  background: var(--p-orange);
+  -webkit-mask: linear-gradient(#000 0 0) 0 0 / calc(100% - 9px) 100% no-repeat;
+  mask: linear-gradient(#000 0 0) 0 0 / calc(100% - 9px) 100% no-repeat;
+}
+
+.flow li:not(:last-child) h3::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  right: -12px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--p-orange);
+  border-right: 2px solid var(--p-orange);
+  rotate: 45deg;
+}
+
+.flow h3 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 500;
+  letter-spacing: -0.015em;
+}
+
+.flow p {
+  margin: 8px 0 0;
+  color: var(--p-ink-2);
+  font-family: var(--font-body);
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* Someone's own words: large, a line of orange beside them */
+.quote {
+  padding: 6px 0 6px 26px;
+  border-left: 2px solid var(--p-orange);
+  font-size: 24px;
+  font-weight: 450;
+  line-height: 1.45;
+}
+
+.quote p {
+  margin: 0;
+}
+
+/* ---------- The end of the read: three big pills ---------- */
+
+.onward {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--p-line);
+}
+
+/* The next project across the top, back and email side by side under it, as the footer's rows of pills */
+.onward .pill {
+  --pill-size: 64px;
+  flex: 1 1 0;
+}
+
+.onward .pill.white {
+  flex-basis: 100%;
+}
+
+/* ---------- Moving ---------- */
 
 @media (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
+
+  /* Pills lift when hovered, as at the foot of the home page */
+  .onward .pill,
+  .when a,
+  .mark {
+    transition: translate var(--t-quick) var(--ease-out);
+  }
+
+  .onward .pill:hover,
+  .when a:hover,
+  .mark:hover {
+    translate: 0 -4px;
+  }
+
+  /* and the star turns half round, the code shakes once (the keyframes are the home page's, so named the same) */
+  .mark.star svg {
+    transition: rotate var(--t-spin) var(--ease-out);
+  }
+
+  .mark.star:hover svg {
+    rotate: 180deg;
+  }
+
+  .mark.code:hover svg {
+    animation: shake var(--t-shake) var(--ease-out);
+  }
+
+  @keyframes shake {
+    0%,
+    100% {
+      translate: 0;
+      rotate: 0deg;
+    }
+
+    20% {
+      translate: -8% 0;
+      rotate: -8deg;
+    }
+
+    40% {
+      translate: 7% 0;
+      rotate: 6deg;
+    }
+
+    60% {
+      translate: -5% 0;
+      rotate: -4deg;
+    }
+
+    80% {
+      translate: 3% 0;
+      rotate: 2deg;
+    }
+  }
+
+  /* Each slide rises into place as it comes on screen (see reveal in case-study.js) */
+  .revealing :is(.slide, .overview, .demo) {
+    transition:
+      opacity var(--t-rise) var(--ease-out),
+      translate var(--t-rise) var(--ease-out);
+  }
+
+  .revealing :is(.slide, .overview, .demo):not(.seen) {
+    opacity: 0;
+    translate: 0 28px;
+  }
+
+  /* A slide jumped to from the list is simply there */
+  .revealing .now {
+    transition: none;
+  }
+}
+
+/* ---------- The list of sections, down the left, when there's room ---------- */
+
+.toc {
+  display: none;
 }
 
 @media (min-width: 1240px) {
+  /* The slides move right, leaving the left margin to the list */
   .sheet {
     position: relative;
+    grid-template-columns: minmax(300px, 1fr) minmax(0, 1060px) minmax(48px, 1fr);
   }
 
   /* Out of the flow, in the left column the full height of the page, so the list can stay on screen as the page scrolls. */
@@ -175,13 +764,13 @@ section {
     position: absolute;
     grid-column: 1 / 2; /* both lines: with only a start, a positioned item reaches the far edge */
     inset: 0;
-    padding: 56px 56px 96px 32px;
+    padding: 40px 48px 96px 32px;
   }
 
   .toc-list {
     position: sticky;
     top: 40px;
-    max-width: 190px;
+    max-width: 200px;
     margin-left: auto;
   }
 
@@ -226,14 +815,6 @@ section {
     color: var(--p-ink);
     font-weight: 600;
   }
-
-  /* The wide pictures widen to the right only, leaving the left margin to the list. */
-  .sheet section > figure,
-  .sheet > figure:not(.demo) {
-    grid-column: 2 / -1;
-    justify-self: start;
-    width: min(1000px, 100% - 48px);
-  }
 }
 
 @media (min-width: 1240px) and (prefers-reduced-motion: reduce) {
@@ -242,182 +823,115 @@ section {
   }
 }
 
-figcaption {
-  margin-top: 12px;
-  color: var(--p-ink-2);
-  font-size: 14px;
-  line-height: 1.5;
-}
-
-.overview {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 22px 28px;
-  margin: 44px 0 0;
-  padding: 28px 0 0;
-  border-top: 1px solid var(--p-line);
-}
-
-.overview dt {
-  color: var(--p-ink-2);
-  font-size: 14px;
-  font-weight: 500;
-}
-
-.overview dd {
-  margin: 4px 0 0;
-  font-size: 15px;
-  line-height: 1.45;
-}
-
-/* The working product: ink and bold, underlined; the underline turns orange on hover */
-.overview dd a {
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--p-line);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
-}
-
-.overview dd a:hover {
-  text-decoration-color: var(--p-orange);
-}
-
-section {
-  display: grid;
-  grid-template-columns: subgrid;
-  grid-column: 1 / -1;
-  margin-top: 56px;
-}
-
-section > * {
-  grid-column: 2;
-}
-
-section > figure {
-  grid-column: 1 / -1;
-  width: var(--wide);
-  justify-self: center;
-}
-
-h2 {
-  margin: 0;
-  padding-top: 32px;
-  border-top: 1px solid var(--p-line);
-  font-size: 28px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
-}
-
-.q {
-  margin: 32px 0 0;
-  font-size: 19px;
-  font-weight: 600;
-  line-height: 1.4;
-  letter-spacing: -0.01em;
-}
-
-.a {
-  max-width: 64ch;
-  margin: 10px 0 0;
-  font-size: 17px;
-  line-height: 1.65;
-  text-wrap: pretty;
-}
-
-/* After a heading or a picture, a paragraph keeps its distance; after another paragraph, the usual gap */
-h2 + .a,
-figure + .a,
-.quote + .a {
-  margin-top: 20px;
-}
-
-.a + .a {
-  margin-top: 16px;
-}
-
-.a strong {
-  font-weight: 650;
-}
-
-/* A real list: small orange marks, each point on its own line */
-.list {
-  padding: 0;
-  list-style: none;
-}
-
-.list li {
-  position: relative;
-  padding-left: 22px;
-}
-
-.list li + li {
-  margin-top: 8px;
-}
-
-.list li::before {
-  content: "";
-  position: absolute;
-  top: 0.72em;
-  left: 4px;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--p-orange);
-}
-
-/* Someone's own words: a line of orange beside them */
-.quote {
-  margin: 20px 0 0;
-  padding: 2px 0 2px 18px;
-  border-left: 2px solid var(--p-orange);
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.5;
-}
-
-.quote p {
-  margin: 0;
-}
-
-/* Links in the words (the prototype, the way on): ink and bold, underlined; the underline turns orange on hover */
-.when a,
-.onward a {
-  color: var(--p-ink);
-  font-weight: 600;
-  text-decoration: underline;
-  text-decoration-color: var(--p-line);
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-  transition: text-decoration-color 0.2s;
-}
-
-.when a:hover,
-.onward a:hover {
-  text-decoration-color: var(--p-orange);
-}
-
-/* The end of the read: one line of where to go next */
-.onward {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 28px;
-  margin-top: 40px;
-  padding-top: 22px;
-  border-top: 1px solid var(--p-line);
-  font-size: 15px;
-}
+/* ---------- Smaller screens: the same deck, closer together ---------- */
 
 @media (max-width: 820px) {
   .sheet {
-    --text: calc(100% - 40px);
-    --wide: calc(100% - 40px);
-    padding: 32px 0 56px;
+    --deck: calc(100% - 24px);
+    --pad: 22px;
+    padding: 24px 0 48px;
+  }
+
+  .cover,
+  .slide {
+    padding-top: 30px;
+    padding-bottom: 34px;
+    border-radius: 22px;
+  }
+
+  .slide {
+    margin-top: 12px;
+  }
+
+  /* Fewer decorations: no marks in the cover's corner */
+  .cover-marks {
+    display: none;
   }
 
   h1 {
+    font-size: 44px;
+  }
+
+  .cover {
+    min-height: 0;
+  }
+
+  h2 {
     font-size: 30px;
+  }
+
+  .tagline {
+    font-size: 18px;
+  }
+
+  .slide > :is(.words, .row, .cards, .list, .flow, figure) {
+    margin-top: 28px;
+  }
+
+  /* One column: the headline over the words, the words over the picture, a card a line */
+  .statement {
+    display: block;
+    min-height: 0;
+  }
+
+  .statement > .words {
+    margin-top: 24px;
+  }
+
+  .statement .a {
+    font-size: 18px;
+  }
+
+  .row,
+  .row.flip,
+  .cards,
+  .cards.n3 {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .row.flip > figure {
+    order: 0;
+  }
+
+  .points {
+    gap: 22px;
+  }
+
+  .point h3,
+  .q {
+    font-size: 19px;
+  }
+
+  /* Steps down the page, the line between them running down */
+  .flow {
+    grid-template-columns: 1fr;
+    grid-auto-flow: row;
+    gap: 22px;
+  }
+
+  .flow li {
+    padding: 0 0 0 36px;
+  }
+
+  .flow li:not(:last-child)::after {
+    top: 24px;
+    left: 7px;
+    right: auto;
+    bottom: -18px;
+    width: 2px;
+    height: auto;
+    -webkit-mask: none;
+    mask: none;
+  }
+
+  .flow li:not(:last-child) h3::after {
+    display: none;
+  }
+
+  .cover .pills {
+    --pill-size: 40px;
+    margin-top: 24px;
   }
 
   .story {
@@ -426,10 +940,21 @@ figure + .a,
 
   .overview {
     grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin-top: 12px;
   }
 
-  h2 {
-    font-size: 23px;
+  .overview > div {
+    padding: 16px 16px 18px;
+    border-radius: 18px;
+  }
+
+  .sheet > .demo {
+    margin-top: 12px;
+  }
+
+  .demo video {
+    border-radius: 22px;
   }
 
   .q {
@@ -438,5 +963,33 @@ figure + .a,
 
   .a {
     font-size: 16px;
+  }
+
+  .quote {
+    font-size: 20px;
+  }
+
+  .list {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .cards {
+    gap: 28px;
+  }
+
+  /* The way on: one pill a line, each the full width */
+  .onward {
+    flex-direction: column;
+  }
+
+  .onward .pill {
+    --pill-size: 52px;
+    flex: none;
+    height: auto;
+    min-height: var(--pill-size);
+    padding-block: 12px;
+    white-space: normal;
+    text-align: center;
   }
 }

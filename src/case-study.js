@@ -94,6 +94,7 @@ const anchor = (text) =>
    so the browser's back button still goes back to the home page. */
 async function goTo(target, behavior) {
   if (!target) return;
+  target.classList.add("seen", "now"); // a slide still waiting to rise is put in its place first, so the scroll lands on it
   const above = [...root.querySelectorAll("img")].filter((img) => target.compareDocumentPosition(img) & Node.DOCUMENT_POSITION_PRECEDING);
   above.forEach((img) => (img.loading = "eager"));
   await Promise.race([Promise.allSettled(above.map((img) => img.decode())), new Promise((r) => setTimeout(r, 500))]);
@@ -154,21 +155,122 @@ function contents(sections) {
   return nav;
 }
 
+/* A paragraph that opens with its point in bold ("**Why five tickets?** A short list…"): the point becomes a small
+   heading over the rest, as a slide sets a point over its line. */
+const LEAD = /^\*\*(.+?)\*\*\s+(.+)$/s;
+
 const BLOCKS = {
   q: (b) => el("h3", { className: "q" }, inline(b.text)),
-  a: (b) => el("p", { className: "a" }, inline(b.text)),
-  list: (b) => el("ul", { className: "a list" }, b.items.map((item) => el("li", {}, inline(item)))),
+  a: (b) => {
+    const lead = b.text.match(LEAD);
+    if (!lead) return el("p", { className: "a" }, inline(b.text));
+    return el("div", { className: "point" }, [el("h3", { textContent: lead[1] }), el("p", { className: "a" }, inline(lead[2]))]);
+  },
+  list: (b) => el("ul", { className: "list" }, b.items.map((item) => el("li", {}, inline(item)))),
   quote: (b) => el("blockquote", { className: "quote" }, [el("p", {}, inline(b.text))]),
-  image: (b) => figure(b),
+  // Steps, along an orange line
+  flow: (b) =>
+    el(
+      "ol",
+      { className: "flow" },
+      b.steps.map(({ title, text }) => el("li", {}, [el("h3", { textContent: title }), text && el("p", { textContent: text })])),
+    ),
 };
 
-/* The end of the read: back to the Work card, on to the other project, or an email. */
+/* A picture as a card: a caption that starts "Title: the rest" puts the title over the rest. */
+function card(b) {
+  const [, title, rest] = b.caption?.match(/^([^:]{2,40}):\s+(.+)$/s) || [];
+  return el("figure", { className: "card" }, [
+    el("img", { src: b.src, alt: b.alt, loading: "lazy", decoding: "async" }),
+    b.caption &&
+      el("figcaption", {}, title ? [el("span", { className: "card-title", textContent: title }), rest[0].toUpperCase() + rest.slice(1)] : [b.caption]),
+  ]);
+}
+
+/* A slide's blocks, laid out as a deck lays out a slide:
+   words followed by one picture sit beside it, side by side (the picture on alternate sides, slide after slide);
+   two or three pictures together are cards in a row; a list is a row of numbered cards;
+   everything else is the words, down the slide. A picture marked wide takes the slide's full width. */
+function layout(blocks) {
+  const out = [];
+  let words = [];
+  let rows = 0;
+  const text = (group) => {
+    const nodes = group.map((b) => BLOCKS[b.type]?.(b)).filter(Boolean);
+    const points = nodes.length > 1 && nodes.every((n) => n.classList.contains("point"));
+    return el("div", { className: points ? "words points" : "words" }, nodes);
+  };
+  const flush = () => {
+    if (words.length) out.push(text(words));
+    words = [];
+  };
+  for (let i = 0; i < blocks.length; ) {
+    const b = blocks[i];
+    if (b.type !== "image") {
+      if (b.type === "list" || b.type === "flow") {
+        flush();
+        out.push(BLOCKS[b.type](b));
+      } else words.push(b);
+      i++;
+      continue;
+    }
+    let j = i;
+    while (blocks[j]?.type === "image") j++;
+    const pictures = blocks.slice(i, j);
+    i = j;
+    if (pictures.length === 1 && !b.wide && words.length) {
+      out.push(el("div", { className: rows++ % 2 ? "row flip" : "row" }, [text(words), figure(b)]));
+      words = [];
+      continue;
+    }
+    flush();
+    if (pictures.length === 1) out.push(figure(b));
+    else out.push(el("div", { className: `cards n${pictures.length}` }, pictures.map(card)));
+  }
+  flush();
+  return out;
+}
+
+/* The cover's corner: the code and the star, the round pills at the foot of the home page. For the eye only. */
+function marks() {
+  const box = el("div", { className: "cover-marks" });
+  box.setAttribute("aria-hidden", "true");
+  // Fixed markup, no text from anywhere else
+  box.innerHTML =
+    '<span class="mark white code"><svg viewBox="0 0 24 24"><path d="m8 7-5 5 5 5" /><path d="m16 7 5 5-5 5" /><path d="m13.5 4-3 16" /></svg></span>' +
+    '<span class="mark orange star"><svg viewBox="0 0 24 24"><path d="M12 4v16M4 12h16M6.3 6.3l11.4 11.4M17.7 6.3 6.3 17.7" /></svg></span>';
+  return box;
+}
+
+/* One short paragraph, alone on its slide: the headline on one side, the words on the other */
+const statement = (blocks) => blocks.length === 1 && blocks[0].type === "a" && blocks[0].text.length <= 300;
+
+/* A slide's label, over its headline: "03 · Research" */
+const two = (n) => String(n).padStart(2, "0");
+const label = (n, text) => el("p", { className: "label" }, [el("span", { className: "n", textContent: two(n) }), ` · ${text}`]);
+
+/* Slides rise into place as they come on screen. Those already on screen when the page opens are simply there,
+   so the first paint (and the morph into it) has them. With reduced motion, nothing moves. */
+function reveal() {
+  const slides = [...root.querySelectorAll(".slide, .overview, .demo, .sheet > figure")];
+  const seen = (s) => s.classList.add("seen");
+  if (calm || !("IntersectionObserver" in window)) return slides.forEach(seen);
+  slides.filter((s) => s.getBoundingClientRect().top < innerHeight).forEach(seen);
+  const io = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.isIntersecting && (seen(e.target), io.unobserve(e.target))),
+    { rootMargin: "0px 0px -8% 0px" },
+  );
+  slides.filter((s) => !s.classList.contains("seen")).forEach((s) => io.observe(s));
+  root.classList.add("revealing");
+}
+
+/* The end of the read: on to the other project, back to the Work card, or an email. */
 function onward() {
   const next = projects.find((p) => p.slug !== slug && caseStudies[p.slug]);
   return el("nav", { className: "onward", ariaLabel: "What next" }, [
-    el("a", { href: "/", textContent: "Back to work" }),
-    next && el("a", { href: `/case-study.html?slug=${next.slug}`, textContent: `Next project: ${next.title} →` }),
-    el("a", { href: `mailto:${contact.email}`, textContent: "Email Sagnik" }),
+    next && el("a", { href: `/case-study.html?slug=${next.slug}`, className: "pill white", textContent: `Next project: ${next.title} →` }),
+    el("a", { href: "/", className: "pill grey", textContent: "Back to work" }),
+    el("a", { href: `mailto:${contact.email}`, className: "pill orange", textContent: "Email Sagnik" }),
   ]);
 }
 
@@ -185,21 +287,33 @@ if (!study) {
 } else {
   document.title = `${study.title} — Sagnik Das`;
 
-  const meta = [study.created && ["Created", study.created], study.duration && ["Duration", study.duration]].filter(Boolean);
+  const meta = [study.created && ["Created", study.created]].filter(Boolean);
+  const number = projects.findIndex((p) => p.slug === slug) + 1; // its place in the Work list: 01, 02
+  const pills = [...(study.tags || []), study.duration].filter(Boolean);
+  const shades = ["orange", "white", "grey"];
   const sections = (study.sections || []).map((s) => ({ ...s, id: anchor(s.heading) }));
   const lead =
     project && (project.video ? demo(project, study.demoCaption) : figure({ src: project.image, alt: project.imageAlt }));
 
   root.append(
-    el("p", { className: "kicker", textContent: "Case study" }),
-    el("h1", { textContent: study.title }),
-    el("ul", { className: "tags", ariaLabel: "Status and role" }, (study.tags || []).map((t) => el("li", { textContent: t }))),
-    (meta.length > 0 || study.live) &&
-      el("p", { className: "when" }, [
-        ...meta.map(([k, v]) => el("span", {}, [el("span", { className: "k", textContent: `${k} ` }), v])),
-        study.live && link(study.live.href, study.live.text),
-      ]),
-    study.story && el("p", { className: "story", textContent: study.story }),
+    el("header", { className: "cover" }, [
+      marks(),
+      number > 0 ? label(number, "Case study") : el("p", { className: "label", textContent: "Case study" }),
+      el("h1", { textContent: project?.title || study.title }),
+      // The row's line on the home page grows into this one (see the morph in tokens.css)
+      project && el("p", { className: "tagline", textContent: study.title }),
+      el(
+        "ul",
+        { className: "tags pills", ariaLabel: "Status, role and duration" },
+        pills.map((t, i) => el("li", { className: `pill ${shades[i % shades.length]}`, textContent: t })),
+      ),
+      (meta.length > 0 || study.live) &&
+        el("p", { className: "when" }, [
+          ...meta.map(([k, v]) => el("span", {}, [el("span", { className: "k", textContent: `${k} ` }), v])),
+          study.live && link(study.live.href, study.live.text),
+        ]),
+      study.story && el("p", { className: "story", textContent: study.story }),
+    ]),
     lead,
     el(
       "dl",
@@ -208,17 +322,18 @@ if (!study) {
         el("div", {}, [el("dt", { textContent: label }), el("dd", {}, [href ? link(href, text) : text])]),
       ),
     ),
-    study.comic && figure(study.comic),
-    ...sections.map(({ heading, blocks, id }, i) =>
-      el("section", { id }, [
-        el("h2", { textContent: heading }),
-        ...blocks.map((b) => BLOCKS[b.type]?.(b)).filter(Boolean),
+    ...sections.map(({ heading, title, blocks, id }, i) =>
+      el("section", { id, className: statement(blocks) ? "slide statement" : "slide" }, [
+        label(i + 1, heading),
+        el("h2", { textContent: title || heading }),
+        ...layout(blocks),
         i === sections.length - 1 && onward(),
       ]),
     ),
   );
   // First in the page, so the keyboard reaches the list of sections before the long read.
   if (sections.length > 1) root.prepend(contents(sections));
+  reveal();
 
   /* Opened from a shared link to a section (not back or forward, where the reader's own place is put back) */
   const shared = location.hash ? document.getElementById(decodeURIComponent(location.hash.slice(1))) : null;
@@ -260,9 +375,12 @@ addEventListener("pageshow", (e) => {
   if (!e.persisted) return;
   html.classList.remove("morphing");
   document.body.style.removeProperty("--read");
-  const h1 = root.querySelector("h1");
-  if (h1) h1.style.viewTransitionName = "";
+  const title = morphTitle();
+  if (title) title.style.viewTransitionName = "";
 });
+
+/* The title the home page's row line grows into */
+const morphTitle = () => root.querySelector(".tagline") || root.querySelector("h1");
 
 const RETURN_KEY = "case-study:return"; // read by the home page, to skip its loader and shrink into this row
 const toHome = (url) => new URL(url, location.href).pathname === "/";
@@ -276,8 +394,8 @@ addEventListener("pageswap", (e) => {
   if (!e.viewTransition) return;
   /* The page shrinks back from what is on screen, however far down it was read: that view is held at the
      top of a one-screen page. A title scrolled out of sight doesn't fly in; it goes with the page. */
-  const h1 = root.querySelector("h1");
-  if (h1 && h1.getBoundingClientRect().bottom < 0) h1.style.viewTransitionName = "none";
+  const title = morphTitle();
+  if (title && title.getBoundingClientRect().bottom < 0) title.style.viewTransitionName = "none";
   document.body.style.setProperty("--read", `${-readAt}px`);
   html.classList.add("morphing");
   scrollTo({ top: 0, behavior: "instant" });

@@ -81,6 +81,11 @@
   --p-title-from: #646973;
   --p-title-to: #bbccd7;
 
+  /* The case studies, as a deck: a slide's corners, its pills' height, and how a slide rises into place */
+  --r-slide: 28px;
+  --pill-size: 52px;
+  --t-rise: 0.7s;
+
   /* Page to page */
   --t-morph: 0.7s;
   --ease-morph: cubic-bezier(0.76, 0, 0.24, 1);

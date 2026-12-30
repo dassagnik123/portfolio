@@ -1,5 +1,6 @@
 // Case study 01: the customer support portal at Keross. Blocks: q (a decision worth asking about), a (a paragraph),
-// list (items), quote, image. **bold** is supported in a, list and quote.
+// list (items), quote, image, flow (steps). **bold** is supported in a, list and quote.
+// Each section is a slide: its heading is the slide's label (and its name in the list of sections), its title the headline.
 export const ticketDashboardCaseStudy = {
   title: "Helping developers spot tickets approaching their SLA deadlines",
   created: "16 February 2026",
@@ -7,12 +8,6 @@ export const ticketDashboardCaseStudy = {
   tags: ["Shipped", "Design & development"],
   story:
     "Developers handled customer tickets alongside their regular work. I first added a column showing how close each ticket was to its service-level agreement (SLA) deadline. They still had to hunt for urgent tickets. In two weeks, I designed and built a dashboard that put those tickets in front of them at login.",
-  // The story in six panels, under the overview. The alt text reads out each panel's caption.
-  comic: {
-    src: "/case-studies/cs-story.webp",
-    alt: "A six-panel comic of a developer using the support portal. 1: I opened tickets one by one to check deadlines. 2: SLA flags made urgent tickets easier to spot. 3: But every shift, I had to reset the filters. 4: Now I see my five most urgent tickets at login. 5: Unclaimed tickets have their own list. 6: I can update several tickets in one go.",
-    caption: "The story in six panels.",
-  },
   overview: [
     { label: "Company", text: "Keross R&D" },
     { label: "Platform", text: "Internal B2B web application" },
@@ -24,24 +19,43 @@ export const ticketDashboardCaseStudy = {
   sections: [
     {
       heading: "The problem",
+      title: "Finding urgent tickets meant searching every page",
       blocks: [
         {
           type: "a",
           text: "A low-priority ticket could be minutes from its deadline. The portal showed priority and status, but developers had to search across pages and reapply filters to see what needed attention. Updating several tickets meant opening each one separately.",
         },
+        // The story in six panels. The alt text reads out each panel's caption.
+        {
+          type: "image",
+          src: "/case-studies/cs-story.webp",
+          alt: "A six-panel comic of a developer using the support portal. 1: I opened tickets one by one to check deadlines. 2: SLA flags made urgent tickets easier to spot. 3: But every shift, I had to reset the filters. 4: Now I see my five most urgent tickets at login. 5: Unclaimed tickets have their own list. 6: I can update several tickets in one go.",
+          caption: "The story in six panels.",
+          wide: true, // the full width of the slide, so the panels' words can be read
+        },
       ],
     },
     {
       heading: "The goal",
+      title: "Know what to open next, as soon as they sign in",
       blocks: [
         {
           type: "a",
           text: "Help developers decide what to work on next as soon as they sign in, then let them update several tickets together.",
         },
+        {
+          type: "flow",
+          steps: [
+            { title: "Sign in", text: "The dashboard is the first screen." },
+            { title: "See what’s next", text: "The most urgent tickets, at the top." },
+            { title: "Update together", text: "Change several tickets at once." },
+          ],
+        },
       ],
     },
     {
       heading: "Research",
+      title: "Starting with the developers who handled the tickets",
       blocks: [
         {
           type: "a",
@@ -51,6 +65,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "Key insights",
+      title: "Three things slowed developers down",
       blocks: [
         {
           type: "list",
@@ -64,6 +79,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "The process",
+      title: "An SLA column helped, once they found the row",
       blocks: [
         { type: "q", text: "Why wasn’t an SLA column enough?" },
         {
@@ -90,6 +106,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "The solution",
+      title: "A dashboard that opens with the most urgent tickets",
       blocks: [
         {
           type: "a",
@@ -128,6 +145,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "Key decisions",
+      title: "Five tickets, ranked by deadline risk",
       blocks: [
         {
           type: "a",
@@ -141,6 +159,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "Constraints & trade-offs",
+      title: "No SLA API, and a two-week window",
       blocks: [
         {
           type: "a",
@@ -154,6 +173,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "Impact",
+      title: "In use by the development team",
       blocks: [
         {
           type: "a",
@@ -168,6 +188,7 @@ export const ticketDashboardCaseStudy = {
     },
     {
       heading: "What I learned",
+      title: "From “How urgent?” to “Which one first?”",
       blocks: [
         {
           type: "a",

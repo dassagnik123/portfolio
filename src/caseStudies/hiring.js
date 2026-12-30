@@ -1,5 +1,5 @@
 // Case study 02: Keross, a recruitment and onboarding product, still a prototype. Same shape as customerSupport.js.
-// Blocks: q, a, list, quote, image. **bold** is supported in a, list and quote.
+// Blocks: q, a, list, quote, image, flow. **bold** is supported in a, list and quote. heading: the slide's label; title: its headline.
 export const recruitmentCaseStudy = {
   title: "Designing a hiring workflow where people make the final call",
   duration: "2 months",
@@ -10,12 +10,6 @@ export const recruitmentCaseStudy = {
     "HR tracked candidates across spreadsheets, emails and documents. I designed and built a working prototype connecting HR, interviewers and candidates. AI can draft criteria and surface résumé evidence. People review that evidence and decide who moves forward.",
   // Under the walkthrough: where to start in the prototype
   demoCaption: "Open Applicants and review the evidence for one candidate.",
-  // The story in six panels, under the overview. The alt text reads out each panel's caption.
-  comic: {
-    src: "/case-studies/rec-story.webp",
-    alt: "A six-panel comic of the recruitment and onboarding story. 1: Applications got lost in email and spreadsheets. 2: Three portals now share one candidate record. 3: AI highlights evidence and flags missing details. 4: A gap in the résumé becomes an interview question. 5: HR makes the decision and records why. 6: The new hire sees each step up to day one.",
-    caption: "The story in six panels.",
-  },
   overview: [
     { label: "Company", text: "Keross R&D" },
     { label: "Product", text: "Recruitment and onboarding" },
@@ -27,15 +21,25 @@ export const recruitmentCaseStudy = {
   sections: [
     {
       heading: "The problem",
+      title: "Every candidate’s progress had to be pieced together",
       blocks: [
         {
           type: "a",
           text: "HR had to piece together each candidate’s progress. Interviewers lacked a shared way to assess applicants, and candidates had little visibility into what happened next. Introducing AI raised another question. How could a reviewer verify a recommendation?",
         },
+        // The story in six panels. The alt text reads out each panel's caption.
+        {
+          type: "image",
+          src: "/case-studies/rec-story.webp",
+          alt: "A six-panel comic of the recruitment and onboarding story. 1: Applications got lost in email and spreadsheets. 2: Three portals now share one candidate record. 3: AI highlights evidence and flags missing details. 4: A gap in the résumé becomes an interview question. 5: HR makes the decision and records why. 6: The new hire sees each step up to day one.",
+          caption: "The story in six panels.",
+          wide: true, // the full width of the slide, so the panels' words can be read
+        },
       ],
     },
     {
       heading: "The goal",
+      title: "One clear view for HR, interviewers and candidates",
       blocks: [
         {
           type: "a",
@@ -45,6 +49,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "Research",
+      title: "Learning from HR, interviewers and other hiring products",
       blocks: [
         {
           type: "a",
@@ -54,6 +59,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "Key insights",
+      title: "Three findings that shaped the product",
       blocks: [
         {
           type: "list",
@@ -67,15 +73,26 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "The process",
+      title: "From the hiring journey to a working prototype",
       blocks: [
         {
           type: "a",
           text: "I mapped the hiring journey with HR and interviewers, refined the product requirements and used AI to speed up early design drafts. I reviewed the Figma screens with stakeholders, revised the flows and continued testing in the working prototype.",
         },
+        {
+          type: "flow",
+          steps: [
+            { title: "Map the journey", text: "With HR and interviewers." },
+            { title: "Refine requirements", text: "AI sped up the early drafts." },
+            { title: "Review in Figma", text: "With stakeholders, then revise the flows." },
+            { title: "Test the prototype", text: "In the working interface." },
+          ],
+        },
       ],
     },
     {
       heading: "The design",
+      title: "Three portals, one candidate record",
       blocks: [
         {
           type: "a",
@@ -107,6 +124,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "Key decisions",
+      title: "AI drafts and finds evidence. People decide.",
       blocks: [
         {
           type: "a",
@@ -154,6 +172,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "Constraints & trade-offs",
+      title: "About five days for design, in a two-month project",
       blocks: [
         {
           type: "a",
@@ -167,6 +186,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "Impact",
+      title: "A complete walkthrough, not yet launched",
       blocks: [
         {
           type: "a",
@@ -180,6 +200,7 @@ export const recruitmentCaseStudy = {
     },
     {
       heading: "What I learned",
+      title: "Knowing who did the recruiting removed a whole portal",
       blocks: [
         {
           type: "a",
