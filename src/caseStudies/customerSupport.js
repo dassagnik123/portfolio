@@ -1,5 +1,5 @@
 // Case study 01: the customer support portal at Keross. Blocks: q (a sub-heading), a (a paragraph),
-// list (items), quote, image, flow (steps). **bold** is supported in a, list and quote; an a that starts with
+// list (items), quote, image, flow (steps), problem (the problem in one sentence, on a card). **bold** is supported in a, list and quote; an a that starts with
 // **bold** sets it as a sub-heading over the rest. Each section is a slide: its heading is the slide's label
 // (and its name in the list of sections), its title the headline.
 export const ticketDashboardCaseStudy = {
@@ -24,6 +24,10 @@ export const ticketDashboardCaseStudy = {
       heading: "The problem",
       title: "Which ticket was closest to its deadline?",
       blocks: [
+        {
+          type: "problem",
+          text: "Developers struggle to find the ticket closest to its SLA deadline because the queue shows only priority and status, not time left on the SLA, resulting in urgent tickets hiding deep in the queue, sometimes minutes from an SLA breach.",
+        },
         {
           type: "a",
           text: "At Keross, developers handled support tickets alongside their development work. Each ticket had a deadline under its service-level agreement (SLA). The queue showed priority and status, but neither told developers which deadline was closest.",

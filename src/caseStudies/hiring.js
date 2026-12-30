@@ -1,5 +1,5 @@
 // Case study 02: Keross, a recruitment and onboarding product, still a prototype. Same shape as customerSupport.js.
-// Blocks: q, a, list, quote, image, flow. **bold** is supported in a, list and quote. heading: the slide's label;
+// Blocks: q, a, list, quote, image, flow, problem. **bold** is supported in a, list and quote. heading: the slide's label;
 // title: its headline; anchor: the section's address, when it must stay as it was after a rename.
 export const recruitmentCaseStudy = {
   title: "Helping hiring teams check the evidence behind an AI score",
@@ -25,6 +25,10 @@ export const recruitmentCaseStudy = {
       heading: "The problem",
       title: "Where does this application stand?",
       blocks: [
+        {
+          type: "problem",
+          text: "HR struggles to see where each application stands because a candidate’s progress is spread across a spreadsheet, an email thread and interview notes, resulting in candidates left waiting for updates about the next step.",
+        },
         {
           type: "a",
           text: "HR had to piece together a candidate’s progress from a spreadsheet, an email thread and interview notes. Interviewers lacked a shared set of criteria. Candidates were left waiting for updates about the next step.",

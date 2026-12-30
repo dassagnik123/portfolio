@@ -86,11 +86,11 @@ h2 {
 }
 
 /* What follows the headline keeps its distance; one part to the next, a little less */
-.slide > :is(.words, .row, .cards, .list, .flow, figure) {
+.slide > :is(.words, .row, .cards, .list, .flow, .problem, figure) {
   margin-top: 40px;
 }
 
-.slide > :is(.words, .row, .cards, .list, .flow, figure) + :is(.words, .row, .cards, .list, .flow, figure) {
+.slide > :is(.words, .row, .cards, .list, .flow, .problem, figure) + :is(.words, .row, .cards, .list, .flow, .problem, figure) {
   margin-top: 36px;
 }
 
@@ -632,6 +632,21 @@ figcaption {
   line-height: 1.5;
 }
 
+/* The problem in one sentence: large, on a card, an orange edge down its side */
+.problem {
+  max-width: none;
+  margin-bottom: 0;
+  padding: 30px 34px 32px;
+  border-left: 3px solid var(--p-orange);
+  border-radius: 20px;
+  background: var(--p-chip);
+  color: var(--p-ink);
+  font-size: 24px;
+  font-weight: 450;
+  line-height: 1.45;
+  text-wrap: pretty;
+}
+
 /* Someone's own words: large, a line of orange beside them */
 .quote {
   padding: 6px 0 6px 26px;
@@ -864,7 +879,7 @@ figcaption {
     font-size: 18px;
   }
 
-  .slide > :is(.words, .row, .cards, .list, .flow, figure) {
+  .slide > :is(.words, .row, .cards, .list, .flow, .problem, figure) {
     margin-top: 28px;
   }
 
@@ -967,6 +982,11 @@ figcaption {
 
   .quote {
     font-size: 20px;
+  }
+
+  .problem {
+    padding: 22px 22px 24px;
+    font-size: 19px;
   }
 
   .list {
