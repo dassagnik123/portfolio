@@ -334,9 +334,10 @@
         transition: transform 0.36s cubic-bezier(0.2, 0.78, 0.2, 1.12);
       }
 
+      /* One pose at a time, swapped in a single frame: a crossfade between two would show both faces at once, out of
+         line (they sit differently in the frame), while the face glides to where the new one sits. */
       .avatar-art .pose {
         opacity: 0;
-        transition: opacity 0.11s;
       }
 
       .avatar-art :is(.idle, .think, .surprise, .peek, .listening) {
@@ -878,6 +879,11 @@
 
       .row-lab .card {
         height: 600px;
+      }
+
+      /* A row set aside (Experience, for now): kept in the page, never shown */
+      .row[hidden] {
+        display: none;
       }
 
       /* Every card is a row of its own, the whole width: Work, Experience, Design Lab, 5 to 9 */
@@ -4049,7 +4055,6 @@
         <ul class="topnav-links">
           <li><a href="#work">Work</a></li>
           <li><a href="#design-lab">Design Lab</a></li>
-          <li><a href="#experience">Experience</a></li>
           <li><a href="#five-to-nine">5 to 9</a></li>
           <li><a href="#contact">Contact</a></li>
         </ul>
@@ -4342,8 +4347,9 @@
             </section>
           </div>
 
-          <!-- Experience: a timeline of the résumé's positions (the script fills it from EXPERIENCE) -->
-          <div class="row row-exp">
+          <!-- Experience: a timeline of the résumé's positions (the script fills it from EXPERIENCE).
+               Hidden for now, and out of the top bar: remove `hidden` and put back its link there to show it again -->
+          <div class="row row-exp" hidden>
             <section class="card c-exp rise" id="experience" aria-label="Experience">
               <h2 class="sec-title">Experience</h2>
               <span class="chip">
@@ -4847,8 +4853,8 @@
         const GROW = 1000; // then fills the screen over this long, as the wave glides to the profile picture
         /* The wave in the pill: the avatar's hand comes up as the circle opens and waves (beats of one wave each), as the
            avatar's does. With its last moment left (overlap) it glides to the avatar's place, settles to its face at rest
-           as it lands (settle), and hands over to the avatar there (handoff). cap: the longest it's waited for. */
-        const WAVE = { startAt: 0.58, beat: 1160, beats: 2, overlap: GROW, cap: 4500, settle: 360, handoff: 160 }; // fraction of OPENING; ms; ×; ms; ms; ms; ms
+           as it lands (settle), and the avatar there takes over in one frame. cap: the longest it's waited for. */
+        const WAVE = { startAt: 0.58, beat: 1160, beats: 2, overlap: GROW, cap: 4500, settle: 360 }; // fraction of OPENING; ms; ×; ms; ms; ms
         const WAVE_ANGLES = [-12, 5, -22, 4, -20, -1, -12]; // the hand's turns through one wave, in degrees (as the avatar's)
         const FONTS_CAP = 1500; // ms the opening waits for the font before going ahead without it
         const EASE = {
@@ -5010,7 +5016,8 @@
           );
         }
 
-        /* Landed: once the wave has played out, it settles to the face at rest, and the avatar under it takes over. */
+        /* Landed: once the wave has played out, it settles to the face at rest, and the avatar takes over in the same frame
+           (it's hidden until then, see the opening below: two faces, out of line, would show through each other). */
         async function landWave() {
           /* It's fixed to the screen where the picture was: a scroll (or resize) hands over at once, so it never floats over the page */
           const once = (target, type) => new Promise((done) => target.addEventListener(type, done, { once: true, passive: true }));
@@ -5018,7 +5025,10 @@
             await Promise.race([waveHand.finished.catch(() => {}), once(profile, "scroll"), once(window, "resize"), wait(WAVE.cap)]);
           wave.dataset.state = "idle";
           await Promise.all([wait(WAVE.settle), $(".idle img", avatar).decode().catch(() => {})]);
-          await wave.animate([{ opacity: 1 }, { opacity: 0 }], { duration: WAVE.handoff, fill: "forwards" }).finished.catch(() => {});
+          handOver();
+        }
+        function handOver() {
+          avatar.style.visibility = "";
           wave.remove();
         }
 
@@ -5124,6 +5134,7 @@
           ["CALC-ADE", "calc-ade", "https://calc-ade.vercel.app/", ["Game", "8-bit", "Maths"]],
           ["Into the Unknown", "into-the-unknown", artifact("43Y3bWBSnbAn2aF9iPNBWb"), ["Cinematic intro", "Scroll-driven"]],
           ["The Awakening", "the-awakening", "https://nightline-mu.vercel.app/", ["Interactive 3D", "Scroll story"]],
+          ["breathe.", "breathe", artifact("6wSz85rFQgp9wC6yeWv8yM"), ["Voice UI", "AI assistant"]],
         ];
 
         /*
@@ -6093,11 +6104,14 @@
             await waveNearEnd(); // the wave, in the pill, to its last moment
             /* It glides only once its pictures are in; otherwise the avatar rises with the rest. */
             const flies = waveDrawn;
-            if (flies) rises = rises.filter((el) => el !== avatar);
+            if (flies) {
+              rises = rises.filter((el) => el !== avatar);
+              avatar.style.visibility = "hidden"; // until the wave lands on it (see landWave)
+            }
             else await wait(HOLD);
             await grow({ flies });
             showProfile();
-            if (flies) landWave().catch(() => wave.remove());
+            if (flies) landWave().catch(handOver);
           })
           .catch(reveal);
       })();

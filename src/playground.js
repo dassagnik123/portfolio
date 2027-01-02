@@ -15,6 +15,7 @@ export const playground = [
   { title: "CALC-ADE", image: "calc-ade", href: "https://calc-ade.vercel.app/", tags: ["Game", "8-bit", "Maths"] },
   { title: "Into the Unknown", image: "into-the-unknown", href: artifact("43Y3bWBSnbAn2aF9iPNBWb"), tags: ["Cinematic intro", "Scroll-driven"] },
   { title: "The Awakening", image: "the-awakening", href: "https://nightline-mu.vercel.app/", tags: ["Interactive 3D", "Scroll story"] },
+  { title: "breathe.", image: "breathe", href: artifact("6wSz85rFQgp9wC6yeWv8yM"), tags: ["Voice UI", "AI assistant"] },
   // Decision Log is left out for now; uncomment to show it again.
   // { title: "Decision Log", image: "decision-log", href: artifact("NDJpKniSsq2cE5Zroin3gN"), tags: ["Team Tool", "Projects"] },
   // { title: "Decision Log (with editing)", image: "decision-log-editing", href: artifact("5M1RiKjPRD5uDXp4pZYkFM"), tags: ["Team Tool", "Editing"] },
